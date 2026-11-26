@@ -1,0 +1,2488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AskepPro — Sistem Asuhan Keperawatan SDKI, SLKI & SIKI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        nursing: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Print Styles */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 11pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+                page-break-inside: auto;
+            }
+            tr {
+                page-break-inside: avoid;
+                page-break-after: auto;
+            }
+            th, td {
+                border: 1px solid #334155 !important;
+                padding: 8px !important;
+                vertical-align: top !important;
+            }
+            th {
+                background-color: #f1f5f9 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 no-print"></div>
+
+    <!-- Header / Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-nursing-600 to-teal-700 flex items-center justify-center text-white shadow-md">
+                    <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight flex items-center gap-2">
+                        AskepPro <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-nursing-100 text-nursing-800 border border-nursing-200">SDKI • SLKI • SIKI</span>
+                    </h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">Sistem Pendukung Keputusan Klinis Asuhan Keperawatan Standar PPNI</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="resetApplication()" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-rose-600 px-3 py-2 rounded-lg hover:bg-rose-50 transition flex items-center gap-1.5" title="Mulai Kasus Baru">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Reset Kasus</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stepper Navigation -->
+        <div class="bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 overflow-x-auto">
+                <nav aria-label="Progress" class="min-w-[600px]">
+                    <ol id="stepper-nav" class="grid grid-cols-5 gap-2">
+                        <!-- Rendered via JS -->
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 print-container">
+        <div id="app-content">
+            <!-- Dynamic Step View Rendered via JS -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <p>Referensi Standar: Standar Diagnosis Keperawatan Indonesia (SDKI), Standar Luaran Keperawatan Indonesia (SLKI), dan Standar Intervensi Keperawatan Indonesia (SIKI) — PPNI.</p>
+            <p class="font-medium text-nursing-700">Alat Bantu Edukasi & Dokumentasi Klinis Keperawatan</p>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // 1. BASIS DATA KLINIS SDKI - SLKI - SIKI (STANDAR PPNI)
+        // =========================================================================
+        const CLINICAL_DB = [
+            {
+                id: "D.0001",
+                code: "D.0001",
+                name: "Bersihan Jalan Napas Tidak Efektif",
+                category: "Fisiologis",
+                subcategory: "Respirasi",
+                priorityWeight: 100, // Prioritas ABC (Airway) tertinggi
+                definition: "Ketidakmampuan membersihkan sekret atau obstruksi jalan napas untuk mempertahankan jalan napas tetap paten.",
+                etiologies: [
+                    "Spasme jalan napas",
+                    "Hipersekresi jalan napas",
+                    "Disfungsi neuromuskuler",
+                    "Benda asing dalam jalan napas",
+                    "Sekresi yang tertahan",
+                    "Proses infeksi",
+                    "Respon alergi",
+                    "Merokok aktif / pasif"
+                ],
+                dsKeywords: [
+                    { text: "Sulit mengeluarkan dahak", keywords: ["dahak", "sputum", "lendir", "sulit keluar", "kental"] },
+                    { text: "Mengeluh sesak napas (dispnea)", keywords: ["sesak", "dispnea", "napas berat", "sulit bernapas"] },
+                    { text: "Sulit berbicara karena sesak / batuk", keywords: ["sulit bicara", "terengah"] },
+                    { text: "Sesak bertambah saat berbaring (ortopnea)", keywords: ["ortopnea", "berbaring sesak"] }
+                ],
+                doKeywords: [
+                    { text: "Batuk tidak efektif atau tidak mampu batuk", keywords: ["batuk tidak efektif", "tidak mampu batuk", "batuk lemah"] },
+                    { text: "Sputum berlebih / sekret di jalan napas", keywords: ["sputum", "dahak berlebih", "sekret", "produktif"] },
+                    { text: "Suara napas tambahan: Ronkhi / Mengi / Wheezing", keywords: ["ronkhi", "ronki", "mengi", "wheezing", "gurgling"] },
+                    { text: "Frekuensi napas berubah (Takipnea > 20x/menit)", keywords: ["takipnea", "rr meningkat", "napas cepat", "rr 24", "rr 26", "rr 28", "rr 30"] },
+                    { text: "Pola napas berubah / gelisah", keywords: ["gelisah", "sianosis"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.01001",
+                        name: "Bersihan Jalan Napas",
+                        expectation: "Meningkat",
+                        criteria: [
+                            { name: "Batuk efektif", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Produksi sputum", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Mengi / Wheezing / Ronkhi", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Dispnea (Sesak napas)", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Frekuensi napas", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.01011",
+                        name: "Manajemen Jalan Napas",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Monitor pola napas (frekuensi, kedalaman, usaha napas)",
+                                "Monitor bunyi napas tambahan (mis. gurgling, mengi, wheezing, ronkhi kering)",
+                                "Monitor sputum (jumlah, warna, aroma)"
+                            ],
+                            terapeutik: [
+                                "Pertahankan kepatenan jalan napas dengan head-tilt dan chin-lift (jaw-thrust jika curiga trauma servikal)",
+                                "Posisikan semi-Fowler atau Fowler",
+                                "Berikan minum hangat",
+                                "Lakukan fisioterapi dada, jika perlu",
+                                "Lakukan penghisapan lendir (suction) kurang dari 15 detik",
+                                "Berikan oksigen, jika perlu"
+                            ],
+                            edukasi: [
+                                "Anjurkan asupan cairan 2000 ml/hari, jika tidak kontraindikasi",
+                                "Ajarkan teknik batuk efektif"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian bronkodilator, ekspektoran, mukolitik, jika perlu"
+                            ]
+                        }
+                    },
+                    {
+                        code: "I.01006",
+                        name: "Latihan Batuk Efektif",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi kemampuan batuk",
+                                "Monitor adanya retensi sputum",
+                                "Monitor tanda dan gejala infeksi saluran napas"
+                            ],
+                            terapeutik: [
+                                "Atur posisi semi-Fowler atau Fowler",
+                                "Pasang perlak dan bengkok di pangkuan pasien",
+                                "Buang sekret pada tempat sputum"
+                            ],
+                            edukasi: [
+                                "Jelaskan tujuan dan prosedur batuk efektif",
+                                "Anjurkan tarik napas dalam melalui hidung selama 4 detik, ditahan selama 2 detik, kemudian keluarkan dari mulut dengan bibir mencucu (dibulatkan) selama 8 detik",
+                                "Anjurkan mengulangi tarik napas dalam hingga 3 kali",
+                                "Anjurkan batuk dengan kuat langsung setelah tarik napas dalam yang ke-3"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian mukolitik atau ekspektoran, jika perlu"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0005",
+                code: "D.0005",
+                name: "Pola Napas Tidak Efektif",
+                category: "Fisiologis",
+                subcategory: "Respirasi",
+                priorityWeight: 95,
+                definition: "Inspirasi dan/atau ekspirasi yang tidak memberikan ventilasi adekuat.",
+                etiologies: [
+                    "Depresi pusat pernapasan",
+                    "Hambatan upaya napas (mis. nyeri saat bernapas, kelemahan otot pernapasan)",
+                    "Deformitas dinding dada",
+                    "Penurunan energi / kelelahan",
+                    "Posisi tubuh yang menghambat ekspansi paru",
+                    "Sindrom hipoventilasi",
+                    "Kecemasan"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh sesak napas (dispnea)", keywords: ["sesak", "dispnea", "napas pendek", "engap"] },
+                    { text: "Merasa napas cepat dan dangkal", keywords: ["napas cepat", "napas dangkal"] }
+                ],
+                doKeywords: [
+                    { text: "Penggunaan otot bantu pernapasan", keywords: ["otot bantu", "retraksi", "interkosta", "sternokleidomastoideus"] },
+                    { text: "Fase ekspirasi memanjang", keywords: ["ekspirasi memanjang", "pursed-lip"] },
+                    { text: "Pola napas abnormal (takipnea, bradipnea, hiperventilasi)", keywords: ["takipnea", "bradipnea", "hiperventilasi", "rr meningkat", "rr 26", "rr 28", "rr 30", "rr 32"] },
+                    { text: "Pernapasan cuping hidung", keywords: ["cuping hidung"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.01004",
+                        name: "Pola Napas",
+                        expectation: "Membaik",
+                        criteria: [
+                            { name: "Dispnea", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Penggunaan otot bantu napas", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Pemanjangan fase ekspirasi", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Frekuensi napas (RR 16-20x/mnt)", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Kedalaman napas", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.01014",
+                        name: "Pemantauan Respirasi",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Monitor frekuensi, irama, kedalaman, dan upaya napas",
+                                "Monitor pola napas (seperti bradipnea, takipnea, hiperventilasi, Kussmaul, Cheyne-Stokes)",
+                                "Monitor adanya produksi sputum dan sumbatan jalan napas",
+                                "Palpasi kesimetrisan ekspansi paru",
+                                "Auskultasi bunyi napas",
+                                "Monitor saturasi oksigen (SpO2)"
+                            ],
+                            terapeutik: [
+                                "Atur interval pemantauan respirasi sesuai kondisi pasien",
+                                "Dokumentasikan hasil pemantauan"
+                            ],
+                            edukasi: [
+                                "Jelaskan tujuan dan prosedur pemantauan",
+                                "Informasikan hasil pemantauan, jika perlu"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian terapi oksigen dan pemeriksaan AGD jika diperlukan"
+                            ]
+                        }
+                    },
+                    {
+                        code: "I.01026",
+                        name: "Terapi Oksigen",
+                        type: "Intervensi Pendukung",
+                        actions: {
+                            observasi: [
+                                "Monitor kecepatan aliran oksigen dan posisi alat terapi oksigen",
+                                "Monitor efektifitas terapi oksigen (mis. oksimetri, analisa gas darah)",
+                                "Monitor tanda-tanda hipoventilasi"
+                            ],
+                            terapeutik: [
+                                "Pertahankan kepatenan jalan napas",
+                                "Siapkan dan atur peralatan pemberian oksigen (nasal kanul / masker)",
+                                "Berikan oksigen tambahan sesuai program"
+                            ],
+                            edukasi: [
+                                "Ajarkan pasien dan keluarga cara menggunakan oksigen di rumah/ruangan"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi penentuan dosis oksigen"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0003",
+                code: "D.0003",
+                name: "Gangguan Pertukaran Gas",
+                category: "Fisiologis",
+                subcategory: "Respirasi",
+                priorityWeight: 98,
+                definition: "Kelebihan atau kekurangan oksigenasi dan/atau eliminasi karbondioksida pada membran alveolus-kapiler.",
+                etiologies: [
+                    "Ketidakseimbangan ventilasi-perfusi",
+                    "Perubahan membran alveolus-kapiler"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh sesak napas berat", keywords: ["sesak", "dispnea"] },
+                    { text: "Mengeluh pusing / penglihatan kabur", keywords: ["pusing", "penglihatan kabur"] }
+                ],
+                doKeywords: [
+                    { text: "Saturasi Oksigen (SpO2) menurun (< 95%)", keywords: ["spo2", "saturasi", "hipoksia", "90%", "88%", "89%", "91%", "92%", "93%"] },
+                    { text: "Hasil AGD abnormal (PCO2 meningkat/menurun, PO2 menurun, pH arteri abnormal)", keywords: ["agd", "pco2", "po2", "ph arteri", "asidosis", "alkalosis"] },
+                    { text: "Takikardia & Sianosis", keywords: ["takikardia", "sianosis", "kebiruan", "nadi cepat"] },
+                    { text: "Gelisah / Kesadaran menurun", keywords: ["gelisah", "somnolen", "penurunan kesadaran"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.01003",
+                        name: "Pertukaran Gas",
+                        expectation: "Meningkat",
+                        criteria: [
+                            { name: "Tingkat kesadaran", defaultStart: 3, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Dispnea", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "PCO2 & PO2", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Sianosis / Saturasi Oksigen", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.01026",
+                        name: "Terapi Oksigen",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Monitor kecepatan aliran oksigen",
+                                "Monitor aliran oksigen secara periodik dan pastikan fraksi yang diberikan cukup",
+                                "Monitor efektifitas terapi oksigen (oksimetri, AGD)"
+                            ],
+                            terapeutik: [
+                                "Bersihkan sekret pada mulut, hidung dan trakea, jika perlu",
+                                "Pertahankan kepatenan jalan napas",
+                                "Gunakan perangkat oksigen yang sesuai dengan tingkat mobilitas pasien"
+                            ],
+                            edukasi: [
+                                "Ajarkan pasien dan keluarga cara menggunakan oksigen"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi penentuan dosis oksigen dan penggunaan oksigen saat aktivitas/tidur"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0009",
+                code: "D.0009",
+                name: "Perfusi Perifer Tidak Efektif",
+                category: "Fisiologis",
+                subcategory: "Sirkulasi",
+                priorityWeight: 90,
+                definition: "Penurunan sirkulasi darah pada level kapiler yang dapat mengganggu metabolisme tubuh.",
+                etiologies: [
+                    "Hiperglikemia",
+                    "Penurunan konsentrasi hemoglobin (Anemia)",
+                    "Peningkatan tekanan darah",
+                    "Kekurangan volume cairan",
+                    "Penurunan aliran arteri dan/atau vena"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh kesemutan (parastesia) atau baal", keywords: ["kesemutan", "baal", "parastesia", "mati rasa"] },
+                    { text: "Nyeri ekstremitas (klaudikasi intermiten)", keywords: ["nyeri kaki", "nyeri ekstremitas", "kram"] }
+                ],
+                doKeywords: [
+                    { text: "Pengisian kapiler (CRT) > 3 detik", keywords: ["crt", "kapiler", "> 3 detik", "melambat"] },
+                    { text: "Nadi perifer menurun atau tidak teraba", keywords: ["nadi lemah", "nadi perifer menurun", "nadi tidak teraba"] },
+                    { text: "Akral teraba dingin & Warna kulit pucat", keywords: ["akral dingin", "pucat", "ekstremitas dingin", "hb rendah", "anemia"] },
+                    { text: "Turgor kulit menurun / Edema perifer", keywords: ["edema", "bengkak kaki"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.02011",
+                        name: "Perfusi Perifer",
+                        expectation: "Meningkat",
+                        criteria: [
+                            { name: "Denyut nadi perifer", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Warna kulit pucat", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Pengisian kapiler (CRT)", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Akral teraba hangat", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.02079",
+                        name: "Perawatan Sirkulasi",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Periksa sirkulasi perifer (mis. nadi perifer, edema, pengisian kapiler, warna, suhu)",
+                                "Identifikasi faktor risiko gangguan sirkulasi (mis. diabetes, perokok, hipertensi, kadar kolesterol tinggi)",
+                                "Monitor panas, kemerahan, nyeri, atau bengkak pada ekstremitas"
+                            ],
+                            terapeutik: [
+                                "Hindari pemasangan infus atau pengambilan darah di area keterbatasan perfusi",
+                                "Hindari pengukuran tekanan darah pada ekstremitas dengan keterbatasan perfusi",
+                                "Lakukan hidrasi yang adekuat"
+                            ],
+                            edukasi: [
+                                "Anjurkan berhenti merokok dan berolahraga rutin",
+                                "Anjurkan melakukan perawatan kulit yang tepat (mis. melembabkan kulit kering pada kaki)"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian transfusi darah atau medikasi vasodilator/antikoagulan sesuai indikasi"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0023",
+                code: "D.0023",
+                name: "Hipovolemia",
+                category: "Fisiologis",
+                subcategory: "Nutrisi dan Cairan",
+                priorityWeight: 92,
+                definition: "Penurunan volume cairan intravaskular, interstisial, dan/atau intraseluler.",
+                etiologies: [
+                    "Kehilangan cairan aktif (diare, muntah, perdarahan)",
+                    "Kegagalan mekanisme regulasi",
+                    "Peningkatan permeabilitas kapiler",
+                    "Kekurangan intake cairan",
+                    "Evaporasi berlebih"
+                ],
+                dsKeywords: [
+                    { text: "Merasa lemah dan lemas", keywords: ["lemah", "lemas", "lesu"] },
+                    { text: "Mengeluh haus berlebihan", keywords: ["haus", "kehausan", "mulut kering"] }
+                ],
+                doKeywords: [
+                    { text: "Frekuensi nadi meningkat & Nadi teraba lemah", keywords: ["nadi meningkat", "takikardia", "nadi lemah", "nadi 110", "nadi 120"] },
+                    { text: "Tekanan darah menurun / Tekanan nadi menyempit", keywords: ["hipotensi", "tekanan darah menurun", "td 90", "td 80"] },
+                    { text: "Turgor kulit menurun & Membran mukosa kering", keywords: ["turgor menurun", "mukosa kering", "bibir kering", "dehidrasi"] },
+                    { text: "Volume urin menurun / Hematokrit meningkat", keywords: ["urin menurun", "oliguria", "hematokrit meningkat", "muntah", "diare cair"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.03028",
+                        name: "Status Cairan",
+                        expectation: "Membaik",
+                        criteria: [
+                            { name: "Kekuatan nadi", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Turgor kulit", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Output urin", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Frekuensi nadi & Tekanan darah", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Membran mukosa lembab", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.03116",
+                        name: "Manajemen Hipovolemia",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Periksa tanda dan gejala hipovolemia (mis. frekuensi nadi meningkat, nadi teraba lemah, tekanan darah menurun, turgor kulit menurun, membran mukosa kering, volume urin menurun)",
+                                "Monitor intake dan output cairan"
+                            ],
+                            terapeutik: [
+                                "Hitung kebutuhan cairan harian pasien",
+                                "Berikan posisi modified Trendelenburg jika hipotensi",
+                                "Berikan asupan cairan oral"
+                            ],
+                            edukasi: [
+                                "Anjurkan memperbanyak asupan cairan oral",
+                                "Anjurkan menghindari perubahan posisi mendadak"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian cairan IV isotonis (mis. NaCl 0,9%, Ringer Laktat)",
+                                "Kolaborasi pemberian produk darah, jika perlu"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0020",
+                code: "D.0020",
+                name: "Diare",
+                category: "Fisiologis",
+                subcategory: "Nutrisi dan Cairan",
+                priorityWeight: 82,
+                definition: "Pengeluaran feses yang sering, lunak dan tidak berbentuk.",
+                etiologies: [
+                    "Proses infeksi (bakteri, virus, parasit)",
+                    "Inflamasi gastrointestinal",
+                    "Iritasi gastrointestinal",
+                    "Malabsorpsi",
+                    "Efek samping obat / Terpapar kontaminan",
+                    "Kecemasan / Tingkat stres tinggi"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh nyeri / kram abdomen", keywords: ["kram perut", "mulas", "nyeri perut", "nyeri abdomen"] },
+                    { text: "Sering buang air besar (BAB cair)", keywords: ["bab cair", "mencret", "diare", "bolak balik wc"] }
+                ],
+                doKeywords: [
+                    { text: "Defekasi lebih dari 3 kali dalam 24 jam", keywords: ["defekasi", "> 3 kali", "bab 5x", "bab 6x", "bab 7x", "bab 8x", "sering bab"] },
+                    { text: "Feses lembek atau cair", keywords: ["feses cair", "feses lembek", "ampas sedikit"] },
+                    { text: "Bising usus hiperaktif", keywords: ["bising usus meningkat", "bising usus hiperaktif", "peristaltik meningkat"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.04033",
+                        name: "Eliminasi Fekal",
+                        expectation: "Membaik",
+                        criteria: [
+                            { name: "Kontrol pengeluaran feses", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Nyeri / kram abdomen", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Konsistensi feses", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Frekuensi defekasi & Peristaltik usus", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.03101",
+                        name: "Manajemen Diare",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi penyebab diare (mis. inflamasi gastrointestinal, iritasi, proses infeksi)",
+                                "Monitor warna, volume, frekuensi, dan konsistensi tinja",
+                                "Monitor tanda dan gejala hipovolemia (takikardia, nadi teraba lemah, tekanan darah turun, turgor kulit turun)",
+                                "Monitor jumlah pengeluaran diare"
+                            ],
+                            terapeutik: [
+                                "Berikan asupan cairan oral (mis. larutan garam gula, oralit, pedialyte)",
+                                "Pasang jalur intravena dan berikan cairan intravena sesuai indikasi",
+                                "Ambil sampel feses untuk kultur, jika perlu"
+                            ],
+                            edukasi: [
+                                "Anjurkan makanan porsi kecil dan sering secara bertahap",
+                                "Anjurkan menghindari makanan pembentuk gas, pedas dan mengandung laktosa"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian obat antimotilitas (mis. loperamide) atau antibiotik/antiprotozoa sesuai penyebab"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0019",
+                code: "D.0019",
+                name: "Defisit Nutrisi",
+                category: "Fisiologis",
+                subcategory: "Nutrisi dan Cairan",
+                priorityWeight: 78,
+                definition: "Asupan nutrisi tidak cukup untuk memenuhi kebutuhan metabolisme.",
+                etiologies: [
+                    "Ketidakmampuan menelan makanan",
+                    "Ketidakmampuan mencerna makanan",
+                    "Ketidakmampuan mengabsorbsi nutrien",
+                    "Peningkatan kebutuhan metabolisme",
+                    "Faktor psikologis (mis. stres, keengganan untuk makan)"
+                ],
+                dsKeywords: [
+                    { text: "Nafsu makan menurun / tidak nafsu makan", keywords: ["nafsu makan menurun", "tidak nafsu makan", "anoreksia", "malas makan"] },
+                    { text: "Mengeluh mual / muntah saat makan", keywords: ["mual", "muntah", "nausea", "eneg"] },
+                    { text: "Cepat kenyang setelah makan / Kram nyeri abdomen", keywords: ["cepat kenyang", "perut penuh"] }
+                ],
+                doKeywords: [
+                    { text: "Berat badan menurun minimal 10% di bawah rentang ideal", keywords: ["berat badan turun", "bb turun", "kurus", "imt rendah"] },
+                    { text: "Porsi makan hanya dihabiskan < 1/2 porsi", keywords: ["porsi makan", "makan sedikit", "habis 1/4", "habis 1/3", "tidak habis"] },
+                    { text: "Bising usus hiperaktif / Membran mukosa pucat", keywords: ["mukosa pucat", "albumin turun", "hipoalbuminemia"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.03030",
+                        name: "Status Nutrisi",
+                        expectation: "Membaik",
+                        criteria: [
+                            { name: "Porsi makan yang dihabiskan", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Berat badan / Indeks Massa Tubuh (IMT)", defaultStart: 2, defaultTarget: 4, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Frekuensi makan", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Nafsu makan", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.03119",
+                        name: "Manajemen Nutrisi",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi status nutrisi dan alergi/intoleransi makanan",
+                                "Identifikasi makanan yang disukai",
+                                "Monitor asupan makanan dan berat badan secara berkala",
+                                "Monitor hasil pemeriksaan laboratorium (mis. albumin, hemoglobin)"
+                            ],
+                            terapeutik: [
+                                "Lakukan oral hygiene sebelum makan, jika perlu",
+                                "Sajikan makanan secara menarik dan suhu yang sesuai",
+                                "Berikan makanan tinggi serat untuk mencegah konstipasi",
+                                "Berikan makanan tinggi kalori dan tinggi protein"
+                            ],
+                            edukasi: [
+                                "Anjurkan posisi duduk, jika mampu",
+                                "Ajarkan diet yang diprogramkan (porsi kecil tapi sering)"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian medikasi sebelum makan (mis. pereda nyeri, antiemetik), jika perlu",
+                                "Kolaborasi dengan ahli gizi untuk menentukan jumlah kalori dan jenis nutrien yang dibutuhkan"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0077",
+                code: "D.0077",
+                name: "Nyeri Akut",
+                category: "Psikologis",
+                subcategory: "Nyeri dan Kenyamanan",
+                priorityWeight: 88,
+                definition: "Pengalaman sensorik atau emosional yang berkaitan dengan kerusakan jaringan aktual atau fungsional, dengan onset mendadak atau lambat dan berintensitas ringan hingga berat yang berlangsung kurang dari 3 bulan.",
+                etiologies: [
+                    "Agen pencedera fisiologis (mis. inflamasi, iskemia, neoplasma)",
+                    "Agen pencedera kimiawi (mis. terbakar, bahan kimia iritan)",
+                    "Agen pencedera fisik (mis. abses, amputasi, terbakar, terpotong, prosedur operasi, trauma)"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh nyeri (PQRST: skala nyeri 1-10)", keywords: ["nyeri", "sakit", "perih", "cenat-cenut", "skala", "post op", "luka operasi"] }
+                ],
+                doKeywords: [
+                    { text: "Tampak meringis kesakitan", keywords: ["meringis", "menyeringai"] },
+                    { text: "Bersikap protektif (waspada, posisi menghindari nyeri)", keywords: ["protektif", "memegangi", "menghindari nyeri"] },
+                    { text: "Gelisah & Sulit tidur karena nyeri", keywords: ["gelisah", "sulit tidur"] },
+                    { text: "Frekuensi nadi meningkat & Tekanan darah meningkat", keywords: ["nadi meningkat", "takikardia", "tekanan darah meningkat", "td meningkat", "diaforesis", "berkeringat dingin"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.08066",
+                        name: "Tingkat Nyeri",
+                        expectation: "Menurun",
+                        criteria: [
+                            { name: "Keluhan nyeri", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Meringis", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Sikap protektif", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Gelisah & Kesulitan tidur", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Frekuensi nadi", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.08238",
+                        name: "Manajemen Nyeri",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas, intensitas nyeri (PQRST)",
+                                "Identifikasi skala nyeri (NRS / VAS)",
+                                "Identifikasi respons nyeri non verbal (ekspresi wajah, meringis)",
+                                "Identifikasi faktor yang memperberat dan memperingan nyeri"
+                            ],
+                            terapeutik: [
+                                "Berikan teknik nonfarmakologis untuk mengurangi rasa nyeri (mis. tarik napas dalam, terapi musik, kompres hangat/dingin, imajinasi terbimbing)",
+                                "Kontrol lingkungan yang memperberat rasa nyeri (mis. suhu ruangan, pencahayaan, kebisingan)",
+                                "Fasilitasi istirahat dan tidur"
+                            ],
+                            edukasi: [
+                                "Jelaskan penyebab, periode, dan pemicu nyeri",
+                                "Jelaskan strategi meredakan nyeri",
+                                "Ajarkan teknik nonfarmakologis untuk mengurangi rasa nyeri"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian analgetik, jika perlu"
+                            ]
+                        }
+                    },
+                    {
+                        code: "I.08243",
+                        name: "Pemberian Analgesik",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi karakteristik nyeri (mis. pencetus, pereda, kualitas, lokasi, intensitas, frekuensi, durasi)",
+                                "Identifikasi riwayat alergi obat",
+                                "Monitor tanda-tanda vital sebelum dan sesudah pemberian analgesik",
+                                "Monitor efektifitas analgesik"
+                            ],
+                            terapeutik: [
+                                "Tetapkan target efektifitas analgesik untuk mengoptimalkan respons pasien",
+                                "Dokumentasikan respons terhadap efek analgesik dan efek yang tidak diinginkan"
+                            ],
+                            edukasi: [
+                                "Jelaskan efek terapi dan efek samping obat"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian dosis dan jenis analgesik, sesuai indikasi"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0130",
+                code: "D.0130",
+                name: "Hipertermia",
+                category: "Lingkungan",
+                subcategory: "Keamanan dan Proteksi",
+                priorityWeight: 86,
+                definition: "Suhu tubuh meningkat di atas rentang normal tubuh (> 37,5°C).",
+                etiologies: [
+                    "Dehidrasi",
+                    "Terpapar lingkungan panas",
+                    "Proses penyakit (mis. infeksi, kanker)",
+                    "Ketidaksesuaian pakaian dengan suhu lingkungan",
+                    "Peningkatan laju metabolisme",
+                    "Aktivitas berlebihan"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh badan terasa panas / demam / menggigil", keywords: ["demam", "panas", "menggigil", "meriang", "gerah"] }
+                ],
+                doKeywords: [
+                    { text: "Suhu tubuh di atas nilai normal (> 37,5°C)", keywords: ["suhu", "38", "39", "40", "hipertermia", "febris"] },
+                    { text: "Kulit merah & Kulit terasa hangat saat disentuh", keywords: ["kulit merah", "flushing", "teraba hangat", "akral hangat", "badan panas"] },
+                    { text: "Takikardia & Takipnea", keywords: ["takikardia", "takipnea", "nadi cepat"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.14134",
+                        name: "Termoregulasi",
+                        expectation: "Membaik",
+                        criteria: [
+                            { name: "Menggigil", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Kulit merah", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Suhu tubuh (36,5°C - 37,5°C)", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] },
+                            { name: "Suhu kulit", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.15506",
+                        name: "Manajemen Hipertermia",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi penyebab hipertermia (mis. dehidrasi, terpapar lingkungan panas, proses infeksi)",
+                                "Monitor suhu tubuh secara berkala",
+                                "Monitor kadar elektrolit dan haluaran urin",
+                                "Monitor komplikasi akibat hipertermia (mis. kejang demam)"
+                            ],
+                            terapeutik: [
+                                "Sediakan lingkungan yang dingin",
+                                "Longgarkan atau lepaskan pakaian yang tebal",
+                                "Basahi dan kipasi permukaan tubuh (kompres hangat pada lipatan aksila/inguinal)",
+                                "Berikan cairan oral yang cukup"
+                            ],
+                            edukasi: [
+                                "Anjurkan tirah baring",
+                                "Anjurkan memperbanyak minum air putih"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian cairan dan elektrolit intravena, serta antipiretik, jika perlu"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0056",
+                code: "D.0056",
+                name: "Intoleransi Aktivitas",
+                category: "Fisiologis",
+                subcategory: "Aktivitas dan Istirahat",
+                priorityWeight: 75,
+                definition: "Ketidakcukupan energi untuk melakukan aktivitas sehari-hari.",
+                etiologies: [
+                    "Ketidakseimbangan antara suplai dan kebutuhan oksigen",
+                    "Tirah baring",
+                    "Kelemahan",
+                    "Imobilitas",
+                    "Gaya hidup monoton"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh lelah / cepat capek", keywords: ["lelah", "capek", "cepat lelah", "letih", "tenaga habis"] },
+                    { text: "Dispnea saat / setelah aktivitas", keywords: ["sesak saat aktivitas", "sesak saat jalan", "aktivitas sesak"] },
+                    { text: "Merasa lemah dan tidak nyaman setelah beraktivitas", keywords: ["lemah", "tidak nyaman setelah aktivitas"] }
+                ],
+                doKeywords: [
+                    { text: "Frekuensi jantung meningkat > 20% dari kondisi istirahat", keywords: ["nadi meningkat saat aktivitas", "takikardia saat gerak"] },
+                    { text: "Tekanan darah berubah > 20% dari kondisi istirahat", keywords: ["tekanan darah berubah"] },
+                    { text: "Gambaran EKG menunjukkan aritmia/iskemia saat aktivitas / Sianosis", keywords: ["ekg", "aritmia", "aktivitas dibantu", "adl dibantu"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.05047",
+                        name: "Toleransi Aktivitas",
+                        expectation: "Meningkat",
+                        criteria: [
+                            { name: "Kemudahan dalam melakukan aktivitas sehari-hari", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Keluhan lelah", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Dispnea saat aktivitas", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Frekuensi nadi saat aktivitas", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.05178",
+                        name: "Manajemen Energi",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi gangguan fungsi tubuh yang mengakibatkan kelelahan",
+                                "Monitor kelelahan fisik dan emosional",
+                                "Monitor pola dan jam tidur",
+                                "Monitor lokasi dan ketidaknyamanan selama melakukan aktivitas"
+                            ],
+                            terapeutik: [
+                                "Sediakan lingkungan nyaman dan rendah stimulus (mis. cahaya, suara, kunjungan)",
+                                "Lakukan latihan rentang gerak (ROM) pasif dan/atau aktif",
+                                "Fasilitasi duduk di sisi tempat tidur, jika tidak dapat berpindah atau berjalan"
+                            ],
+                            edukasi: [
+                                "Anjurkan tirah baring",
+                                "Anjurkan melakukan aktivitas secara bertahap",
+                                "Anjurkan menghubungi perawat jika tanda dan gejala kelelahan tidak berkurang"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi dengan ahli gizi tentang cara meningkatkan asupan makanan berenergi"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0129",
+                code: "D.0129",
+                name: "Gangguan Integritas Kulit/Jaringan",
+                category: "Lingkungan",
+                subcategory: "Keamanan dan Proteksi",
+                priorityWeight: 74,
+                definition: "Kerusakan kulit (dermis dan/atau epidermis) atau jaringan (membran mukosa, kornea, fasia, otot, tendon, tulang, kartilago, kapsul sendi dan/atau ligamen).",
+                etiologies: [
+                    "Perubahan sirkulasi",
+                    "Perubahan status nutrisi (kelebihan atau kekurangan)",
+                    "Kekurangan/kelebihan volume cairan",
+                    "Penurunan mobilitas",
+                    "Faktor mekanis (mis. penekanan pada tonjolan tulang, gesekan) atau trauma/luka insisi"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh nyeri atau perih pada area luka/kulit", keywords: ["nyeri luka", "perih di kulit", "gatal"] }
+                ],
+                doKeywords: [
+                    { text: "Kerusakan jaringan dan/atau lapisan kulit (luka insisi / ulkus / lecet)", keywords: ["luka", "insisi", "ulkus", "lecet", "kerusakan kulit", "jaringan rusak", "post op"] },
+                    { text: "Kemerahan (eritema) / Perdarahan / Hematoma pada area kulit", keywords: ["kemerahan", "eritema", "hematoma", "rembesan"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.14125",
+                        name: "Integritas Kulit dan Jaringan",
+                        expectation: "Meningkat",
+                        criteria: [
+                            { name: "Perfusi jaringan", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Kerusakan jaringan & lapisan kulit", defaultStart: 2, defaultTarget: 4, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Kemerahan / Hematoma", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.14564",
+                        name: "Perawatan Luka",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Monitor karakteristik luka (mis. drainase, warna, ukuran, bau)",
+                                "Monitor tanda-tanda infeksi pada luka"
+                            ],
+                            terapeutik: [
+                                "Lepaskan balutan dan plester secara perlahan",
+                                "Bersihkan dengan cairan NaCl 0,9% atau pembersih nontoksik, sesuai kebutuhan",
+                                "Pasang balutan sesuai jenis luka dengan teknik steril",
+                                "Pertahankan teknik steril saat melakukan perawatan luka"
+                            ],
+                            edukasi: [
+                                "Jelaskan tanda dan gejala infeksi",
+                                "Anjurkan mengkonsumsi makanan tinggi kalori dan protein untuk mempercepat penyembuhan luka"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi prosedur debridement atau pemberian antibiotik, jika perlu"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0142",
+                code: "D.0142",
+                name: "Risiko Infeksi",
+                category: "Lingkungan",
+                subcategory: "Keamanan dan Proteksi",
+                priorityWeight: 65, // Diagnosa Risiko (Pendukung)
+                definition: "Berisiko mengalami peningkatan terserang organisme patogenik.",
+                etiologies: [
+                    "Efek prosedur invasif (luka operasi, pemasangan infus/kateter)",
+                    "Penyakit kronis (mis. diabetes melitus)",
+                    "Peningkatan paparan organisme patogen lingkungan",
+                    "Ketidakadekuatan pertahanan tubuh primer (kerusakan integritas kulit)",
+                    "Ketidakadekuatan pertahanan tubuh sekunder (penurunan hemoglobin, leukopenia)"
+                ],
+                dsKeywords: [
+                    { text: "Riwayat tindakan operasi / prosedur invasif", keywords: ["operasi", "post op", "jahitan", "infus", "kateter"] }
+                ],
+                doKeywords: [
+                    { text: "Terdapat luka insisi operasi atau akses invasif (IV line / DC)", keywords: ["luka operasi", "insisi", "terpasang infus", "kateter", "leukosit meningkat", "leukositosis"] },
+                    { text: "Peningkatan suhu tubuh / tanda inflamasi lokal", keywords: ["suhu meningkat", "demam", "kemerahan", "bengkak"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.14137",
+                        name: "Tingkat Infeksi",
+                        expectation: "Menurun",
+                        criteria: [
+                            { name: "Demam", defaultStart: 3, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Kemerahan, Nyeri, dan Bengkak pada luka", defaultStart: 3, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Kadar sel darah putih (Leukosit)", defaultStart: 3, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.14539",
+                        name: "Pencegahan Infeksi",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Monitor tanda dan gejala infeksi lokal dan sistemik (rubor, tumor, calor, dolor, fungsiolaesa)"
+                            ],
+                            terapeutik: [
+                                "Batasi jumlah pengunjung",
+                                "Cuci tangan sebelum dan sesudah kontak dengan pasien dan lingkungan pasien",
+                                "Pertahankan teknik aseptik pada pasien berisiko tinggi dan saat merawat luka/akses invasif"
+                            ],
+                            edukasi: [
+                                "Jelaskan tanda dan gejala infeksi kepada pasien dan keluarga",
+                                "Ajarkan cara mencuci tangan dengan benar",
+                                "Ajarkan cara memeriksa kondisi luka atau luka operasi",
+                                "Anjurkan meningkatkan asupan nutrisi dan cairan"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian antibiotik profilaksis/terapi, jika perlu"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0080",
+                code: "D.0080",
+                name: "Ansietas",
+                category: "Psikologis",
+                subcategory: "Integritas Ego",
+                priorityWeight: 70,
+                definition: "Kondisi emosi dan pengalaman subyektif individu terhadap objek yang tidak jelas dan spesifik akibat antisipasi bahaya yang memungkinkan individu melakukan tindakan untuk menghadapi ancaman.",
+                etiologies: [
+                    "Krisis situasional (hospitalisasi, rencana operasi)",
+                    "Ancaman terhadap konsep diri",
+                    "Ancaman terhadap kematian",
+                    "Kurang terpapar informasi",
+                    "Kekhawatiran mengalami kegagalan"
+                ],
+                dsKeywords: [
+                    { text: "Merasa khawatir dengan akibat dari kondisi yang dihadapi", keywords: ["khawatir", "cemas", "takut", "was-was", "bingung", "gelisah"] },
+                    { text: "Merasa bingung dan sulit berkonsentrasi", keywords: ["sulit konsentrasi", "pikiran kacau"] }
+                ],
+                doKeywords: [
+                    { text: "Tampak gelisah & Tampak tegang", keywords: ["gelisah", "tegang", "wajah tegang", "mondar-mandir"] },
+                    { text: "Sulit tidur / Frekuensi napas & nadi meningkat ringan", keywords: ["sulit tidur", "insomnia", "tremor", "berkeringat", "kontak mata buruk"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.09093",
+                        name: "Tingkat Ansietas",
+                        expectation: "Menurun",
+                        criteria: [
+                            { name: "Verbalisasi khawatir akibat kondisi yang dihadapi", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Perilaku gelisah & Tegang", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Pola tidur", defaultStart: 2, defaultTarget: 5, labels: ["1 (Memburuk)", "2 (Cukup Memburuk)", "3 (Sedang)", "4 (Cukup Membaik)", "5 (Membaik)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.09314",
+                        name: "Reduksi Ansietas",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi saat tingkat ansietas berubah (mis. kondisi, waktu, stresor)",
+                                "Monitor tanda-tanda ansietas (verbal dan nonverbal)"
+                            ],
+                            terapeutik: [
+                                "Ciptakan suasana terapeutik untuk menumbuhkan kepercayaan",
+                                "Temani pasien untuk mengurangi kecemasan, jika memungkinkan",
+                                "Dengarkan dengan penuh perhatian dan gunakan pendekatan yang tenang serta meyakinkan"
+                            ],
+                            edukasi: [
+                                "Jelaskan prosedur, termasuk sensasi yang mungkin dialami",
+                                "Informasikan secara faktual mengenai diagnosis, pengobatan, dan prognosis",
+                                "Anjurkan keluarga untuk tetap bersama pasien",
+                                "Latih teknik relaksasi (napas dalam / distraksi)"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi pemberian obat antiansietas, jika perlu"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0055",
+                code: "D.0055",
+                name: "Gangguan Pola Tidur",
+                category: "Fisiologis",
+                subcategory: "Aktivitas dan Istirahat",
+                priorityWeight: 68,
+                definition: "Gangguan kualitas dan kuantitas waktu tidur akibat faktor eksternal.",
+                etiologies: [
+                    "Hambatan lingkungan (mis. kelembapan lingkungan sekitar, suhu lingkungan, pencahayaan, kebisingan, bau tidak sedap)",
+                    "Kurang kontrol tidur",
+                    "Kurang privasi",
+                    "Restraint fisik",
+                    "Ketiadaan teman tidur"
+                ],
+                dsKeywords: [
+                    { text: "Mengeluh sulit tidur & Sering terjaga di malam hari", keywords: ["sulit tidur", "susah tidur", "terjaga", "bangun malam", "insomnia"] },
+                    { text: "Mengeluh tidak puas tidur & Istirahat tidak cukup", keywords: ["tidak puas tidur", "kurang tidur", "tidur sebentar"] }
+                ],
+                doKeywords: [
+                    { text: "Tampak kantung mata hitam / menguap / lesu", keywords: ["kantung mata", "menguap", "tampak mengantuk", "tidur < 5 jam"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.05045",
+                        name: "Pola Tidur",
+                        expectation: "Membaik",
+                        criteria: [
+                            { name: "Keluhan sulit tidur", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Keluhan sering terjaga", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] },
+                            { name: "Keluhan tidak puas tidur", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.05174",
+                        name: "Dukungan Tidur",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi pola aktivitas dan tidur",
+                                "Identifikasi faktor pengganggu tidur (fisik dan/atau psikologis)"
+                            ],
+                            terapeutik: [
+                                "Modifikasi lingkungan (mis. pencahayaan, kebisingan, suhu, matras, dan tempat tidur)",
+                                "Batasi waktu tidur siang, jika perlu",
+                                "Tetapkan jadwal tidur rutin dan lakukan prosedur untuk meningkatkan kenyamanan (mis. pijat, pengaturan posisi)"
+                            ],
+                            edukasi: [
+                                "Jelaskan pentingnya tidur cukup selama sakit",
+                                "Anjurkan menghindari makanan/minuman yang mengganggu tidur (kopi/kafein)",
+                                "Ajarkan relaksasi otot autogenik atau cara nonfarmakologi lainnya"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi penyesuaian jadwal pemberian obat agar tidak mengganggu waktu tidur"
+                            ]
+                        }
+                    }
+                ]
+            },
+            {
+                id: "D.0111",
+                code: "D.0111",
+                name: "Defisit Pengetahuan",
+                category: "Perilaku",
+                subcategory: "Penyuluhan dan Pembelajaran",
+                priorityWeight: 60,
+                definition: "Ketiadaan atau kurangnya informasi kognitif yang berkaitan dengan topik tertentu.",
+                etiologies: [
+                    "Keteratasan kognitif",
+                    "Gangguan fungsi kognitif",
+                    "Kekeliruan mengikuti anjuran",
+                    "Kurang terpapar informasi",
+                    "Kurang minat dalam belajar",
+                    "Ketidaktahuan menemukan sumber informasi"
+                ],
+                dsKeywords: [
+                    { text: "Menanyakan masalah / penyakit yang dihadapi", keywords: ["bertanya", "menanyakan", "tidak tahu", "kurang paham", "bingung cara merawat"] }
+                ],
+                doKeywords: [
+                    { text: "Menunjukkan perilaku tidak sesuai anjuran", keywords: ["tidak sesuai anjuran", "salah persepsi", "perilaku keliru"] },
+                    { text: "Menunjukkan persepsi yang keliru terhadap masalah kesehatan", keywords: ["persepsi keliru", "ekspresi bingung"] }
+                ],
+                outcomes: [
+                    {
+                        code: "L.12111",
+                        name: "Tingkat Pengetahuan",
+                        expectation: "Meningkat",
+                        criteria: [
+                            { name: "Perilaku sesuai anjuran", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Kemampuan menjelaskan pengetahuan tentang suatu topik", defaultStart: 2, defaultTarget: 5, labels: ["1 (Menurun)", "2 (Cukup Menurun)", "3 (Sedang)", "4 (Cukup Meningkat)", "5 (Meningkat)"] },
+                            { name: "Pertanyaan tentang masalah yang dihadapi", defaultStart: 2, defaultTarget: 5, labels: ["1 (Meningkat)", "2 (Cukup Meningkat)", "3 (Sedang)", "4 (Cukup Menurun)", "5 (Menurun)"] }
+                        ]
+                    }
+                ],
+                interventions: [
+                    {
+                        code: "I.12383",
+                        name: "Edukasi Kesehatan",
+                        type: "Intervensi Utama",
+                        actions: {
+                            observasi: [
+                                "Identifikasi kesiapan dan kemampuan menerima informasi",
+                                "Identifikasi faktor-faktor yang dapat meningkatkan dan menurunkan motivasi perilaku hidup bersih dan sehat"
+                            ],
+                            terapeutik: [
+                                "Sediakan materi dan media pendidikan kesehatan (leaflet/brosur)",
+                                "Jadwalkan pendidikan kesehatan sesuai kesepakatan",
+                                "Berikan kesempatan untuk bertanya"
+                            ],
+                            edukasi: [
+                                "Jelaskan faktor risiko yang dapat mempengaruhi kesehatan",
+                                "Ajarkan perilaku hidup bersih dan sehat serta perawatan mandiri di rumah"
+                            ],
+                            kolaborasi: [
+                                "Kolaborasi dengan tim medis/gizi/farmasi dalam pemberian edukasi terpadu"
+                            ]
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // Contoh Kasus Cepat (1 Klik)
+        const SAMPLE_CASES = [
+            {
+                title: "Kasus 1: PPOK / Pneumonia (Respirasi)",
+                badge: "Respirasi",
+                patient: { initials: "Tn. S", age: "62 Tahun", rm: "RM-2026-0841", room: "Ruang Paru / Melati 3", chiefComplaint: "Sesak napas memberat sejak 2 hari yang lalu disertai batuk berdahak kental." },
+                ds: [
+                    "Mengeluh sesak napas (dispnea)",
+                    "Sulit mengeluarkan dahak",
+                    "Mengeluh lelah / cepat capek"
+                ],
+                dsCustom: "Pasien mengatakan napas terasa berat terutama saat berjalan ke kamar mandi, dahak kental berwarna kekuningan sulit keluar.",
+                do: [
+                    "Batuk tidak efektif atau tidak mampu batuk",
+                    "Sputum berlebih / sekret di jalan napas",
+                    "Suara napas tambahan: Ronkhi / Mengi / Wheezing",
+                    "Frekuensi napas berubah (Takipnea > 20x/menit)",
+                    "Penggunaan otot bantu pernapasan",
+                    "Saturasi Oksigen (SpO2) menurun (< 95%)"
+                ],
+                doCustom: "TD: 135/85 mmHg, Nadi: 104x/menit, RR: 28x/menit, Suhu: 37.2°C, SpO2: 90% udara ruangan, terdengar ronkhi basah kasar di kedua lapang paru, tampak retraksi interkosta."
+            },
+            {
+                title: "Kasus 2: Post-Op Apendiktomi (Bedah)",
+                badge: "Bedah / Nyeri",
+                patient: { initials: "Nn. A", age: "24 Tahun", rm: "RM-2026-1192", room: "Ruang Bedah / Anggrek 2", chiefComplaint: "Nyeri pada luka bekas operasi perut kanan bawah." },
+                ds: [
+                    "Mengeluh nyeri (PQRST: skala nyeri 1-10)",
+                    "Riwayat tindakan operasi / prosedur invasif",
+                    "Mengeluh sulit tidur & Sering terjaga di malam hari"
+                ],
+                dsCustom: "Pasien mengeluh nyeri terasa perih dan menyengat pada luka operasi dengan skala nyeri 7 dari 10, nyeri bertambah saat bergerak.",
+                do: [
+                    "Tampak meringis kesakitan",
+                    "Bersikap protektif (waspada, posisi menghindari nyeri)",
+                    "Frekuensi nadi meningkat & Tekanan darah meningkat",
+                    "Kerusakan jaringan dan/atau lapisan kulit (luka insisi / ulkus / lecet)",
+                    "Terdapat luka insisi operasi atau akses invasif (IV line / DC)"
+                ],
+                doCustom: "TD: 140/90 mmHg, Nadi: 102x/menit, RR: 22x/menit, Suhu: 36.8°C. Tampak luka insisi vertikal ± 6 cm tertutup kasa steril di kuadran kanan bawah abdomen, terpasang infus RL 20 tpm."
+            },
+            {
+                title: "Kasus 3: Gastroenteritis Akut / Diare",
+                badge: "Cairan & Nutrisi",
+                patient: { initials: "An. R", age: "14 Tahun", rm: "RM-2026-0459", room: "Ruang Anak / Dahlia 1", chiefComplaint: "BAB cair lebih dari 7 kali sejak semalam disertai mual dan lemas." },
+                ds: [
+                    "Sering buang air besar (BAB cair)",
+                    "Mengeluh nyeri / kram abdomen",
+                    "Merasa lemah dan lemas",
+                    "Mengeluh haus berlebihan",
+                    "Nafsu makan menurun / tidak nafsu makan"
+                ],
+                dsCustom: "Pasien mengatakan perut terasa melilit, badan lemas, mual setiap kali makan, dan sering merasa haus.",
+                do: [
+                    "Defekasi lebih dari 3 kali dalam 24 jam",
+                    "Feses lembek atau cair",
+                    "Bising usus hiperaktif",
+                    "Turgor kulit menurun & Membran mukosa kering",
+                    "Frekuensi nadi meningkat & Nadi teraba lemah",
+                    "Porsi makan hanya dihabiskan < 1/2 porsi"
+                ],
+                doCustom: "TD: 95/60 mmHg, Nadi: 112x/menit teraba lemah, RR: 22x/menit, Suhu: 37.9°C, bising usus 28x/menit, bibir kering, turgor kulit kembali > 2 detik."
+            },
+            {
+                title: "Kasus 4: Demam Tifoid / Infeksi Akut",
+                badge: "Termoregulasi",
+                patient: { initials: "Tn. B", age: "35 Tahun", rm: "RM-2026-0912", room: "Ruang Penyakit Dalam 4", chiefComplaint: "Demam tinggi naik turun selama 5 hari terutama sore dan malam hari." },
+                ds: [
+                    "Mengeluh badan terasa panas / demam / menggigil",
+                    "Nafsu makan menurun / tidak nafsu makan",
+                    "Mengeluh mual / muntah saat makan",
+                    "Menanyakan masalah / penyakit yang dihadapi"
+                ],
+                dsCustom: "Pasien mengeluh badan menggigil lalu panas tinggi, lidah terasa pahit sehingga malas makan, dan menanyakan kapan demamnya bisa sembuh.",
+                do: [
+                    "Suhu tubuh di atas nilai normal (> 37,5°C)",
+                    "Kulit merah & Kulit terasa hangat saat disentuh",
+                    "Takikardia & Takipnea",
+                    "Porsi makan hanya dihabiskan < 1/2 porsi"
+                ],
+                doCustom: "Suhu: 39.2°C, Nadi: 108x/menit, TD: 110/70 mmHg, RR: 22x/menit, kulit tampak kemerahan dan teraba hangat, lidah kotor (coated tongue), porsi makan hanya habis 1/4 porsi."
+            }
+        ];
+
+        // =========================================================================
+        // 2. STATE APLIKASI
+        // =========================================================================
+        let state = {
+            currentStep: 1, // 1: Pengkajian, 2: Diagnosa SDKI, 3: Luaran SLKI, 4: Intervensi SIKI, 5: Dokumen Askep
+            patient: {
+                initials: "",
+                age: "",
+                rm: "",
+                room: "",
+                chiefComplaint: ""
+            },
+            selectedDS: [],
+            customDS: "",
+            selectedDO: [],
+            customDO: "",
+            analyzedDiagnoses: [], // Hasil skor otomatis
+            selectedDiagnoses: {}, // Map: { [diagId]: { role: 'utama'|'pendukung', etiology: '...', customEtiology: '' } }
+            slkiConfig: {}, // Map: { [diagId]: { duration: '3 x 24 jam', outcomes: { [outCode]: { selected: true, criteria: [ { name, start, target, labels } ] } } } }
+            sikiConfig: {} // Map: { [diagId]: { [intCode]: { selected: true, actions: { observasi: [], terapeutik: [], edukasi: [], kolaborasi: [] } } } }
+        };
+
+        // =========================================================================
+        // 3. HELPER & UTILITIES
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-nursing-700' : (type === 'warning' ? 'bg-amber-600' : 'bg-rose-600');
+            const iconName = type === 'success' ? 'check-circle' : (type === 'warning' ? 'alert-triangle' : 'alert-circle');
+            
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.innerHTML = `<i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function getUniqueTags() {
+            const dsSet = new Set();
+            const doSet = new Set();
+            CLINICAL_DB.forEach(diag => {
+                diag.dsKeywords.forEach(item => dsSet.add(item.text));
+                diag.doKeywords.forEach(item => doSet.add(item.text));
+            });
+            return {
+                dsTags: Array.from(dsSet),
+                doTags: Array.from(doSet)
+            };
+        }
+
+        function resetApplication() {
+            state = {
+                currentStep: 1,
+                patient: { initials: "", age: "", rm: "", room: "", chiefComplaint: "" },
+                selectedDS: [],
+                customDS: "",
+                selectedDO: [],
+                customDO: "",
+                analyzedDiagnoses: [],
+                selectedDiagnoses: {},
+                slkiConfig: {},
+                sikiConfig: {}
+            };
+            renderApp();
+            showToast("Formulir pengkajian berhasil direset.", "success");
+        }
+
+        function loadSampleCase(index) {
+            const sample = SAMPLE_CASES[index];
+            if (!sample) return;
+            state.patient = { ...sample.patient };
+            state.selectedDS = [...sample.ds];
+            state.customDS = sample.dsCustom;
+            state.selectedDO = [...sample.do];
+            state.customDO = sample.doCustom;
+            state.selectedDiagnoses = {};
+            state.slkiConfig = {};
+            state.sikiConfig = {};
+            renderApp();
+            showToast(`Contoh kasus "${sample.title}" berhasil dimuat!`, "success");
+        }
+
+        // =========================================================================
+        // 4. MESIN ANALISIS DIAGNOSA KEPERAWATAN (SDKI ENGINE)
+        // =========================================================================
+        function runDiagnosisEngine() {
+            const combinedText = (
+                state.selectedDS.join(" ") + " " +
+                state.customDS + " " +
+                state.selectedDO.join(" ") + " " +
+                state.customDO + " " +
+                state.patient.chiefComplaint
+            ).toLowerCase();
+
+            const results = [];
+
+            CLINICAL_DB.forEach(diag => {
+                let matchedDS = [];
+                let matchedDO = [];
+                let rawScore = 0;
+
+                // Cek kecocokan DS
+                diag.dsKeywords.forEach(item => {
+                    const isTagSelected = state.selectedDS.includes(item.text);
+                    const isKeywordFound = item.keywords.some(kw => combinedText.includes(kw.toLowerCase()));
+                    if (isTagSelected || isKeywordFound) {
+                        matchedDS.push(item.text);
+                        rawScore += isTagSelected ? 18 : 12;
+                    }
+                });
+
+                // Cek kecocokan DO
+                diag.doKeywords.forEach(item => {
+                    const isTagSelected = state.selectedDO.includes(item.text);
+                    const isKeywordFound = item.keywords.some(kw => combinedText.includes(kw.toLowerCase()));
+                    if (isTagSelected || isKeywordFound) {
+                        matchedDO.push(item.text);
+                        rawScore += isTagSelected ? 22 : 15;
+                    }
+                });
+
+                if (rawScore > 0) {
+                    // Hitung persentase kecocokan klinis + bobot prioritas
+                    const maxPossible = (diag.dsKeywords.length * 18) + (diag.doKeywords.length * 22);
+                    const matchPercentage = Math.min(99, Math.round((rawScore / maxPossible) * 100) + 15);
+                    const compositeScore = (matchPercentage * 0.7) + (diag.priorityWeight * 0.3);
+
+                    results.push({
+                        ...diag,
+                        matchedDS,
+                        matchedDO,
+                        matchPercentage,
+                        compositeScore
+                    });
+                }
+            });
+
+            // Urutkan berdasarkan skor komposit tertinggi (relevansi + kegawatan klinis)
+            results.sort((a, b) => b.compositeScore - a.compositeScore);
+            state.analyzedDiagnoses = results;
+
+            // Jika belum ada pilihan diagnosa sebelumnya, otomatis pilih Top 1 sebagai Utama, dan Top 2-3 sebagai Pendukung
+            if (Object.keys(state.selectedDiagnoses).length === 0 && results.length > 0) {
+                results.forEach((diag, idx) => {
+                    if (idx === 0) {
+                        state.selectedDiagnoses[diag.id] = {
+                            role: 'utama',
+                            etiology: diag.etiologies[0],
+                            customEtiology: ''
+                        };
+                    } else if (idx <= 2 && diag.matchPercentage >= 35) {
+                        state.selectedDiagnoses[diag.id] = {
+                            role: 'pendukung',
+                            etiology: diag.etiologies[0],
+                            customEtiology: ''
+                        };
+                    }
+                });
+            }
+        }
+
+        // Inisialisasi konfigurasi SLKI & SIKI untuk diagnosa yang dipilih
+        function ensureSlkiSikiInitialized() {
+            const selectedIds = Object.keys(state.selectedDiagnoses);
+            selectedIds.forEach(diagId => {
+                const diag = CLINICAL_DB.find(d => d.id === diagId);
+                if (!diag) return;
+
+                // Init SLKI
+                if (!state.slkiConfig[diagId]) {
+                    const outcomesObj = {};
+                    diag.outcomes.forEach(out => {
+                        outcomesObj[out.code] = {
+                            selected: true,
+                            criteria: out.criteria.map(c => ({
+                                name: c.name,
+                                selected: true,
+                                start: c.defaultStart,
+                                target: c.defaultTarget,
+                                labels: c.labels
+                            }))
+                        };
+                    });
+                    state.slkiConfig[diagId] = {
+                        duration: "3 x 24 jam",
+                        outcomes: outcomesObj
+                    };
+                }
+
+                // Init SIKI
+                if (!state.sikiConfig[diagId]) {
+                    const intObj = {};
+                    diag.interventions.forEach((intv, idx) => {
+                        intObj[intv.code] = {
+                            selected: idx === 0, // Default pilih intervensi utama pertama
+                            actions: {
+                                observasi: [...intv.actions.observasi],
+                                terapeutik: [...intv.actions.terapeutik],
+                                edukasi: [...intv.actions.edukasi],
+                                kolaborasi: [...intv.actions.kolaborasi]
+                            }
+                        };
+                    });
+                    state.sikiConfig[diagId] = intObj;
+                }
+            });
+        }
+
+        // =========================================================================
+        // 5. NAVIGASI STEPPER
+        // =========================================================================
+        function goToStep(stepNumber) {
+            if (stepNumber === 2) {
+                const hasData = state.selectedDS.length > 0 || state.selectedDO.length > 0 || state.customDS.trim() !== "" || state.customDO.trim() !== "";
+                if (!hasData) {
+                    showToast("Masukkan minimal satu Data Subjektif (DS) atau Data Objektif (DO) terlebih dahulu.", "warning");
+                    return;
+                }
+                runDiagnosisEngine();
+            }
+
+            if (stepNumber >= 3) {
+                if (Object.keys(state.selectedDiagnoses).length === 0) {
+                    showToast("Pilih minimal satu Diagnosa Keperawatan (SDKI) terlebih dahulu.", "warning");
+                    return;
+                }
+                ensureSlkiSikiInitialized();
+            }
+
+            state.currentStep = stepNumber;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderApp();
+        }
+
+        function renderStepper() {
+            const steps = [
+                { num: 1, title: "Pengkajian", sub: "Data DS & DO", icon: "clipboard-list" },
+                { num: 2, title: "Diagnosa SDKI", sub: "Utama & Pendukung", icon: "activity" },
+                { num: 3, title: "Luaran SLKI", sub: "Kriteria & Skor", icon: "target" },
+                { num: 4, title: "Intervensi SIKI", sub: "OTK (Obs-Ter-Edu-Kol)", icon: "heart-handshake" },
+                { num: 5, title: "Dokumen Askep", sub: "Ringkasan & Cetak", icon: "file-check-2" }
+            ];
+
+            const navEl = document.getElementById('stepper-nav');
+            navEl.innerHTML = steps.map(s => {
+                const isActive = state.currentStep === s.num;
+                const isCompleted = state.currentStep > s.num;
+                
+                let cardClass = "bg-white border-slate-200 text-slate-500 hover:border-nursing-300";
+                let badgeClass = "bg-slate-100 text-slate-600";
+                
+                if (isActive) {
+                    cardClass = "bg-nursing-600 border-nursing-600 text-white shadow-sm ring-2 ring-nursing-600/20";
+                    badgeClass = "bg-white text-nursing-700";
+                } else if (isCompleted) {
+                    cardClass = "bg-nursing-50 border-nursing-200 text-nursing-900 hover:bg-nursing-100/70";
+                    badgeClass = "bg-nursing-600 text-white";
+                }
+
+                return `
+                    <li>
+                        <button onclick="goToStep(${s.num})" class="w-full text-left p-2.5 rounded-xl border transition-all flex items-center gap-2.5 ${cardClass}">
+                            <div class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeClass}">
+                                ${isCompleted ? '<i data-lucide="check" class="w-4 h-4"></i>' : s.num}
+                            </div>
+                            <div class="overflow-hidden">
+                                <div class="text-xs font-bold truncate">${s.title}</div>
+                                <div class="text-[10px] opacity-80 truncate">${s.sub}</div>
+                            </div>
+                        </button>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. VIEW RENDERERS (LANGKAH 1 SAMPAI 5)
+        // =========================================================================
+
+        // --- LANGKAH 1: PENGKAJIAN (DS & DO) ---
+        function renderStep1() {
+            const { dsTags, doTags } = getUniqueTags();
+
+            return `
+                <div class="space-y-6">
+                    <!-- Banner Contoh Kasus -->
+                    <div class="bg-gradient-to-r from-nursing-50 via-teal-50 to-cyan-50 border border-nursing-200 rounded-2xl p-4 sm:p-5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2 text-nursing-800 font-bold text-sm">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-nursing-600"></i>
+                                    Uji Cepat Dengan Contoh Kasus Klinis (1-Klik)
+                                </div>
+                                <p class="text-xs text-slate-600 mt-1">Pilih skenario pasien di bawah untuk mengisi otomatis data pengkajian dan melihat alur pemetaan SDKI → SLKI → SIKI.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${SAMPLE_CASES.map((sc, idx) => `
+                                    <button onclick="loadSampleCase(${idx})" class="text-xs font-semibold bg-white hover:bg-nursing-600 hover:text-white text-nursing-800 border border-nursing-300 px-3 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-nursing-500"></span>
+                                        ${sc.badge}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Identitas Pasien -->
+                    <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6">
+                        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+                            <span class="w-7 h-7 rounded-lg bg-nursing-100 text-nursing-700 flex items-center justify-center"><i data-lucide="user-round" class="w-4 h-4"></i></span>
+                            Identitas Pasien & Keluhan Utama
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Inisial / Nama Pasien</label>
+                                <input type="text" value="${state.patient.initials}" oninput="state.patient.initials = this.value" placeholder="Contoh: Tn. A / Ny. S" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-nursing-500 focus:border-nursing-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Usia</label>
+                                <input type="text" value="${state.patient.age}" oninput="state.patient.age = this.value" placeholder="Contoh: 45 Tahun" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-nursing-500 focus:border-nursing-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">No. Rekam Medis</label>
+                                <input type="text" value="${state.patient.rm}" oninput="state.patient.rm = this.value" placeholder="Contoh: RM-2026-001" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-nursing-500 focus:border-nursing-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Ruang Perawatan</label>
+                                <input type="text" value="${state.patient.room}" oninput="state.patient.room = this.value" placeholder="Contoh: Ruang Mawar 2" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-nursing-500 focus:border-nursing-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Keluhan Utama Saat Pengkajian</label>
+                            <input type="text" value="${state.patient.chiefComplaint}" oninput="state.patient.chiefComplaint = this.value" placeholder="Tuliskan keluhan utama yang membawa pasien dirawat..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-nursing-500 focus:border-nursing-500">
+                        </div>
+                    </div>
+
+                    <!-- Grid DS & DO -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- DATA SUBJEKTIF (DS) -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-sky-100 text-sky-700 flex items-center justify-center"><i data-lucide="message-square-quote" class="w-4 h-4"></i></span>
+                                    Data Subjektif (DS)
+                                </h3>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">${state.selectedDS.length} gejala dipilih</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-3">Pilih keluhan yang disampaikan pasien/keluarga di bawah ini, atau ketikkan narasi DS secara bebas.</p>
+                            
+                            <div class="mb-4">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ketik Narasi Data Subjektif (Otomatis Terdeteksi):</label>
+                                <textarea rows="3" oninput="state.customDS = this.value" placeholder="Contoh: Pasien mengeluh sesak napas sejak kemarin malam, batuk berdahak kental sulit keluar, badan terasa lemas..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">${state.customDS}</textarea>
+                            </div>
+
+                            <div class="text-xs font-semibold text-slate-700 mb-2">Pilihan Cepat Gejala Subjektif Klinis:</div>
+                            <div class="flex flex-wrap gap-2 max-h-72 overflow-y-auto p-1">
+                                ${dsTags.map(tag => {
+                                    const active = state.selectedDS.includes(tag);
+                                    return `
+                                        <button type="button" onclick="toggleDS('${tag.replace(/'/g, "\\'")}')" class="text-left text-xs px-3 py-2 rounded-xl border transition-all flex items-center gap-1.5 ${active ? 'bg-sky-600 text-white border-sky-600 font-medium shadow-xs' : 'bg-slate-50 hover:bg-sky-50 text-slate-700 border-slate-200'}">
+                                            <i data-lucide="${active ? 'check-square' : 'square'}" class="w-3.5 h-3.5 shrink-0"></i>
+                                            <span>${tag}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- DATA OBJEKTIF (DO) -->
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 flex flex-col">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i data-lucide="activity" class="w-4 h-4"></i></span>
+                                    Data Objektif (DO)
+                                </h3>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${state.selectedDO.length} tanda dipilih</span>
+                            </div>
+                            <p class="text-xs text-slate-500 mb-3">Pilih hasil pemeriksaan fisik, TTV, dan penunjang di bawah ini, atau ketikkan hasil observasi bebas.</p>
+                            
+                            <div class="mb-4">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Ketik Hasil Pemeriksaan Fisik & TTV (Otomatis Terdeteksi):</label>
+                                <textarea rows="3" oninput="state.customDO = this.value" placeholder="Contoh: TD 130/80 mmHg, Nadi 105x/mnt, RR 28x/mnt, Suhu 38.5°C, SpO2 91%, terdengar ronkhi, pasien tampak meringis..." class="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">${state.customDO}</textarea>
+                            </div>
+
+                            <div class="text-xs font-semibold text-slate-700 mb-2">Pilihan Cepat Tanda Objektif Klinis:</div>
+                            <div class="flex flex-wrap gap-2 max-h-72 overflow-y-auto p-1">
+                                ${doTags.map(tag => {
+                                    const active = state.selectedDO.includes(tag);
+                                    return `
+                                        <button type="button" onclick="toggleDO('${tag.replace(/'/g, "\\'")}')" class="text-left text-xs px-3 py-2 rounded-xl border transition-all flex items-center gap-1.5 ${active ? 'bg-emerald-600 text-white border-emerald-600 font-medium shadow-xs' : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 border-slate-200'}">
+                                            <i data-lucide="${active ? 'check-square' : 'square'}" class="w-3.5 h-3.5 shrink-0"></i>
+                                            <span>${tag}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="flex justify-end pt-2">
+                        <button onclick="goToStep(2)" class="w-full sm:w-auto bg-nursing-600 hover:bg-nursing-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm">
+                            <span>Analisis Diagnosa Keperawatan (SDKI)</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleDS(tag) {
+            const idx = state.selectedDS.indexOf(tag);
+            if (idx > -1) state.selectedDS.splice(idx, 1);
+            else state.selectedDS.push(tag);
+            renderApp();
+        }
+
+        function toggleDO(tag) {
+            const idx = state.selectedDO.indexOf(tag);
+            if (idx > -1) state.selectedDO.splice(idx, 1);
+            else state.selectedDO.push(tag);
+            renderApp();
+        }
+
+        // --- LANGKAH 2: ANALISIS DIAGNOSA KEPERAWATAN (SDKI) ---
+        function renderStep2() {
+            const results = state.analyzedDiagnoses;
+            const selectedCount = Object.keys(state.selectedDiagnoses).length;
+
+            // Pisahkan rekomendasi utama (index 0) dan rekomendasi pendukung (index >= 1)
+            const primaryRec = results.length > 0 ? results[0] : null;
+            const supportingRecs = results.length > 1 ? results.slice(1) : [];
+
+            const renderDiagCard = (diag, isTopPriority) => {
+                const isSelected = !!state.selectedDiagnoses[diag.id];
+                const config = state.selectedDiagnoses[diag.id] || { role: isTopPriority ? 'utama' : 'pendukung', etiology: diag.etiologies[0], customEtiology: '' };
+
+                return `
+                    <div class="bg-white rounded-2xl border-2 transition-all p-5 ${isSelected ? 'border-nursing-500 shadow-md ring-2 ring-nursing-500/10' : 'border-slate-200 hover:border-slate-300 opacity-90'}">
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                            <div class="flex items-start gap-3.5">
+                                <button onclick="toggleSelectDiagnosis('${diag.id}', '${isTopPriority ? 'utama' : 'pendukung'}')" class="mt-0.5 w-6 h-6 rounded-lg border-2 flex items-center justify-center shrink-0 transition ${isSelected ? 'bg-nursing-600 border-nursing-600 text-white' : 'border-slate-300 bg-white hover:border-nursing-400'}">
+                                    ${isSelected ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                                </button>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-slate-900 text-white">${diag.code}</span>
+                                        <h3 class="text-base sm:text-lg font-bold text-slate-900">${diag.name}</h3>
+                                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${diag.matchPercentage >= 60 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                            Kecocokan Klinis: ${diag.matchPercentage}%
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mb-2">Kategori: <span class="font-medium text-slate-700">${diag.category}</span> • Subkategori: <span class="font-medium text-slate-700">${diag.subcategory}</span></p>
+                                    <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">${diag.definition}</p>
+                                </div>
+                            </div>
+
+                            ${isSelected ? `
+                                <div class="shrink-0 flex sm:flex-col items-end gap-2">
+                                    <label class="text-[11px] font-semibold text-slate-500">Prioritas Diagnosa:</label>
+                                    <select onchange="updateDiagRole('${diag.id}', this.value)" class="text-xs font-bold rounded-xl border px-3 py-2 focus:outline-none ${config.role === 'utama' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200'}">
+                                        <option value="utama" ${config.role === 'utama' ? 'selected' : ''}>★ Diagnosa Utama</option>
+                                        <option value="pendukung" ${config.role === 'pendukung' ? 'selected' : ''}>+ Diagnosa Pendukung</option>
+                                    </select>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Bukti Klinis yang Cocok -->
+                        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="bg-sky-50/70 rounded-xl p-3 border border-sky-100">
+                                <div class="text-xs font-bold text-sky-800 mb-1.5 flex items-center gap-1.5">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Data Subjektif (DS) Pendukung:
+                                </div>
+                                ${diag.matchedDS.length > 0 ? `
+                                    <ul class="text-xs text-sky-900 space-y-1 list-disc list-inside">
+                                        ${diag.matchedDS.map(m => `<li>${m}</li>`).join('')}
+                                    </ul>
+                                ` : `<p class="text-xs text-slate-400 italic">Tidak ada DS spesifik yang cocok langsung</p>`}
+                            </div>
+                            <div class="bg-emerald-50/70 rounded-xl p-3 border border-emerald-100">
+                                <div class="text-xs font-bold text-emerald-800 mb-1.5 flex items-center gap-1.5">
+                                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Data Objektif (DO) Pendukung:
+                                </div>
+                                ${diag.matchedDO.length > 0 ? `
+                                    <ul class="text-xs text-emerald-900 space-y-1 list-disc list-inside">
+                                        ${diag.matchedDO.map(m => `<li>${m}</li>`).join('')}
+                                    </ul>
+                                ` : `<p class="text-xs text-slate-400 italic">Tidak ada DO spesifik yang cocok langsung</p>`}
+                            </div>
+                        </div>
+
+                        <!-- Penyusunan Rumusan Diagnosa (PES / PE) jika dicentang -->
+                        ${isSelected ? `
+                            <div class="mt-4 bg-nursing-50/80 border border-nursing-200 rounded-xl p-4">
+                                <label class="block text-xs font-bold text-nursing-900 mb-1.5">Pilih Penyebab / Etiologi (Berhubungan dengan...):</label>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <select onchange="updateDiagEtiology('${diag.id}', this.value)" class="w-full rounded-xl border border-nursing-300 bg-white px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-nursing-500">
+                                        ${diag.etiologies.map(et => `<option value="${et}" ${config.etiology === et ? 'selected' : ''}>${et}</option>`).join('')}
+                                        <option value="custom" ${config.etiology === 'custom' ? 'selected' : ''}>-- Ketik Etiologi Khusus Lainnya --</option>
+                                    </select>
+                                    ${config.etiology === 'custom' ? `
+                                        <input type="text" value="${config.customEtiology}" oninput="updateDiagCustomEtiology('${diag.id}', this.value)" placeholder="Tuliskan penyebab/etiologi spesifik..." class="w-full rounded-xl border border-nursing-300 bg-white px-3 py-2 text-xs sm:text-sm">
+                                    ` : `
+                                        <div class="text-xs text-nursing-800 bg-white/80 rounded-xl px-3 py-2 border border-nursing-200 flex items-center">
+                                            <span><strong>Rumusan:</strong> ${diag.name} <em>b.d</em> ${config.etiology}</span>
+                                        </div>
+                                    `}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            };
+
+            return `
+                <div class="space-y-6">
+                    <!-- Header Analisis -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Hasil Analisis Diagnosa Keperawatan (SDKI)</h2>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Sistem mengurutkan diagnosa berdasarkan relevansi tanda/gejala serta prioritas kegawatan klinis (ABC).</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-nursing-100 text-nursing-800">
+                                ${selectedCount} Diagnosa Dipilih
+                            </span>
+                        </div>
+                    </div>
+
+                    ${results.length === 0 ? `
+                        <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="search-x" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-base font-bold text-slate-900">Belum Ada Diagnosa yang Cocok</h3>
+                            <p class="text-xs text-slate-500 max-w-md mx-auto mt-1 mb-4">Data pengkajian yang dimasukkan terlalu umum. Silakan kembali ke Langkah 1 dan pilih gejala klinis atau gunakan kata kunci medis yang lebih spesifik.</p>
+                            <button onclick="goToStep(1)" class="bg-nursing-600 text-white text-xs font-semibold px-4 py-2.5 rounded-xl">Kembali ke Pengkajian</button>
+                        </div>
+                    ` : `
+                        <!-- Rekomendasi Diagnosa Utama -->
+                        ${primaryRec ? `
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                        <i data-lucide="star" class="w-3.5 h-3.5"></i> Rekomendasi Diagnosa Utama (Prioritas 1)
+                                    </span>
+                                </div>
+                                ${renderDiagCard(primaryRec, true)}
+                            </div>
+                        ` : ''}
+
+                        <!-- Rekomendasi Diagnosa Pendukung / Tambahan -->
+                        ${supportingRecs.length > 0 ? `
+                            <div class="space-y-3 pt-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                                        <i data-lucide="layers" class="w-3.5 h-3.5"></i> Rekomendasi Diagnosa Pendukung & Risiko (${supportingRecs.length})
+                                    </span>
+                                    <span class="text-xs text-slate-500">Centang diagnosa tambahan jika relevan dengan kondisi pasien</span>
+                                </div>
+                                <div class="space-y-4">
+                                    ${supportingRecs.map(diag => renderDiagCard(diag, false)).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    `}
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-between gap-3 pt-4">
+                        <button onclick="goToStep(1)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Ubah Data Pengkajian</span>
+                        </button>
+                        <button onclick="goToStep(3)" class="bg-nursing-600 hover:bg-nursing-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                            <span>Lanjut ke Luaran Keperawatan (SLKI)</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleSelectDiagnosis(diagId, defaultRole) {
+            if (state.selectedDiagnoses[diagId]) {
+                delete state.selectedDiagnoses[diagId];
+            } else {
+                const diag = CLINICAL_DB.find(d => d.id === diagId);
+                state.selectedDiagnoses[diagId] = {
+                    role: defaultRole,
+                    etiology: diag ? diag.etiologies[0] : '',
+                    customEtiology: ''
+                };
+            }
+            renderApp();
+        }
+
+        function updateDiagRole(diagId, role) {
+            if (state.selectedDiagnoses[diagId]) {
+                state.selectedDiagnoses[diagId].role = role;
+                renderApp();
+            }
+        }
+
+        function updateDiagEtiology(diagId, etiology) {
+            if (state.selectedDiagnoses[diagId]) {
+                state.selectedDiagnoses[diagId].etiology = etiology;
+                renderApp();
+            }
+        }
+
+        function updateDiagCustomEtiology(diagId, val) {
+            if (state.selectedDiagnoses[diagId]) {
+                state.selectedDiagnoses[diagId].customEtiology = val;
+            }
+        }
+
+        // --- LANGKAH 3: LUARAN KEPERAWATAN (SLKI) ---
+        function renderStep3() {
+            const selectedIds = Object.keys(state.selectedDiagnoses);
+            // Urutkan agar diagnosa utama tampil lebih dulu
+            selectedIds.sort((a, b) => (state.selectedDiagnoses[a].role === 'utama' ? -1 : 1));
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                        <h2 class="text-lg font-bold text-slate-900">Penentuan Luaran & Kriteria Hasil Keperawatan (SLKI)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Setiap diagnosa SDKI secara otomatis diarahkan ke Luaran SLKI yang sesuai. Atur target waktu dan skala kriteria hasil (1–5).</p>
+                    </div>
+
+                    ${selectedIds.map((diagId, index) => {
+                        const diag = CLINICAL_DB.find(d => d.id === diagId);
+                        const diagSel = state.selectedDiagnoses[diagId];
+                        const slkiData = state.slkiConfig[diagId];
+                        const etiologyText = diagSel.etiology === 'custom' ? (diagSel.customEtiology || 'faktor terkait') : diagSel.etiology;
+
+                        return `
+                            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                                <!-- Header Diagnosa Terkait -->
+                                <div class="bg-slate-900 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded ${diagSel.role === 'utama' ? 'bg-rose-500 text-white' : 'bg-indigo-500 text-white'}">
+                                                ${diagSel.role === 'utama' ? 'Diagnosa Utama' : 'Diagnosa Pendukung'}
+                                            </span>
+                                            <span class="text-xs font-mono text-teal-300">${diag.code}</span>
+                                        </div>
+                                        <h3 class="text-base font-bold mt-1">${diag.name} <span class="font-normal text-slate-300 text-xs sm:text-sm">b.d ${etiologyText}</span></h3>
+                                    </div>
+                                    <div class="flex items-center gap-2 bg-slate-800 px-3 py-2 rounded-xl border border-slate-700">
+                                        <i data-lucide="clock" class="w-4 h-4 text-teal-400"></i>
+                                        <span class="text-xs text-slate-300">Target Waktu:</span>
+                                        <select onchange="state.slkiConfig['${diagId}'].duration = this.value" class="bg-transparent text-xs font-bold text-white focus:outline-none">
+                                            <option value="1 x 24 jam" class="text-slate-900" ${slkiData.duration === '1 x 24 jam' ? 'selected' : ''}>1 x 24 jam</option>
+                                            <option value="2 x 24 jam" class="text-slate-900" ${slkiData.duration === '2 x 24 jam' ? 'selected' : ''}>2 x 24 jam</option>
+                                            <option value="3 x 24 jam" class="text-slate-900" ${slkiData.duration === '3 x 24 jam' ? 'selected' : ''}>3 x 24 jam</option>
+                                            <option value="1 x 8 jam" class="text-slate-900" ${slkiData.duration === '1 x 8 jam' ? 'selected' : ''}>1 x 8 jam (Shift)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Daftar Luaran SLKI -->
+                                <div class="p-5 space-y-5">
+                                    ${diag.outcomes.map(out => {
+                                        const outState = slkiData.outcomes[out.code];
+                                        return `
+                                            <div class="border border-nursing-200 rounded-xl bg-nursing-50/40 p-4">
+                                                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-nursing-200/70">
+                                                    <div class="flex items-center gap-2.5">
+                                                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-nursing-700 text-white">${out.code}</span>
+                                                        <h4 class="text-base font-bold text-nursing-950">Luaran: ${out.name}</h4>
+                                                    </div>
+                                                    <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100 text-teal-800 border border-teal-200">
+                                                        Ekspektasi: ${out.expectation}
+                                                    </span>
+                                                </div>
+
+                                                <p class="text-xs text-slate-600 mt-3 mb-3">
+                                                    <strong>Tujuan:</strong> Setelah dilakukan intervensi keperawatan selama <strong>${slkiData.duration}</strong>, maka <strong>${out.name} ${out.expectation.toLowerCase()}</strong> dengan kriteria hasil:
+                                                </p>
+
+                                                <div class="overflow-x-auto">
+                                                    <table class="w-full text-left border-collapse">
+                                                        <thead>
+                                                            <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 uppercase">
+                                                                <th class="py-2 pr-3 w-8">Pilih</th>
+                                                                <th class="py-2 px-3">Kriteria Hasil SLKI</th>
+                                                                <th class="py-2 px-3 w-44">Skor Awal (Saat Ini)</th>
+                                                                <th class="py-2 pl-3 w-44">Target Skor</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody class="divide-y divide-slate-200/70 text-xs sm:text-sm">
+                                                            ${outState.criteria.map((crit, cIdx) => `
+                                                                <tr class="${crit.selected ? 'bg-white' : 'bg-slate-50/50 opacity-60'}">
+                                                                    <td class="py-2.5 pr-3">
+                                                                        <input type="checkbox" ${crit.selected ? 'checked' : ''} onchange="toggleSlkiCriterion('${diagId}', '${out.code}', ${cIdx})" class="w-4 h-4 rounded text-nursing-600 focus:ring-nursing-500">
+                                                                    </td>
+                                                                    <td class="py-2.5 px-3 font-medium text-slate-800">${crit.name}</td>
+                                                                    <td class="py-2.5 px-3">
+                                                                        <select onchange="updateSlkiScore('${diagId}', '${out.code}', ${cIdx}, 'start', this.value)" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs bg-white">
+                                                                            ${crit.labels.map((lbl, lIdx) => `<option value="${lIdx + 1}" ${crit.start == (lIdx + 1) ? 'selected' : ''}>${lbl}</option>`).join('')}
+                                                                        </select>
+                                                                    </td>
+                                                                    <td class="py-2.5 pl-3">
+                                                                        <select onchange="updateSlkiScore('${diagId}', '${out.code}', ${cIdx}, 'target', this.value)" class="w-full rounded-lg border border-nursing-300 bg-nursing-50 text-nursing-900 font-semibold px-2 py-1.5 text-xs">
+                                                                            ${crit.labels.map((lbl, lIdx) => `<option value="${lIdx + 1}" ${crit.target == (lIdx + 1) ? 'selected' : ''}>${lbl}</option>`).join('')}
+                                                                        </select>
+                                                                    </td>
+                                                                </tr>
+                                                            `).join('')}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-between gap-3 pt-4">
+                        <button onclick="goToStep(2)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Kembali ke Diagnosa SDKI</span>
+                        </button>
+                        <button onclick="goToStep(4)" class="bg-nursing-600 hover:bg-nursing-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                            <span>Lanjut ke Intervensi Keperawatan (SIKI)</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleSlkiCriterion(diagId, outCode, critIndex) {
+            const crit = state.slkiConfig[diagId].outcomes[outCode].criteria[critIndex];
+            crit.selected = !crit.selected;
+            renderApp();
+        }
+
+        function updateSlkiScore(diagId, outCode, critIndex, field, val) {
+            state.slkiConfig[diagId].outcomes[outCode].criteria[critIndex][field] = parseInt(val, 10);
+        }
+
+        // --- LANGKAH 4: INTERVENSI KEPERAWATAN (SIKI) ---
+        function renderStep4() {
+            const selectedIds = Object.keys(state.selectedDiagnoses);
+            selectedIds.sort((a, b) => (state.selectedDiagnoses[a].role === 'utama' ? -1 : 1));
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5">
+                        <h2 class="text-lg font-bold text-slate-900">Pemilihan Intervensi Keperawatan (SIKI)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Berdasarkan Diagnosa SDKI & Luaran SLKI yang dipilih, berikut adalah Intervensi Utama dan Pendukung SIKI lengkap dengan rincian tindakan <strong>Observasi, Terapeutik, Edukasi, dan Kolaborasi</strong>.</p>
+                    </div>
+
+                    ${selectedIds.map(diagId => {
+                        const diag = CLINICAL_DB.find(d => d.id === diagId);
+                        const diagSel = state.selectedDiagnoses[diagId];
+                        const sikiData = state.sikiConfig[diagId];
+                        const primaryOutcome = diag.outcomes[0];
+
+                        return `
+                            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                                <!-- Header Diagnosa & Luaran -->
+                                <div class="bg-slate-900 text-white px-5 py-4">
+                                    <div class="flex flex-wrap items-center gap-2 text-xs mb-1">
+                                        <span class="font-bold px-2 py-0.5 rounded ${diagSel.role === 'utama' ? 'bg-rose-500' : 'bg-indigo-500'}">${diagSel.role === 'utama' ? 'Diagnosa Utama' : 'Diagnosa Pendukung'}</span>
+                                        <span class="text-teal-300 font-mono">${diag.code} ${diag.name}</span>
+                                        <span class="text-slate-400">→</span>
+                                        <span class="text-amber-300 font-mono">${primaryOutcome.code} ${primaryOutcome.name}</span>
+                                    </div>
+                                    <p class="text-xs text-slate-300">Pilih paket intervensi dan centang tindakan keperawatan yang akan diterapkan pada pasien:</p>
+                                </div>
+
+                                <div class="p-5 space-y-5">
+                                    ${diag.interventions.map(intv => {
+                                        const intState = sikiData[intv.code];
+                                        const categories = [
+                                            { key: 'observasi', label: 'Observasi', color: 'sky', icon: 'eye' },
+                                            { key: 'terapeutik', label: 'Terapeutik', color: 'emerald', icon: 'hand-heart' },
+                                            { key: 'edukasi', label: 'Edukasi', color: 'amber', icon: 'book-open' },
+                                            { key: 'kolaborasi', label: 'Kolaborasi', color: 'purple', icon: 'users' }
+                                        ];
+
+                                        return `
+                                            <div class="border-2 rounded-2xl transition-all ${intState.selected ? 'border-nursing-500 bg-white shadow-xs' : 'border-slate-200 bg-slate-50/60'}">
+                                                <!-- Toggle Header Intervensi -->
+                                                <div class="p-4 flex items-center justify-between gap-3 border-b border-slate-200/80 cursor-pointer" onclick="toggleSikiIntervention('${diagId}', '${intv.code}')">
+                                                    <div class="flex items-center gap-3">
+                                                        <div class="w-6 h-6 rounded-lg border-2 flex items-center justify-center ${intState.selected ? 'bg-nursing-600 border-nursing-600 text-white' : 'border-slate-300 bg-white'}">
+                                                            ${intState.selected ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
+                                                        </div>
+                                                        <div>
+                                                            <div class="flex flex-wrap items-center gap-2">
+                                                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-nursing-800 text-white">${intv.code}</span>
+                                                                <h4 class="text-base font-bold text-slate-900">${intv.name}</h4>
+                                                                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">${intv.type}</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <span class="text-xs font-semibold text-nursing-700">${intState.selected ? 'Aktif' : 'Klik untuk pilih'}</span>
+                                                </div>
+
+                                                <!-- Detail Tindakan OTEK -->
+                                                ${intState.selected ? `
+                                                    <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                                                        ${categories.map(cat => {
+                                                            const allActions = intv.actions[cat.key];
+                                                            const selectedActions = intState.actions[cat.key];
+                                                            return `
+                                                                <div class="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5">
+                                                                    <div class="text-xs font-bold text-${cat.color}-800 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                                                                        <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 text-${cat.color}-600"></i>
+                                                                        ${cat.label}
+                                                                    </div>
+                                                                    <div class="space-y-2">
+                                                                        ${allActions.map(act => {
+                                                                            const isChecked = selectedActions.includes(act);
+                                                                            return `
+                                                                                <label class="flex items-start gap-2.5 text-xs text-slate-700 cursor-pointer hover:text-slate-950">
+                                                                                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSikiAction('${diagId}', '${intv.code}', '${cat.key}', '${act.replace(/'/g, "\\'")}')" class="mt-0.5 w-3.5 h-3.5 rounded text-nursing-600 focus:ring-nursing-500 shrink-0">
+                                                                                    <span class="leading-relaxed">${act}</span>
+                                                                                </label>
+                                                                            `;
+                                                                        }).join('')}
+                                                                    </div>
+                                                                </div>
+                                                            `;
+                                                        }).join('')}
+                                                    </div>
+                                                ` : ''}
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex flex-col sm:flex-row justify-between gap-3 pt-4">
+                        <button onclick="goToStep(3)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Kembali ke Luaran SLKI</span>
+                        </button>
+                        <button onclick="goToStep(5)" class="bg-nursing-600 hover:bg-nursing-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2 text-sm">
+                            <span>Buat Dokumen Rencana Askep (NCP)</span>
+                            <i data-lucide="file-check-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function toggleSikiIntervention(diagId, intCode) {
+            state.sikiConfig[diagId][intCode].selected = !state.sikiConfig[diagId][intCode].selected;
+            renderApp();
+        }
+
+        function toggleSikiAction(diagId, intCode, categoryKey, actionText) {
+            const list = state.sikiConfig[diagId][intCode].actions[categoryKey];
+            const idx = list.indexOf(actionText);
+            if (idx > -1) list.splice(idx, 1);
+            else list.push(actionText);
+        }
+
+        // --- LANGKAH 5: DOKUMEN RENCANA ASUHAN KEPERAWATAN (NCP) ---
+        function renderStep5() {
+            const selectedIds = Object.keys(state.selectedDiagnoses);
+            selectedIds.sort((a, b) => (state.selectedDiagnoses[a].role === 'utama' ? -1 : 1));
+            const today = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            return `
+                <div class="space-y-6">
+                    <!-- Action Toolbar (No Print) -->
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Rencana Asuhan Keperawatan (Nursing Care Plan)</h2>
+                            <p class="text-xs text-slate-500">Dokumen siap disalin ke Rekam Medis Elektronik (EMR) atau dicetak menjadi PDF.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button onclick="copyAskepToClipboard()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-2">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span>Salin Teks Askep</span>
+                            </button>
+                            <button onclick="window.print()" class="bg-nursing-600 hover:bg-nursing-700 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2">
+                                <i data-lucide="printer" class="w-4 h-4"></i>
+                                <span>Cetak / Simpan PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Printable Document Card -->
+                    <div id="ncp-document" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 print-container">
+                        <!-- Kop Dokumen -->
+                        <div class="border-b-2 border-slate-800 pb-4 mb-6 flex flex-col sm:flex-row justify-between sm:items-end gap-2">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-widest text-nursing-700">Standar Asuhan Keperawatan Indonesia (PPNI)</div>
+                                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">RENCANA ASUHAN KEPERAWATAN</h1>
+                            </div>
+                            <div class="text-xs text-slate-600 sm:text-right">
+                                <div>Tanggal Penyusunan: <strong>${today}</strong></div>
+                                <div>Basis Standar: <strong>SDKI • SLKI • SIKI</strong></div>
+                            </div>
+                        </div>
+
+                        <!-- Tabel Identitas Pasien -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-xs">
+                            <div>
+                                <span class="text-slate-500 block">Nama / Inisial Pasien:</span>
+                                <strong class="text-slate-900 text-sm">${state.patient.initials || '-'}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Usia:</span>
+                                <strong class="text-slate-900 text-sm">${state.patient.age || '-'}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">No. Rekam Medis:</span>
+                                <strong class="text-slate-900 text-sm">${state.patient.rm || '-'}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Ruang Perawatan:</span>
+                                <strong class="text-slate-900 text-sm">${state.patient.room || '-'}</strong>
+                            </div>
+                            ${state.patient.chiefComplaint ? `
+                                <div class="col-span-2 sm:col-span-4 pt-2 border-t border-slate-200">
+                                    <span class="text-slate-500">Keluhan Utama: </span>
+                                    <strong class="text-slate-900">${state.patient.chiefComplaint}</strong>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Tabel NCP Utama -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-slate-300 text-xs">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-800 font-bold text-left">
+                                        <th class="border border-slate-300 p-3 w-10 text-center">No</th>
+                                        <th class="border border-slate-300 p-3 w-1/4">Data Fokus & Diagnosa Keperawatan (SDKI)</th>
+                                        <th class="border border-slate-300 p-3 w-1/3">Luaran & Kriteria Hasil (SLKI)</th>
+                                        <th class="border border-slate-300 p-3">Intervensi Keperawatan (SIKI)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${selectedIds.map((diagId, index) => {
+                                        const diag = CLINICAL_DB.find(d => d.id === diagId);
+                                        const diagSel = state.selectedDiagnoses[diagId];
+                                        const slkiData = state.slkiConfig[diagId];
+                                        const sikiData = state.sikiConfig[diagId];
+                                        const etiologyText = diagSel.etiology === 'custom' ? (diagSel.customEtiology || 'faktor terkait') : diagSel.etiology;
+
+                                        // Data fokus yang cocok untuk diagnosa ini
+                                        const analyzedObj = state.analyzedDiagnoses.find(a => a.id === diagId);
+                                        const dsList = analyzedObj ? analyzedObj.matchedDS : state.selectedDS;
+                                        const doList = analyzedObj ? analyzedObj.matchedDO : state.selectedDO;
+
+                                        const activeInterventions = diag.interventions.filter(intv => sikiData[intv.code]?.selected);
+
+                                        return `
+                                            <tr>
+                                                <td class="border border-slate-300 p-3 text-center font-bold align-top">${index + 1}</td>
+                                                
+                                                <!-- Kolom 1: Pengkajian & Diagnosa SDKI -->
+                                                <td class="border border-slate-300 p-3 align-top space-y-3">
+                                                    <div>
+                                                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase mb-1 ${diagSel.role === 'utama' ? 'bg-rose-100 text-rose-800 border border-rose-200' : 'bg-indigo-100 text-indigo-800 border border-indigo-200'}">
+                                                            ${diagSel.role === 'utama' ? 'Diagnosa Utama' : 'Diagnosa Pendukung'}
+                                                        </span>
+                                                        <div class="font-bold text-sm text-slate-900">[${diag.code}] ${diag.name}</div>
+                                                        <div class="text-slate-700 mt-1"><strong>berhubungan dengan</strong> ${etiologyText}.</div>
+                                                    </div>
+
+                                                    <div class="pt-2 border-t border-slate-200 space-y-2">
+                                                        <div>
+                                                            <strong class="text-slate-800">Data Subjektif (DS):</strong>
+                                                            <ul class="list-disc list-inside text-slate-600 mt-0.5 space-y-0.5">
+                                                                ${dsList.map(d => `<li>${d}</li>`).join('')}
+                                                                ${state.customDS && index === 0 ? `<li><em>"${state.customDS}"</em></li>` : ''}
+                                                            </ul>
+                                                        </div>
+                                                        <div>
+                                                            <strong class="text-slate-800">Data Objektif (DO):</strong>
+                                                            <ul class="list-disc list-inside text-slate-600 mt-0.5 space-y-0.5">
+                                                                ${doList.map(d => `<li>${d}</li>`).join('')}
+                                                                ${state.customDO && index === 0 ? `<li><em>${state.customDO}</em></li>` : ''}
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </td>
+
+                                                <!-- Kolom 2: Luaran SLKI -->
+                                                <td class="border border-slate-300 p-3 align-top space-y-3">
+                                                    ${diag.outcomes.map(out => {
+                                                        const outState = slkiData.outcomes[out.code];
+                                                        const activeCriteria = outState.criteria.filter(c => c.selected);
+                                                        return `
+                                                            <div>
+                                                                <div class="font-bold text-slate-900">[${out.code}] ${out.name} (${out.expectation})</div>
+                                                                <p class="text-slate-700 mt-1">Setelah dilakukan intervensi keperawatan selama <strong>${slkiData.duration}</strong>, maka <strong>${out.name} ${out.expectation.toLowerCase()}</strong> dengan kriteria hasil:</p>
+                                                                <ul class="mt-2 space-y-1.5">
+                                                                    ${activeCriteria.map(crit => `
+                                                                        <li class="bg-slate-50 p-1.5 rounded border border-slate-200">
+                                                                            <div class="font-semibold text-slate-800">${crit.name}</div>
+                                                                            <div class="text-[11px] text-slate-600">
+                                                                                Skor Awal: <span class="font-medium">${crit.labels[crit.start - 1]}</span> → Target: <strong class="text-nursing-800">${crit.labels[crit.target - 1]}</strong>
+                                                                            </div>
+                                                                        </li>
+                                                                    `).join('')}
+                                                                </ul>
+                                                            </div>
+                                                        `;
+                                                    }).join('')}
+                                                </td>
+
+                                                <!-- Kolom 3: Intervensi SIKI -->
+                                                <td class="border border-slate-300 p-3 align-top space-y-4">
+                                                    ${activeInterventions.length === 0 ? `<p class="text-slate-400 italic">Tidak ada intervensi yang dipilih.</p>` : activeInterventions.map(intv => {
+                                                        const acts = sikiData[intv.code].actions;
+                                                        return `
+                                                            <div class="space-y-2">
+                                                                <div class="font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded border border-slate-200">
+                                                                    [${intv.code}] ${intv.name} <span class="font-normal text-slate-600">(${intv.type})</span>
+                                                                </div>
+                                                                ${acts.observasi.length > 0 ? `
+                                                                    <div>
+                                                                        <div class="font-bold text-slate-800 underline">Observasi:</div>
+                                                                        <ul class="list-disc list-inside text-slate-700 space-y-0.5 mt-0.5">
+                                                                            ${acts.observasi.map(a => `<li>${a}</li>`).join('')}
+                                                                        </ul>
+                                                                    </div>
+                                                                ` : ''}
+                                                                ${acts.terapeutik.length > 0 ? `
+                                                                    <div>
+                                                                        <div class="font-bold text-slate-800 underline">Terapeutik:</div>
+                                                                        <ul class="list-disc list-inside text-slate-700 space-y-0.5 mt-0.5">
+                                                                            ${acts.terapeutik.map(a => `<li>${a}</li>`).join('')}
+                                                                        </ul>
+                                                                    </div>
+                                                                ` : ''}
+                                                                ${acts.edukasi.length > 0 ? `
+                                                                    <div>
+                                                                        <div class="font-bold text-slate-800 underline">Edukasi:</div>
+                                                                        <ul class="list-disc list-inside text-slate-700 space-y-0.5 mt-0.5">
+                                                                            ${acts.edukasi.map(a => `<li>${a}</li>`).join('')}
+                                                                        </ul>
+                                                                    </div>
+                                                                ` : ''}
+                                                                ${acts.kolaborasi.length > 0 ? `
+                                                                    <div>
+                                                                        <div class="font-bold text-slate-800 underline">Kolaborasi:</div>
+                                                                        <ul class="list-disc list-inside text-slate-700 space-y-0.5 mt-0.5">
+                                                                            ${acts.kolaborasi.map(a => `<li>${a}</li>`).join('')}
+                                                                        </ul>
+                                                                    </div>
+                                                                ` : ''}
+                                                            </div>
+                                                        `;
+                                                    }).join('')}
+                                                </td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Kolom Tanda Tangan Perawat -->
+                        <div class="mt-8 pt-4 flex justify-end text-xs">
+                            <div class="text-center w-56">
+                                <p class="text-slate-600">Perawat Penanggung Jawab Asuhan,</p>
+                                <div class="h-16"></div>
+                                <p class="font-bold text-slate-900 border-t border-slate-400 pt-1">( ................................................... )</p>
+                                <p class="text-slate-500 text-[11px]">Ners / Perawat Pelaksana</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons (No Print) -->
+                    <div class="flex flex-col sm:flex-row justify-between gap-3 pt-2 no-print">
+                        <button onclick="goToStep(4)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-semibold px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Edit Intervensi SIKI</span>
+                        </button>
+                        <button onclick="resetApplication()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold px-5 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Buat Askep Pasien Baru</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fungsi Salin Teks Askep ke Clipboard
+        function copyAskepToClipboard() {
+            const selectedIds = Object.keys(state.selectedDiagnoses);
+            selectedIds.sort((a, b) => (state.selectedDiagnoses[a].role === 'utama' ? -1 : 1));
+
+            let text = `RENCANA ASUHAN KEPERAWATAN (SDKI - SLKI - SIKI)\n`;
+            text += `====================================================\n`;
+            text += `Pasien: ${state.patient.initials || '-'} | Usia: ${state.patient.age || '-'} | No. RM: ${state.patient.rm || '-'} | Ruang: ${state.patient.room || '-'}\n`;
+            if (state.patient.chiefComplaint) text += `Keluhan Utama: ${state.patient.chiefComplaint}\n`;
+            text += `====================================================\n\n`;
+
+            selectedIds.forEach((diagId, idx) => {
+                const diag = CLINICAL_DB.find(d => d.id === diagId);
+                const diagSel = state.selectedDiagnoses[diagId];
+                const slkiData = state.slkiConfig[diagId];
+                const sikiData = state.sikiConfig[diagId];
+                const etiologyText = diagSel.etiology === 'custom' ? (diagSel.customEtiology || 'faktor terkait') : diagSel.etiology;
+
+                text += `${idx + 1}. DIAGNOSA KEPERAWATAN (${diagSel.role.toUpperCase()})\n`;
+                text += `   [${diag.code}] ${diag.name} berhubungan dengan ${etiologyText}.\n\n`;
+
+                diag.outcomes.forEach(out => {
+                    const outState = slkiData.outcomes[out.code];
+                    text += `   LUARAN KEPERAWATAN (SLKI): [${out.code}] ${out.name} (${out.expectation})\n`;
+                    text += `   Setelah dilakukan intervensi keperawatan selama ${slkiData.duration}, kriteria hasil:\n`;
+                    outState.criteria.filter(c => c.selected).forEach(crit => {
+                        text += `   - ${crit.name}: dari ${crit.labels[crit.start - 1]} menjadi ${crit.labels[crit.target - 1]}\n`;
+                    });
+                    text += `\n`;
+                });
+
+                const activeInterventions = diag.interventions.filter(intv => sikiData[intv.code]?.selected);
+                activeInterventions.forEach(intv => {
+                    const acts = sikiData[intv.code].actions;
+                    text += `   INTERVENSI KEPERAWATAN (SIKI): [${intv.code}] ${intv.name}\n`;
+                    if (acts.observasi.length) text += `   * Observasi:\n` + acts.observasi.map(a => `     - ${a}`).join('\n') + `\n`;
+                    if (acts.terapeutik.length) text += `   * Terapeutik:\n` + acts.terapeutik.map(a => `     - ${a}`).join('\n') + `\n`;
+                    if (acts.edukasi.length) text += `   * Edukasi:\n` + acts.edukasi.map(a => `     - ${a}`).join('\n') + `\n`;
+                    if (acts.kolaborasi.length) text += `   * Kolaborasi:\n` + acts.kolaborasi.map(a => `     - ${a}`).join('\n') + `\n`;
+                });
+                text += `\n----------------------------------------------------\n\n`;
+            });
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast("Teks Rencana Askep berhasil disalin ke clipboard!", "success");
+            } catch (err) {
+                showToast("Gagal menyalin teks.", "error");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // =========================================================================
+        // 7. MAIN RENDER LOOP
+        // =========================================================================
+        function renderApp() {
+            renderStepper();
+            const container = document.getElementById('app-content');
+            switch (state.currentStep) {
+                case 1:
+                    container.innerHTML = renderStep1();
+                    break;
+                case 2:
+                    container.innerHTML = renderStep2();
+                    break;
+                case 3:
+                    container.innerHTML = renderStep3();
+                    break;
+                case 4:
+                    container.innerHTML = renderStep4();
+                    break;
+                case 5:
+                    container.innerHTML = renderStep5();
+                    break;
+            }
+            lucide.createIcons();
+        }
+
+        // Inisialisasi saat halaman selesai dimuat
+        window.onload = function() {
+            renderApp();
+        };
+    </script>
+</body>
+</html>
