@@ -3668,25 +3668,30 @@ CLINICAL_KNOWLEDGE.sikiInterventions.push(...EXTRA_CLINICAL_BATCH_4.sikiInterven
 CLINICAL_KNOWLEDGE.diagnoses.push(...EXTRA_CLINICAL_BATCH_5.diagnoses);
 CLINICAL_KNOWLEDGE.slkiOutcomes.push(...EXTRA_CLINICAL_BATCH_5.slkiOutcomes);
 CLINICAL_KNOWLEDGE.sikiInterventions.push(...EXTRA_CLINICAL_BATCH_5.sikiInterventions);
-      dsTags: [
-        'Sesak napas',
-        'Batuk berdahak sulit keluar',
-        'Nyeri dada / ulu hati',
-        'Mudah lelah',
-        'Haus terus / mulut kering',
-        'Pusing / lemas'
-      ],
-      doTags: [
-        'RR 28x/menit',
-        'Ronki basah halus',
-        'Sputum kental berlebih',
-        'Skala nyeri 7/10 (NRS)',
-        'Tampak meringis / gelisah',
-        'Mukosa bibir kering',
-        'Turgor kulit menurun',
-        'TD 95/60 mmHg'
-      ],
-      cases: {
+
+const QUICK_ASSESSMENT = {
+  dsTags: [
+    'Sesak napas',
+    'Batuk berdahak sulit keluar',
+    'Nyeri dada / ulu hati',
+    'Mudah lelah',
+    'Haus terus / mulut kering',
+    'Pusing / lemas'
+  ],
+  doTags: [
+    'RR 28x/menit',
+    'Ronki basah halus',
+    'Sputum kental berlebih',
+    'Skala nyeri 7/10 (NRS)',
+    'Tampak meringis / gelisah',
+    'Mukosa bibir kering',
+    'Turgor kulit menurun',
+    'TD 95/60 mmHg'
+  ],
+  cases: {
+    ...
+  }
+};
         respirasi: {
           patientName: 'Tn. A (52 th)',
           patientWard: 'Ruang Paru / Interna',
