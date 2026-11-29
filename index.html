@@ -504,6 +504,3712 @@
      * Seluruh data dirancang mandiri di dalam satu berkas agar siap offline/online di WebView.
      */
     const CLINICAL_KNOWLEDGE = {
+      const EXTRA_CLINICAL_BATCH_25 = {
+  diagnoses: [
+    {
+      id: 'D.0006',
+      code: 'D.0006',
+      name: 'Risiko Aspirasi',
+      urgency: 94,
+      keywords: ['aspirasi', 'tersedak', 'batuk saat makan', 'sulit menelan', 'ngt', 'selang makan', 'penurunan kesadaran', 'muntah'],
+      summary: 'Berisiko mengalami masuknya sekresi gastrointestinal, sekresi orofaring, benda cair atau padat ke saluran trakeobronkhial.',
+      etiologies: [
+        'Penurunan tingkat kesadaran',
+        'Gangguan menelan',
+        'Terpasang selang nasogastrik (NGT) / trakeostomi'
+      ],
+      defaultSlkiCode: 'L.01006',
+      defaultSikiCode: 'I.01018'
+    },
+    {
+      id: 'D.0004',
+      code: 'D.0004',
+      name: 'Gangguan Ventilasi Spontan',
+      urgency: 96,
+      keywords: ['ventilasi spontan', 'kelelahan otot napas', 'penggunaan otot bantu napas berat', 'spo2 turun', 'pco2 meningkat', 'napas dangkal'],
+      summary: 'Penurunan cadangan energi yang mengakibatkan individu tidak mampu bernapas secara adekuat.',
+      etiologies: [
+        'Gangguan metabolisme',
+        'Kelelahan otot pernapasan'
+      ],
+      defaultSlkiCode: 'L.01007',
+      defaultSikiCode: 'I.01021'
+    },
+    {
+      id: 'D.0009',
+      code: 'D.0009',
+      name: 'Perfusi Perifer Tidak Efektif',
+      urgency: 87,
+      keywords: ['akral dingin', 'crt', 'capillary refill', 'nadi perifer lemah', 'warna kulit pucat', 'kesemutan', 'edema perifer'],
+      summary: 'Penurunan sirkulasi darah pada level kapiler yang dapat mengganggu metabolisme tubuh.',
+      etiologies: [
+        'Hiperglikemia',
+        'Penurunan aliran arteri dan/atau vena',
+        'Kurang terpapar informasi tentang faktor pemberat (mis. merokok, gaya hidup monoton)'
+      ],
+      defaultSlkiCode: 'L.02011',
+      defaultSikiCode: 'I.02079'
+    },
+    {
+      id: 'D.0008',
+      code: 'D.0008',
+      name: 'Penurunan Curah Jantung',
+      urgency: 95,
+      keywords: ['palpitasi', 'jantung berdebar', 'ortopnea', 'pnd', 'edema', 'jvp meningkat', 'bradikardia', 'takikardia'],
+      summary: 'Ketidakadekuatan jantung memompa darah untuk memenuhi kebutuhan metabolisme tubuh.',
+      etiologies: [
+        'Perubahan irama jantung',
+        'Perubahan frekuensi jantung',
+        'Perubahan kontraktilitas',
+        'Perubahan preload / afterload'
+      ],
+      defaultSlkiCode: 'L.02008',
+      defaultSikiCode: 'I.02075'
+    },
+    {
+      id: 'D.0012',
+      code: 'D.0012',
+      name: 'Risiko Perdarahan',
+      urgency: 91,
+      keywords: ['perdarahan', 'mimisan', 'hematemesis', 'melena', 'hematuria', 'trombosit rendah', 'pasca operasi', 'antikoagulan'],
+      summary: 'Berisiko mengalami kehilangan darah baik internal (strukturnya) maupun eksternal (terlihat).',
+      etiologies: [
+        'Gangguan koagulasi (mis. trombositopenia)',
+        'Tindakan pembedahan / trauma',
+        'Efek agen farmakologis'
+      ],
+      defaultSlkiCode: 'L.02017',
+      defaultSikiCode: 'I.02067'
+    },
+    {
+      id: 'D.0017',
+      code: 'D.0017',
+      name: 'Risiko Perfusi Serebral Tidak Efektif',
+      urgency: 94,
+      keywords: ['sakit kepala hebat', 'muntah proyektil', 'gcs turun', 'hipertensi berat', 'stroke', 'kelemahan satu sisi', 'pupil anisokor'],
+      summary: 'Berisiko mengalami penurunan sirkulasi darah ke otak.',
+      etiologies: [
+        'Hipertensi',
+        'Aterosklerosis aorta',
+        'Cedera kepala / tumor otak'
+      ],
+      defaultSlkiCode: 'L.02014',
+      defaultSikiCode: 'I.06194'
+    },
+    {
+      id: 'D.0016',
+      code: 'D.0016',
+      name: 'Risiko Perfusi Renal Tidak Efektif',
+      urgency: 82,
+      keywords: ['oliguria', 'urine sedikit', 'ureum kreatinin meningkat', 'edema tungkai', 'hipertensi', 'dehidrasi berat'],
+      summary: 'Berisiko mengalami penurunan sirkulasi darah ke ginjal.',
+      etiologies: [
+        'Disfungsi ginjal',
+        'Hipovolemia / hipotensi',
+        'Asidosis metabolik'
+      ],
+      defaultSlkiCode: 'L.02013',
+      defaultSikiCode: 'I.03101'
+    },
+    {
+      id: 'D.0022',
+      code: 'D.0022',
+      name: 'Hipervolemia',
+      urgency: 89,
+      keywords: ['edema', 'anasarka', 'sesak berbaring', 'ortopnea', 'berat badan naik cepat', 'jvp naik', 'kelebihan cairan'],
+      summary: 'Peningkatan volume cairan intravaskular, interstisial, dan/atau intraselular.',
+      etiologies: [
+        'Gangguan mekanisme regulasi',
+        'Kelebihan asupan cairan / natrium',
+        'Gangguan aliran balik vena'
+      ],
+      defaultSlkiCode: 'L.03020',
+      defaultSikiCode: 'I.03114'
+    },
+    {
+      id: 'D.0020',
+      code: 'D.0020',
+      name: 'Diare',
+      urgency: 83,
+      keywords: ['bab cair', 'diare', 'mencret', 'frekuensi bab meningkat', 'nyeri perut', 'kram abdomen', 'feses lembek'],
+      summary: 'Pengeluaran feses yang sering, lunak, dan tidak berbentuk.',
+      etiologies: [
+        'Proses infeksi / inflamasi gastrointestinal',
+        'Malabsorpsi atau iritasi makanan'
+      ],
+      defaultSlkiCode: 'L.04033',
+      defaultSikiCode: 'I.03101'
+    },
+    {
+      id: 'D.0076',
+      code: 'D.0076',
+      name: 'Nausea',
+      urgency: 74,
+      keywords: ['mual', 'ingin muntah', 'tidak suka makanan', 'saliva meningkat', 'asam lambung naik', 'perut tidak nyaman'],
+      summary: 'Perasaan tidak nyaman pada bagian belakang tenggorok atau lambung yang dapat mengakibatkan muntah.',
+      etiologies: [
+        'Gangguan biokimiawi (mis. uremia, ketoasidosis diabetikum)',
+        'Iritasi lambung / distensi lambung',
+        'Efek obat / kemoterapi'
+      ],
+      defaultSlkiCode: 'L.08065',
+      defaultSikiCode: 'I.03117'
+    },
+    {
+      id: 'D.0027',
+      code: 'D.0027',
+      name: 'Ketidakstabilan Kadar Glukosa Darah',
+      urgency: 90,
+      keywords: ['gula darah', 'gds', 'hipoglikemia', 'hiperglikemia', 'keringat dingin', 'gemetar', 'lemas mendadak', 'poliuria', 'polidipsi'],
+      summary: 'Variasi kadar glukosa darah naik/turun dari rentang normal.',
+      etiologies: [
+        'Disfungsi pankreas / resistensi insulin',
+        'Kepatuhan manajemen diabetes',
+        'Perubahan asupan makanan atau aktivitas fisik'
+      ],
+      defaultSlkiCode: 'L.03022',
+      defaultSikiCode: 'I.03115'
+    },
+    {
+      id: 'D.0037',
+      code: 'D.0037',
+      name: 'Risiko Ketidakimbangan Elektrolit',
+      urgency: 84,
+      keywords: ['elektrolit', 'kalium', 'natrium', 'muntah berulang', 'diare berat', 'kram otot', 'aritmia', 'dehidrasi'],
+      summary: 'Berisiko mengalami perubahan kadar serum elektrolit.',
+      etiologies: [
+        'Ketidakseimbangan cairan',
+        'Kelebihan atau kekurangan volume cairan',
+        'Gangguan mekanisme regulasi (mis. ginjal, endokrin)'
+      ],
+      defaultSlkiCode: 'L.03021',
+      defaultSikiCode: 'I.03122'
+    },
+    {
+      id: 'D.0039',
+      code: 'D.0039',
+      name: 'Risiko Syok',
+      urgency: 97,
+      keywords: ['syok', 'tekanan darah turun drastis', 'nadi cepat lemah', 'akral dingin basah', 'pucat hebat', 'kesadaran menurun'],
+      summary: 'Berisiko mengalami ketidakcukupan aliran darah ke jaringan tubuh, yang dapat mengakibatkan disfungsi seluler yang mengancam jiwa.',
+      etiologies: [
+        'Hipovolemia / perdarahan',
+        'Sepsis / infeksi berat',
+        'Reaksi alergi berat / gangguan jantung'
+      ],
+      defaultSlkiCode: 'L.03032',
+      defaultSikiCode: 'I.02068'
+    },
+    {
+      id: 'D.0049',
+      code: 'D.0049',
+      name: 'Konstipasi',
+      urgency: 68,
+      keywords: ['sembelit', 'susah bab', 'feses keras', 'mengejan', 'defekasi menurun', 'distensi abdomen', 'konstipasi'],
+      summary: 'Penurunan defekasi normal yang disertai pengeluaran feses sulit dan tidak tuntas serta feses kering dan banyak.',
+      etiologies: [
+        'Penurunan motilitas gastrointestinal',
+        'Kurang asupan serat atau cairan',
+        'Kelemahan otot abdomen / tirah baring lama'
+      ],
+      defaultSlkiCode: 'L.04033',
+      defaultSikiCode: 'I.04155'
+    },
+    {
+      id: 'D.0050',
+      code: 'D.0050',
+      name: 'Retensi Urin',
+      urgency: 81,
+      keywords: ['tidak bisa kencing', 'urin tertahan', 'kandung kemih penuh', 'distensi kandung kemih', 'menetes', 'retensi urin'],
+      summary: 'Pengosongan kandung kemih yang tidak lengkap.',
+      etiologies: [
+        'Peningkatan tekanan uretra / obstruksi saluran kemih',
+        'Inhibisi arkus refleks / disfungsi neurologis'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04165'
+    },
+    {
+      id: 'D.0040',
+      code: 'D.0040',
+      name: 'Gangguan Eliminasi Urin',
+      urgency: 73,
+      keywords: ['anyanyangan', 'sering bak', 'nokturia', 'disuria', 'nyeri saat kencing', 'beser', 'inkontinensia'],
+      summary: 'Disfungsi eliminasi urin.',
+      etiologies: [
+        'Penurunan kapasitas kandung kemih',
+        'Iritasi kandung kemih / infeksi saluran kemih',
+        'Gangguan sensorik motorik'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0054',
+      code: 'D.0054',
+      name: 'Gangguan Mobilitas Fisik',
+      urgency: 77,
+      keywords: ['sulit bergerak', 'kaku sendi', 'kekuatan otot menurun', 'hemiparesis', 'fraktur', 'terbatas gerak', 'tirah baring'],
+      summary: 'Keterbatasan dalam gerakan fisik dari satu atau lebih ekstremitas secara mandiri.',
+      etiologies: [
+        'Penurunan kekuatan otot / kontrol motorik',
+        'Nyeri atau kekakuan sendi',
+        'Gangguan muskuloskeletal / neuromuskular'
+      ],
+      defaultSlkiCode: 'L.05042',
+      defaultSikiCode: 'I.05173'
+    },
+    {
+      id: 'D.0055',
+      code: 'D.0055',
+      name: 'Gangguan Pola Tidur',
+      urgency: 66,
+      keywords: ['sulit tidur', 'insomnia', 'sering terbangun', 'tidur tidak puas', 'mengantuk siang hari', 'gelisah malam hari'],
+      summary: 'Gangguan kualitas dan kuantitas waktu tidur akibat faktor eksternal.',
+      etiologies: [
+        'Hambatan lingkungan (mis. kebisingan, pencahayaan, suhu)',
+        'Kurang kontrol tidur / nyeri / cemas'
+      ],
+      defaultSlkiCode: 'L.05045',
+      defaultSikiCode: 'I.05174'
+    },
+    {
+      id: 'D.0057',
+      code: 'D.0057',
+      name: 'Keletihan',
+      urgency: 71,
+      keywords: ['keletihan', 'kelelahan berat', 'kurang energi', 'lesu terus', 'tidak mampu mempertahankan aktivitas', 'fatigue'],
+      summary: 'Penurunan kapasitas kerja fisik dan mental yang tidak kunjung membaik dengan istirahat.',
+      etiologies: [
+        'Status fisiologis (mis. anemia, penyakit kronis, kehamilan)',
+        'Program perawatan / pengobatan jangka panjang',
+        'Stresor psikologis'
+      ],
+      defaultSlkiCode: 'L.05046',
+      defaultSikiCode: 'I.05178'
+    },
+    {
+      id: 'D.0063',
+      code: 'D.0063',
+      name: 'Gangguan Menelan',
+      urgency: 86,
+      keywords: ['sulit menelan', 'disfagia', 'makanan tersangkut', 'batuk saat menelan', 'tersedak makanan', 'ngt'],
+      summary: 'Abnormal mekanisme dan fungsi sistem menelan yang berkaitan dengan defisit struktur atau fungsi oral, faring, atau esofagus.',
+      etiologies: [
+        'Defek neurologis (mis. stroke, cedera kepala)',
+        'Kelemahan otot menelan atau obstruksi faring/esofagus'
+      ],
+      defaultSlkiCode: 'L.06052',
+      defaultSikiCode: 'I.03113'
+    },
+    {
+      id: 'D.0064',
+      code: 'D.0064',
+      name: 'Konfusi Akut',
+      urgency: 88,
+      keywords: ['bingung mendadak', 'disorientasi', 'halusinasi', 'agitasi', 'kacau mental akut', 'delirium'],
+      summary: 'Awitan gangguan kesadaran, perhatian, kognitif, dan persepsi yang reversibel dan terjadi dalam periode singkat.',
+      etiologies: [
+        'Delirium / gangguan metabolik atau infeksi sistemik',
+        'Intoksikasi atau putus zat'
+      ],
+      defaultSlkiCode: 'L.06049',
+      defaultSikiCode: 'I.06190'
+    },
+    {
+      id: 'D.0078',
+      code: 'D.0078',
+      name: 'Nyeri Kronis',
+      urgency: 74,
+      keywords: ['nyeri kronis', 'nyeri lebih dari 3 bulan', 'nyeri berulang', 'nyeri sendi lama', 'nyeri punggung kronis', 'tertekan karena nyeri'],
+      summary: 'Pengalaman sensorik atau emosional yang berkaitan dengan kerusakan jaringan aktual atau fungsional, dengan onset mendadak atau lambat dan berintensitas ringan hingga berat dan konstan, yang berlangsung lebih dari 3 bulan.',
+      etiologies: [
+        'Kondisi muskuloskeletal kronis / neuropati',
+        'Infiltrasi tumor / kondisi kronis menetap'
+      ],
+      defaultSlkiCode: 'L.08066',
+      defaultSikiCode: 'I.08238'
+    },
+    {
+      id: 'D.0074',
+      code: 'D.0074',
+      name: 'Gangguan Rasa Nyaman',
+      urgency: 69,
+      keywords: ['tidak nyaman', 'merasa kurang nyaman', 'gelisah tidak nyaman', 'gatal', 'kembung', 'tidak tenang'],
+      summary: 'Perasaan kurang senang, lega, dan sempurna dalam dimensi fisik, psikospiritual, lingkungan, dan sosial.',
+      etiologies: [
+        'Gejala penyakit',
+        'Kurang pengendalian situasi / lingkungan'
+      ],
+      defaultSlkiCode: 'L.08064',
+      defaultSikiCode: 'I.08236'
+    },
+    {
+      id: 'D.0111',
+      code: 'D.0111',
+      name: 'Defisit Pengetahuan',
+      urgency: 65,
+      keywords: ['tidak tahu', 'kurang paham', 'bertanya tentang penyakit', 'salah persepsi', 'belum mendapat edukasi', 'defisit pengetahuan'],
+      summary: 'Ketiadaan atau kurangnya informasi kognitif yang berkaitan dengan topik tertentu.',
+      etiologies: [
+        'Kurang terpapar informasi',
+        'Ketidaktahuan menemukan sumber informasi',
+        'Keterbatasan kognitif'
+      ],
+      defaultSlkiCode: 'L.12111',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0109',
+      code: 'D.0109',
+      name: 'Defisit Perawatan Diri',
+      urgency: 67,
+      keywords: ['tidak mampu mandi', 'tidak mampu berpakaian', 'tidak mampu makan sendiri', 'tidak mampu ke toilet', 'perawatan diri'],
+      summary: 'Tidak mampu melakukan atau menyelesaikan aktivitas perawatan diri.',
+      etiologies: [
+        'Gangguan muskuloskeletal / neuromuskular',
+        'Kelemahan atau penurunan motivasi/minat'
+      ],
+      defaultSlkiCode: 'L.11103',
+      defaultSikiCode: 'I.11348'
+    },
+    {
+      id: 'D.0131',
+      code: 'D.0131',
+      name: 'Hipotermia',
+      urgency: 93,
+      keywords: ['hipotermia', 'suhu turun', '35', '35,5', '36', 'kedinginan', 'menggigil dingin', 'akral sangat dingin', 'kulit pucat dingin'],
+      summary: 'Suhu tubuh berada di bawah rentang normal tubuh.',
+      etiologies: [
+        'Terpapar suhu lingkungan rendah / ruang dingin',
+        'Kerusakan hipotalamus',
+        'Penurunan laju metabolisme / kekurangan lemak subkutan'
+      ],
+      defaultSlkiCode: 'L.14134',
+      defaultSikiCode: 'I.14507'
+    },
+    {
+      id: 'D.0143',
+      code: 'D.0143',
+      name: 'Risiko Jatuh',
+      urgency: 85,
+      keywords: ['risiko jatuh', 'pusing saat berdiri', 'gaya berjalan tidak stabil', 'lansia', 'penglihatan menurun', 'lemah tungkai', 'riwayat jatuh'],
+      summary: 'Berisiko mengalami kerusakan fisik dan gangguan kesehatan akibat terjatuh.',
+      etiologies: [
+        'Usia >= 65 tahun atau anak',
+        'Penurunan kekuatan ekstremitas bawah / gangguan keseimbangan',
+        'Efek agen farmakologis (mis. sedasi, antihipertensi)'
+      ],
+      defaultSlkiCode: 'L.14138',
+      defaultSikiCode: 'I.14540'
+    },
+    {
+      id: 'D.0139',
+      code: 'D.0139',
+      name: 'Risiko Luka Tekan',
+      urgency: 80,
+      keywords: ['luka tekan', 'dekubitus', 'imobilisasi', 'tirah baring lama', 'penonjolan tulang', 'kulit lembab', 'gesekan'],
+      summary: 'Berisiko mengalami cedera lokal pada kulit dan/atau jaringan di bawahnya, biasanya di atas tonjolan tulang, akibat tekanan atau tekanan kombinasi dengan gesekan.',
+      etiologies: [
+        'Perubahan sirkulasi / penurunan mobilitas fisik',
+        'Penurunan sensasi / status nutrisi tidak adekuat',
+        'Kelembaban kulit / gesekan dan pergeseran'
+      ],
+      defaultSlkiCode: 'L.14125',
+      defaultSikiCode: 'I.14564'
+    }
+  ],
+
+  slkiOutcomes: [
+    {
+      code: 'L.01006',
+      title: 'Tingkat Aspirasi',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Tingkat kesadaran', target: 5 },
+        { label: 'Kemampuan menelan', target: 5 },
+        { label: 'Batuk & dispnea', target: 5 }
+      ]
+    },
+    {
+      code: 'L.01007',
+      title: 'Ventilasi Spontan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Volume tidal & dispnea', target: 5 },
+        { label: 'Penggunaan otot bantu napas', target: 5 },
+        { label: 'PCO2, PO2 & gelisah', target: 5 }
+      ]
+    },
+    {
+      code: 'L.02011',
+      title: 'Perfusi Perifer',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Denyut nadi perifer & warna kulit', target: 5 },
+        { label: 'Pengisian kapiler (CRT) & akral', target: 5 },
+        { label: 'Edema perifer & kelemahan otot', target: 5 }
+      ]
+    },
+    {
+      code: 'L.02008',
+      title: 'Curah Jantung',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kekuatan nadi perifer & tekanan darah', target: 5 },
+        { label: 'Palpitasi, bradikardia & takikardia', target: 5 },
+        { label: 'Dispnea, ortopnea & edema', target: 5 }
+      ]
+    },
+    {
+      code: 'L.02017',
+      title: 'Tingkat Perdarahan',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Perdarahan terlihat & hemoglobin/hematokrit', target: 5 },
+        { label: 'Tekanan darah & frekuensi nadi', target: 5 }
+      ]
+    },
+    {
+      code: 'L.02014',
+      title: 'Perfusi Serebral',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Tingkat kesadaran & nilai GCS', target: 5 },
+        { label: 'Sakit kepala, gelisah & muntah', target: 5 },
+        { label: 'Tekanan darah sistolik/diastolik', target: 5 }
+      ]
+    },
+    {
+      code: 'L.02013',
+      title: 'Perfusi Renal',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Jumlah urine', target: 5 },
+        { label: 'Kadar elektrolit, ureum & kreatinin', target: 4 }
+      ]
+    },
+    {
+      code: 'L.03020',
+      title: 'Keseimbangan Cairan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Asupan cairan & haluaran urine', target: 5 },
+        { label: 'Edema, asites & suara napas tambahan', target: 5 },
+        { label: 'Tekanan darah & turgor kulit', target: 5 }
+      ]
+    },
+    {
+      code: 'L.04033',
+      title: 'Eliminasi Fekal',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Konsistensi & frekuensi feses', target: 5 },
+        { label: 'Peristaltik usus & nyeri/kram abdomen', target: 5 }
+      ]
+    },
+    {
+      code: 'L.08065',
+      title: 'Tingkat Nausea',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Nafsu makan & jumlah saliva', target: 5 },
+        { label: 'Perasaan ingin muntah & pucat', target: 5 }
+      ]
+    },
+    {
+      code: 'L.03022',
+      title: 'Kestabilan Kadar Glukosa Darah',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kadar glukosa dalam darah', target: 5 },
+        { label: 'Lelah/lesu, gemetar & keringat dingin', target: 5 }
+      ]
+    },
+    {
+      code: 'L.03021',
+      title: 'Keseimbangan Elektrolit',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Serum natrium & kalium', target: 5 },
+        { label: 'Kelemahan otot & irama jantung', target: 5 }
+      ]
+    },
+    {
+      code: 'L.03032',
+      title: 'Tingkat Syok',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Kekuatan nadi & tekanan darah arteri rata-rata', target: 5 },
+        { label: 'Tingkat kesadaran & akral', target: 5 }
+      ]
+    },
+    {
+      code: 'L.04034',
+      title: 'Eliminasi Urin',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Sensasi berkemih & distensi kandung kemih', target: 5 },
+        { label: 'Frekuensi & karakteristik urin', target: 5 }
+      ]
+    },
+    {
+      code: 'L.05042',
+      title: 'Mobilitas Fisik',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Pergerakan ekstremitas & kekuatan otot', target: 5 },
+        { label: 'Rentang gerak (ROM) & nyeri', target: 5 }
+      ]
+    },
+    {
+      code: 'L.05045',
+      title: 'Pola Tidur',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Keluhan sulit tidur & sering terjaga', target: 5 },
+        { label: 'Kepuasan tidur & pola tidur', target: 5 }
+      ]
+    },
+    {
+      code: 'L.05046',
+      title: 'Tingkat Keletihan',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Verbalisasi pulih energi & tenaga', target: 5 },
+        { label: 'Lesu & gangguan konsentrasi', target: 5 }
+      ]
+    },
+    {
+      code: 'L.06052',
+      title: 'Status Menelan',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Refleks menelan & kemampuan mengunyah', target: 5 },
+        { label: 'Frekuensi tersedak & batuk', target: 5 }
+      ]
+    },
+    {
+      code: 'L.06049',
+      title: 'Orientasi Kognitif',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Identifikasi diri, waktu & tempat', target: 5 },
+        { label: 'Kewaspadaan & konsentrasi', target: 5 }
+      ]
+    },
+    {
+      code: 'L.08064',
+      title: 'Status Kenyamanan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kesejahteraan fisik & psikologis', target: 5 },
+        { label: 'Keluhan tidak nyaman & gelisah', target: 5 }
+      ]
+    },
+    {
+      code: 'L.12111',
+      title: 'Tingkat Pengetahuan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Perilaku sesuai anjuran & pemahaman proses penyakit', target: 5 },
+        { label: 'Kemampuan menjelaskan kembali informasi', target: 5 }
+      ]
+    },
+    {
+      code: 'L.11103',
+      title: 'Perawatan Diri',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kemampuan mandi, berpakaian & makan', target: 5 },
+        { label: 'Minat melakukan perawatan diri', target: 5 }
+      ]
+    },
+    {
+      code: 'L.14138',
+      title: 'Tingkat Jatuh',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Jatuh saat berdiri & berjalan', target: 5 },
+        { label: 'Jatuh dari tempat tidur & saat transfer', target: 5 }
+      ]
+    }
+  ],
+
+  sikiInterventions: [
+    {
+      code: 'I.01018',
+      title: 'Pencegahan Aspirasi',
+      observasi: [
+        'Monitor tingkat kesadaran, batuk, muntah, dan kemampuan menelan',
+        'Monitor status pernapasan dan bunyi napas tambahan'
+      ],
+      terapeutik: [
+        'Posisikan semi-Fowler (30–45°) atau sesuai indikasi, terutama saat makan atau pemberian nutrisi',
+        'Hindari memberikan makanan/cairan melalui mulut jika ada tanda gangguan menelan berat atau kesadaran menurun'
+      ],
+      edukasi: [
+        'Anjurkan makan perlahan dalam porsi kecil dan tidak berbicara saat mengunyah',
+        'Ajarkan keluarga tanda bahaya tersedak dan posisi aman pasien'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemasangan selang makan / terapi wicara bila diindikasikan'
+      ]
+    },
+    {
+      code: 'I.01021',
+      title: 'Dukungan Ventilasi',
+      observasi: [
+        'Identifikasi adanya kelelahan otot bantu napas dan perubahan status pernapasan',
+        'Monitor status respirasi dan oksigenasi (RR, pola napas, SpO2, AGD)'
+      ],
+      terapeutik: [
+        'Pertahankan kepatenan jalan napas dan atur posisi yang memfasilitasi ventilasi',
+        'Berikan posisi semi-Fowler / Fowler untuk mengurangi beban kerja napas'
+      ],
+      edukasi: [
+        'Ajarkan teknik relaksasi napas dalam secara perlahan sesuai toleransi',
+        'Anjurkan melapor segera jika sesak bertambah berat'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian terapi oksigen atau dukungan ventilasi mekanik sesuai indikasi medis'
+      ]
+    },
+    {
+      code: 'I.02079',
+      title: 'Perawatan Sirkulasi',
+      observasi: [
+        'Periksa sirkulasi perifer (nadi perifer, edema, pengisian kapiler, warna, suhu)',
+        'Identifikasi faktor risiko gangguan sirkulasi perifer'
+      ],
+      terapeutik: [
+        'Hindari pemasangan infus atau pengambilan darah di area keterbatasan perfusi',
+        'Hindari penekanan berlebihan pada ekstremitas dan pertahankan kehangatan lingkungan'
+      ],
+      edukasi: [
+        'Anjurkan berhenti merokok dan menjaga kontrol tekanan darah/gula darah',
+        'Ajarkan perawatan kaki/kulit dan latihan gerak ringan sesuai anjuran'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian obat vaskular / antikoagulan atau pemeriksaan penunjang sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.02075',
+      title: 'Perawatan Jantung',
+      observasi: [
+        'Identifikasi tanda/gejala primer penurunan curah jantung (dispnea, kelelahan, edema)',
+        'Monitor tekanan darah, frekuensi nadi, irama jantung, dan keseimbangan cairan'
+      ],
+      terapeutik: [
+        'Posisikan pasien semi-Fowler atau Fowler dengan kaki ke bawah atau posisi nyaman',
+        'Fasilitasi pasien dan keluarga untuk modifikasi gaya hidup sehat'
+      ],
+      edukasi: [
+        'Anjurkan beraktivitas fisik secara bertahap sesuai toleransi jantung',
+        'Ajarkan mengenali tanda perburukan seperti sesak memberat atau nyeri dada'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian terapi kardiovaskular / diuretik dan pemeriksaan EKG/lab sesuai program medis'
+      ]
+    },
+    {
+      code: 'I.02067',
+      title: 'Pencegahan Perdarahan',
+      observasi: [
+        'Monitor tanda dan gejala perdarahan (mukosa, kulit, drain, urin, feses, muntah)',
+        'Monitor nilai hemoglobin, hematokrit, dan trombosit serta tanda vital'
+      ],
+      terapeutik: [
+        'Pertahankan bed rest selama perdarahan aktif atau risiko tinggi',
+        'Hindari trauma mekanis (sikat gigi terlalu keras, jarum suntik yang tidak perlu, benturan)'
+      ],
+      edukasi: [
+        'Jelaskan tanda dan gejala perdarahan yang perlu segera dilaporkan',
+        'Anjurkan meningkatkan asupan makanan dan cairan sesuai indikasi'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian produk darah, koagulan, atau tindakan hemostasis sesuai indikasi medis'
+      ]
+    },
+    {
+      code: 'I.06194',
+      title: 'Pemantauan Tekanan Intrakranial',
+      observasi: [
+        'Identifikasi penyebab peningkatan TIK dan monitor tingkat kesadaran (GCS)',
+        'Monitor tanda vital, ukuran/reaksi pupil, dan keluhan nyeri kepala atau muntah'
+      ],
+      terapeutik: [
+        'Pertahankan posisi kepala netral / elevasi kepala 15–30° tanpa fleksi/rotasi ekstrem',
+        'Minimalkan rangsangan lingkungan yang memicu peningkatan tekanan intrakranial'
+      ],
+      edukasi: [
+        'Jelaskan tujuan dan prosedur pemantauan neurologis kepada keluarga',
+        'Anjurkan menghindari mengejan kuat atau gerakan mendadak'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian terapi medis dan pemeriksaan CT scan/neurologis sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.03114',
+      title: 'Manajemen Hipervolemia',
+      observasi: [
+        'Periksa tanda dan gejala hipervolemia (edema, ortopnea, JVP meningkat, suara napas tambahan)',
+        'Monitor intake dan output cairan serta berat badan harian'
+      ],
+      terapeutik: [
+        'Timbang berat badan setiap hari pada waktu yang sama dan batasi asupan cairan/garam sesuai indikasi',
+        'Tinggikan kepala tempat tidur bila pasien mengalami sesak/ortopnea'
+      ],
+      edukasi: [
+        'Ajarkan cara mengukur dan mencatat asupan/haluaran cairan serta membatasi garam/cairan',
+        'Anjurkan melapor jika berat badan naik cepat atau sesak bertambah'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian diuretik dan pemantauan elektrolit/fungsi ginjal'
+      ]
+    },
+    {
+      code: 'I.03101',
+      title: 'Manajemen Diare',
+      observasi: [
+        'Identifikasi penyebab diare dan riwayat pemberian makanan/obat',
+        'Monitor warna, volume, frekuensi, dan konsistensi feses serta tanda dehidrasi'
+      ],
+      terapeutik: [
+        'Berikan asupan cairan oral (mis. oralit/air matang) dan jaga kebersihan perianal',
+        'Anjurkan makanan lunak rendah serat pada fase awal sesuai toleransi'
+      ],
+      edukasi: [
+        'Anjurkan menghindari makanan pedas, berminyak, atau memicu iritasi usus',
+        'Ajarkan cuci tangan dan tanda dehidrasi yang harus diwaspadai'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian cairan rehidrasi / antidiare / pemeriksaan feses sesuai indikasi medis'
+      ]
+    },
+    {
+      code: 'I.03117',
+      title: 'Manajemen Mual',
+      observasi: [
+        'Identifikasi pengalaman mual (frekuensi, durasi, tingkat, dan faktor pencetus)',
+        'Monitor asupan nutrisi dan hidrasi pasien'
+      ],
+      terapeutik: [
+        'Kendalikan faktor lingkungan pemicu mual (bau menyengat, ruangan panas)',
+        'Berikan makanan dalam porsi kecil tapi sering, hangat atau suhu ruangan sesuai toleransi'
+      ],
+      edukasi: [
+        'Anjurkan istirahat setelah makan dan hindari berbaring langsung setelah makan',
+        'Ajarkan teknik napas dalam saat rasa mual muncul'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian antiemetik sesuai program terapi medis'
+      ]
+    },
+    {
+      code: 'I.03115',
+      title: 'Manajemen Hiperglikemia',
+      observasi: [
+        'Identifikasi kemungkinan penyebab hiperglikemia dan monitor kadar glukosa darah',
+        'Monitor tanda dan gejala hiperglikemia (poliuria, polidipsi, lemas, mual, napas berbau aseton)'
+      ],
+      terapeutik: [
+        'Berikan asupan cairan oral sesuai indikasi dan pertahankan akses IV bila diperlukan',
+        'Konsultasi medis jika kadar glukosa darah tetap tinggi atau muncul tanda gawat darurat'
+      ],
+      edukasi: [
+        'Ajarkan pengelolaan diabetes dan pemantauan glukosa darah mandiri',
+        'Anjurkan kepatuhan diet dan jadwal pengobatan'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian insulin atau obat antihiperglikemik oral dan pemeriksaan lab sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.03122',
+      title: 'Pemantauan Elektrolit',
+      observasi: [
+        'Identifikasi kemungkinan penyebab ketidakseimbangan elektrolit',
+        'Monitor kadar elektrolit serum dan gejala klinis (kelemahan otot, kram, perubahan irama jantung)'
+      ],
+      terapeutik: [
+        'Atur interval pemantauan elektrolit sesuai kondisi pasien',
+        'Dokumentasikan hasil pemantauan secara berkala'
+      ],
+      edukasi: [
+        'Jelaskan tujuan dan prosedur pemantauan kepada pasien/keluarga',
+        'Informasikan hasil pemantauan dan anjuran diet sesuai kebutuhan klinis'
+      ],
+      kolaborasi: [
+        'Kolaborasi koreksi elektrolit IV atau suplemen oral sesuai program medis'
+      ]
+    },
+    {
+      code: 'I.02068',
+      title: 'Manajemen Syok',
+      observasi: [
+        'Monitor status kardiopulmonal (TD, nadi, RR, SpO2) dan status oksigenasi jaringan',
+        'Monitor status cairan (intake/output, turgor kulit, produksi urine)'
+      ],
+      terapeutik: [
+        'Pertahankan jalan napas paten dan berikan oksigenasi sesuai kebutuhan',
+        'Pasang jalur IV dan posisikan pasien secara aman sesuai kondisi klinis'
+      ],
+      edukasi: [
+        'Jelaskan tindakan yang dilakukan kepada keluarga secara jelas dan tenang'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian cairan resusitasi, vasopresor, dan pemeriksaan penunjang segera'
+      ]
+    },
+    {
+      code: 'I.04155',
+      title: 'Manajemen Konstipasi',
+      observasi: [
+        'Periksa tanda dan gejala konstipasi serta identifikasi faktor penyebab (obat, tirah baring, diet)',
+        'Monitor bising usus dan pola defekasi'
+      ],
+      terapeutik: [
+        'Anjurkan diet tinggi serat dan tingkatkan asupan cairan bila tidak ada kontraindikasi',
+        'Lakukan masase abdomen ringan atau mobilisasi sesuai toleransi'
+      ],
+      edukasi: [
+        'Jelaskan penyebab dan upaya pencegahan konstipasi',
+        'Anjurkan tidak menunda keinginan buang air besar'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian laksatif atau pencahar sesuai indikasi medis'
+      ]
+    },
+    {
+      code: 'I.04165',
+      title: 'Kateterisasi Urin',
+      observasi: [
+        'Monitor distensi kandung kemih, keluhan nyeri/tidak nyaman, dan karakteristik urin',
+        'Monitor kepatenan selang dan kelancaran aliran urin'
+      ],
+      terapeutik: [
+        'Siapkan peralatan secara steril dan lakukan prosedur pemasangan/perawatan kateter dengan teknik aseptik',
+        'Pertahankan kantong urin di bawah posisi kandung kemih dan hindari tekukan selang'
+      ],
+      edukasi: [
+        'Jelaskan tujuan dan prosedur kateterisasi urin kepada pasien/keluarga',
+        'Ajarkan perawatan area kateter dan tanda infeksi saluran kemih'
+      ],
+      kolaborasi: [
+        'Kolaborasi tindakan medis atau pemeriksaan urin bila retensi berlanjut'
+      ]
+    },
+    {
+      code: 'I.04152',
+      title: 'Manajemen Eliminasi Urin',
+      observasi: [
+        'Identifikasi tanda dan gejala retensi atau inkontinensia urin',
+        'Monitor eliminasi urin (frekuensi, konsistensi, aroma, volume, warna)'
+      ],
+      terapeutik: [
+        'Catat waktu dan haluaran berkemih',
+        'Berikan privasi dan lingkungan yang nyaman saat berkemih'
+      ],
+      edukasi: [
+        'Ajarkan mengenali tanda berkemih dan pengaturan asupan cairan sesuai kondisi',
+        'Anjurkan kebersihan area genital yang baik'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemeriksaan urinalisis atau terapi medis sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.05173',
+      title: 'Dukungan Mobilisasi',
+      observasi: [
+        'Identifikasi adanya nyeri atau keluhan fisik lainnya saat bergerak',
+        'Monitor toleransi fisik dalam melakukan pergerakan'
+      ],
+      terapeutik: [
+        'Fasilitasi aktivitas mobilisasi dengan alat bantu (mis. pagar tempat tidur, walker) jika perlu',
+        'Libatkan keluarga untuk membantu pasien dalam meningkatkan pergerakan'
+      ],
+      edukasi: [
+        'Jelaskan tujuan dan prosedur mobilisasi',
+        'Anjurkan melakukan mobilisasi dini secara bertahap sesuai kemampuan'
+      ],
+      kolaborasi: [
+        'Kolaborasi fisioterapi atau rehabilitasi medis bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.05174',
+      title: 'Dukungan Tidur',
+      observasi: [
+        'Identifikasi pola aktivitas dan tidur serta faktor pengganggu tidur',
+        'Identifikasi obat tidur atau kebiasaan sebelum tidur'
+      ],
+      terapeutik: [
+        'Modifikasi lingkungan (pencahayaan, kebisingan, suhu, tempat tidur) agar nyaman',
+        'Tetapkan jadwal tidur rutin dan fasilitasi menghilangkan stres sebelum tidur'
+      ],
+      edukasi: [
+        'Jelaskan pentingnya tidur cukup selama proses pemulihan',
+        'Anjurkan menghindari kafein atau gawai menjelang tidur'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian obat bantu tidur jika diindikasikan secara medis'
+      ]
+    },
+    {
+      code: 'I.03113',
+      title: 'Dukungan Perawatan Diri: Makan/Minum',
+      observasi: [
+        'Identifikasi diet yang dianjurkan dan kemampuan menelan/mengunyah',
+        'Monitor status hidrasi dan kelelahan saat makan'
+      ],
+      terapeutik: [
+        'Atur posisi nyaman (duduk/semi-Fowler) dan sediakan makanan pada suhu yang sesuai',
+        'Bantu sesuai tingkat kemandirian tanpa mengambil alih seluruh aktivitas yang masih bisa dilakukan pasien'
+      ],
+      edukasi: [
+        'Anjurkan makan perlahan dan jaga kebersihan mulut sebelum/sesudah makan'
+      ],
+      kolaborasi: [
+        'Kolaborasi terapi menelan / ahli gizi / pemasangan NGT bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.06190',
+      title: 'Manajemen Delirium',
+      observasi: [
+        'Identifikasi etiologi delirium dan monitor status neurologis/orientasi secara berkala',
+        'Monitor keamanan pasien terhadap risiko cedera akibat agitasi atau kebingungan'
+      ],
+      terapeutik: [
+        'Orientasikan pasien secara berulang terhadap waktu, tempat, dan orang dengan bahasa tenang',
+        'Ciptakan lingkungan aman, tenang, dan hindari fiksasi fisik kecuali benar-benar diperlukan untuk keselamatan'
+      ],
+      edukasi: [
+        'Ajarkan keluarga cara berinteraksi tenang dan membantu orientasi pasien'
+      ],
+      kolaborasi: [
+        'Kolaborasi evaluasi medis terhadap penyebab metabolik/infeksi/obat dan terapi farmakologis bila perlu'
+      ]
+    },
+    {
+      code: 'I.08236',
+      title: 'Manajemen Kenyamanan Lingkungan',
+      observasi: [
+        'Identifikasi sumber ketidaknyamanan (suhu, kebisingan, pencahayaan, bau, keramaian)',
+        'Monitor respons pasien terhadap perubahan lingkungan'
+      ],
+      terapeutik: [
+        'Sediakan lingkungan yang tenang, bersih, dan bersuhu nyaman',
+        'Atur posisi tempat tidur dan barang pribadi agar mudah dijangkau'
+      ],
+      edukasi: [
+        'Jelaskan cara menjaga kenyamanan ruang rawat bersama pasien dan keluarga'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan unit terkait bila ada gangguan fasilitas ruang rawat'
+      ]
+    },
+    {
+      code: 'I.12383',
+      title: 'Edukasi Kesehatan',
+      observasi: [
+        'Identifikasi kesiapan dan kemampuan menerima informasi serta tingkat pemahaman awal',
+        'Identifikasi faktor yang dapat meningkatkan dan menurunkan motivasi perilaku hidup sehat'
+      ],
+      terapeutik: [
+        'Sediakan materi dan media edukasi yang sederhana dan mudah dipahami',
+        'Jadwalkan waktu edukasi sesuai kesepakatan dan beri kesempatan bertanya'
+      ],
+      edukasi: [
+        'Jelaskan faktor risiko kesehatan, proses kondisi/penyakit, dan langkah pencegahan/perawatan',
+        'Anjurkan perilaku hidup bersih dan sehat sesuai kondisi pasien'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan tenaga kesehatan terkait untuk konsistensi edukasi'
+      ]
+    },
+    {
+      code: 'I.11348',
+      title: 'Dukungan Perawatan Diri',
+      observasi: [
+        'Identifikasi kebiasaan aktivitas perawatan diri sesuai usia dan kemampuan',
+        'Monitor tingkat kemandirian pasien'
+      ],
+      terapeutik: [
+        'Sediakan lingkungan yang terapeutik dan perlengkapan perawatan diri yang mudah dijangkau',
+        'Dampingi dalam melakukan perawatan diri sampai mandiri secara bertahap'
+      ],
+      edukasi: [
+        'Anjurkan melakukan perawatan diri secara konsisten sesuai kemampuan'
+      ],
+      kolaborasi: [
+        'Kolaborasi terapi okupasi atau dukungan keluarga bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.14507',
+      title: 'Manajemen Hipotermia',
+      observasi: [
+        'Monitor suhu tubuh secara berkala dan identifikasi penyebab hipotermia',
+        'Monitor tanda dan gejala akibat hipotermia (menggigil, bradikardia, kulit dingin/pucat)'
+      ],
+      terapeutik: [
+        'Sediakan lingkungan yang hangat dan ganti pakaian/linen yang basah atau lembap',
+        'Berikan selimut hangat, penghangatan eksternal bertahap, dan cairan hangat bila sadar dan tidak ada kontraindikasi'
+      ],
+      edukasi: [
+        'Anjurkan keluarga cara menjaga kehangatan pasien dan mengenali tanda hipotermia'
+      ],
+      kolaborasi: [
+        'Kolaborasi penghangatan aktif atau terapi cairan hangat/medis sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.14540',
+      title: 'Pencegahan Jatuh',
+      observasi: [
+        'Identifikasi faktor risiko jatuh (usia, riwayat jatuh, gangguan keseimbangan/penglihatan, obat)',
+        'Monitor kemampuan berpindah dan stabilitas berjalan'
+      ],
+      terapeutik: [
+        'Pastikan roda tempat tidur terkunci, pengaman tempat tidur terpasang, dan lampu malam menyala',
+        'Tempatkan bel panggilan serta barang penting dalam jangkauan pasien'
+      ],
+      edukasi: [
+        'Anjurkan meminta bantuan saat berdiri/berjalan dan mengubah posisi secara perlahan',
+        'Gunakan alas kaki antiselip yang aman'
+      ],
+      kolaborasi: [
+        'Kolaborasi evaluasi obat risiko jatuh atau fisioterapi bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.14564',
+      title: 'Pencegahan Luka Tekan',
+      observasi: [
+        'Periksa kondisi kulit terutama pada area tonjolan tulang (sakrum, tumit, trokanter, oksiput)',
+        'Monitor status nutrisi, kelembaban kulit, dan tingkat mobilitas'
+      ],
+      terapeutik: [
+        'Ubah posisi tubuh secara berkala (mis. tiap 2 jam) dan hindari menyeret pasien saat memindahkan',
+        'Gunakan alas/kasur pendukung tekanan dan jaga kulit tetap bersih serta kering'
+      ],
+      edukasi: [
+        'Ajarkan keluarga teknik reposisi aman dan pemeriksaan kulit harian'
+      ],
+      kolaborasi: [
+        'Kolaborasi ahli gizi untuk dukungan protein/kalori dan tim perawatan luka bila perlu'
+      ]
+    }
+  ]
+};
+
+// Gabungkan ke CLINICAL_KNOWLEDGE yang sudah ada:
+    const EXTRA_CLINICAL_BATCH_3 = {
+  diagnoses: [
+    {
+      id: 'D.0018',
+      code: 'D.0018',
+      name: 'Berat Badan Lebih',
+      urgency: 60,
+      keywords: ['berat badan lebih', 'overweight', 'imt lebih dari 25', 'imt > 25', 'kelebihan berat badan', 'kurang aktivitas'],
+      summary: 'Akumulasi lemak berlebih atau abnormal yang tidak sesuai dengan usia dan jenis kelamin, dengan indeks massa tubuh (IMT) lebih dari 25 kg/m2 pada dewasa.',
+      etiologies: [
+        'Kurang aktivitas fisik harian',
+        'Kelebihan konsumsi energi / porsi makan besar',
+        'Gangguan tidur atau faktor genetik/lingkungan'
+      ],
+      defaultSlkiCode: 'L.03018',
+      defaultSikiCode: 'I.12395'
+    },
+    {
+      id: 'D.0030',
+      code: 'D.0030',
+      name: 'Obesitas',
+      urgency: 64,
+      keywords: ['obesitas', 'imt lebih dari 30', 'imt > 30', 'obesitas sentral', 'lingkar perut berlebih', 'sesak saat berbaring'],
+      summary: 'Akumulasi lemak berlebih atau abnormal yang tidak sesuai dengan usia dan jenis kelamin, serta memenuhi kriteria obesitas (IMT lebih dari 30 kg/m2 pada dewasa).',
+      etiologies: [
+        'Rata-rata aktivitas fisik harian kurang dari yang dianjurkan',
+        'Konsumsi kalori berlebih / pola makan tinggi gula dan lemak',
+        'Faktor psikologis atau metabolik'
+      ],
+      defaultSlkiCode: 'L.03018',
+      defaultSikiCode: 'I.12395'
+    },
+    {
+      id: 'D.0032',
+      code: 'D.0032',
+      name: 'Risiko Defisit Nutrisi',
+      urgency: 74,
+      keywords: ['risiko defisit nutrisi', 'nafsu makan berkurang', 'mual berlanjut', 'gangguan menelan ringan', 'kebutuhan metabolik meningkat', 'asupan kurang'],
+      summary: 'Berisiko mengalami asupan nutrisi tidak cukup untuk memenuhi kebutuhan metabolisme.',
+      etiologies: [
+        'Ketidakmampuan menelan atau mencerna makanan',
+        'Peningkatan kebutuhan metabolisme (mis. infeksi, luka luas, hipertiroid)',
+        'Faktor ekonomi atau psikologis'
+      ],
+      defaultSlkiCode: 'L.03030',
+      defaultSikiCode: 'I.03119'
+    },
+    {
+      id: 'D.0034',
+      code: 'D.0034',
+      name: 'Risiko Hipovolemia',
+      urgency: 82,
+      keywords: ['risiko hipovolemia', 'kehilangan cairan potensial', 'muntah', 'diare', 'asupan cairan kurang', 'demam tinggi', 'luka bakar'],
+      summary: 'Berisiko mengalami penurunan volume cairan intravaskular, interstisial, dan/atau intraselular.',
+      etiologies: [
+        'Kekurangan intake cairan',
+        'Kehilangan cairan abnormal (mis. muntah, diare, evaporasi berlebih)',
+        'Perubahan permeabilitas kapiler'
+      ],
+      defaultSlkiCode: 'L.03028',
+      defaultSikiCode: 'I.03116'
+    },
+    {
+      id: 'D.0036',
+      code: 'D.0036',
+      name: 'Risiko Ketidakseimbangan Cairan',
+      urgency: 80,
+      keywords: ['risiko ketidakseimbangan cairan', 'asites', 'edema', 'luka bakar', 'trauma', 'gangguan ginjal', 'cairan tidak seimbang'],
+      summary: 'Berisiko mengalami penurunan, peningkatan, atau percepatan perpindahan cairan dari intravaskular, interstisial, atau intraselular.',
+      etiologies: [
+        'Penyakit ginjal dan kelenjar',
+        'Trauma / pembedahan / luka bakar',
+        'Asites / obstruksi usus'
+      ],
+      defaultSlkiCode: 'L.03020',
+      defaultSikiCode: 'I.03120'
+    },
+    {
+      id: 'D.0041',
+      code: 'D.0041',
+      name: 'Inkontinensia Fekal',
+      urgency: 75,
+      keywords: ['inkontinensia fekal', 'bab tidak terkontrol', 'feses keluar sendiri', 'tidak mampu menahan bab', 'kelemahan sfingter ani'],
+      summary: 'Perubahan kebiasaan defekasi normal yang ditandai dengan pengeluaran feses yang tidak disadari.',
+      etiologies: [
+        'Kerusakan saraf motorik bawah atau sfingter rektum',
+        'Diare kronis / impaksi feses',
+        'Penurunan kesadaran atau gangguan kognitif'
+      ],
+      defaultSlkiCode: 'L.04033',
+      defaultSikiCode: 'I.04149'
+    },
+    {
+      id: 'D.0058',
+      code: 'D.0058',
+      name: 'Kesiapan Peningkatan Tidur',
+      urgency: 55,
+      keywords: ['kesiapan peningkatan tidur', 'ingin memperbaiki tidur', 'ingin tidur lebih nyenyak', 'pola tidur ingin ditingkatkan'],
+      summary: 'Pola pengaturan tidur yang mendukung pemulihan namun dapat ditingkatkan.',
+      etiologies: [
+        'Keinginan meningkatkan kualitas dan durasi istirahat/tidur',
+        'Penyesuaian gaya hidup sehat'
+      ],
+      defaultSlkiCode: 'L.05045',
+      defaultSikiCode: 'I.05174'
+    },
+    {
+      id: 'D.0128',
+      code: 'D.0128',
+      name: 'Risiko Intoleransi Aktivitas',
+      urgency: 70,
+      keywords: ['risiko intoleransi aktivitas', 'riwayat jantung', 'riwayat paru', 'tirah baring', 'kondisi fisik lemah', 'perlu aktivitas bertahap'],
+      summary: 'Berisiko mengalami ketidakcukupan energi untuk melakukan aktivitas sehari-hari.',
+      etiologies: [
+        'Riwayat intoleransi aktivitas sebelumnya',
+        'Adanya masalah sirkulasi atau pernapasan',
+        'Kurang terlatih melakukan aktivitas fisik'
+      ],
+      defaultSlkiCode: 'L.05047',
+      defaultSikiCode: 'I.05178'
+    },
+    {
+      id: 'D.0062',
+      code: 'D.0062',
+      name: 'Gangguan Memori',
+      urgency: 68,
+      keywords: ['lupa', 'gangguan memori', 'sulit mengingat', 'mudah lupa kejadian baru', 'pikun', 'gangguan kognitif'],
+      summary: 'Ketidakmampuan mengingat beberapa informasi atau perilaku.',
+      etiologies: [
+        'Gangguan neurologis (mis. cedera kepala, stroke, demensia)',
+        'Hipoksia / gangguan sirkulasi serebral',
+        'Efek samping obat atau distorsi lingkungan'
+      ],
+      defaultSlkiCode: 'L.06050',
+      defaultSikiCode: 'I.06188'
+    },
+    {
+      id: 'D.0066',
+      code: 'D.0066',
+      name: 'Penurunan Kapasitas Adaptif Intrakranial',
+      urgency: 95,
+      keywords: ['tik', 'tekanan intrakranial', 'cedera kepala berat', 'gcs menurun', 'pupil anisokor', 'papiledema', 'hipertensi bradikardia'],
+      summary: 'Gangguan mekanisme dinamika intrakranial dalam melakukan kompensasi terhadap stimulus yang dapat menurunkan kapasitas intrakranial.',
+      etiologies: [
+        'Lesi menempati ruang (mis. perdarahan intrakranial, tumor, abses)',
+        'Edema serebral / obstruksi aliran cairan serebrospinal'
+      ],
+      defaultSlkiCode: 'L.06049',
+      defaultSikiCode: 'I.06194'
+    },
+    {
+      id: 'D.0072',
+      code: 'D.0072',
+      name: 'Risiko Disfungsi Neurovaskuler Perifer',
+      urgency: 84,
+      keywords: ['fraktur', 'gips', 'traksi', 'pembengkakan ekstremitas', 'mati rasa', 'kesemutan tungkai', 'neurovaskuler'],
+      summary: 'Berisiko mengalami gangguan sirkulasi, sensasi, dan mobilitas pada ekstremitas.',
+      etiologies: [
+        'Penurunan aliran darah / penekanan mekanis (mis. gips, balutan ketat, fraktur)',
+        'Trauma atau pembedahan ortopedi'
+      ],
+      defaultSlkiCode: 'L.06053',
+      defaultSikiCode: 'I.06195'
+    },
+    {
+      id: 'D.0075',
+      code: 'D.0075',
+      name: 'Ketidaknyamanan Pasca Partum',
+      urgency: 73,
+      keywords: ['pasca melahirkan', 'nifas', 'nyeri perineum', 'kontraksi uterus', 'payudara bengkak', 'ketidaknyamanan pasca partum'],
+      summary: 'Perasaan tidak nyaman yang berhubungan dengan kondisi setelah melahirkan.',
+      etiologies: [
+        'Trauma perineum selama persalinan dan kelahiran',
+        'Involusi uterus / pembengkakan payudara',
+        'Hemoroidektomi atau jahitan episiotomi'
+      ],
+      defaultSlkiCode: 'L.07061',
+      defaultSikiCode: 'I.07216'
+    },
+    {
+      id: 'D.0079',
+      code: 'D.0079',
+      name: 'Nyeri Melahirkan',
+      urgency: 82,
+      keywords: ['kontraksi persalinan', 'nyeri melahirkan', 'his', 'pembukaan serviks', 'persalinan', 'nyeri panggul melahirkan'],
+      summary: 'Pengalaman sensorik dan emosional yang bervariasi dari menyenangkan sampai tidak menyenangkan yang berhubungan dengan persalinan dan kelahiran.',
+      etiologies: [
+        'Dilatasi serviks dan penurunan bagian terendah janin',
+        'Kontraksi uterus selama kala I–III persalinan'
+      ],
+      defaultSlkiCode: 'L.08066',
+      defaultSikiCode: 'I.08234'
+    },
+    {
+      id: 'D.0081',
+      code: 'D.0081',
+      name: 'Berduka',
+      urgency: 71,
+      keywords: ['berduka', 'kehilangan', 'meninggal', 'sedih mendalam', 'menangis terus', 'merasa hampa', 'duka cita'],
+      summary: 'Respons psikologis yang ditunjukkan oleh individu akibat kehilangan (orang, objek, fungsi, status, atau hubungan yang bermakna).',
+      etiologies: [
+        'Kematian keluarga atau orang terdekat',
+        'Kehilangan fungsi tubuh, pekerjaan, atau status sosial'
+      ],
+      defaultSlkiCode: 'L.09094',
+      defaultSikiCode: 'I.09323'
+    },
+    {
+      id: 'D.0083',
+      code: 'D.0083',
+      name: 'Gangguan Citra Tubuh',
+      urgency: 68,
+      keywords: ['citra tubuh', 'malu dengan bentuk tubuh', 'tidak menerima perubahan tubuh', 'stoma', 'amputasi', 'bekas luka besar'],
+      summary: 'Perubahan persepsi tentang penampilan, struktur, dan fungsi fisik individu.',
+      etiologies: [
+        'Perubahan struktur/bentuk tubuh (mis. amputasi, luka bakar, mastektomi, stoma)',
+        'Perubahan fungsi tubuh akibat penyakit atau terapi'
+      ],
+      defaultSlkiCode: 'L.09067',
+      defaultSikiCode: 'I.09305'
+    },
+    {
+      id: 'D.0084',
+      code: 'D.0084',
+      name: 'Gangguan Identitas Diri',
+      urgency: 65,
+      keywords: ['gangguan identitas diri', 'bingung peran diri', 'tidak jelas siapa dirinya', 'perubahan identitas'],
+      summary: 'Ketidakmampuan mempertahankan persepsi yang utuh dan berkesinambungan tentang identitas diri.',
+      etiologies: [
+        'Transisi perkembangan atau krisis identitas',
+        'Perubahan peran sosial / penyakit kronis'
+      ],
+      defaultSlkiCode: 'L.09070',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0085',
+      code: 'D.0085',
+      name: 'Gangguan Persepsi Sensori',
+      urgency: 83,
+      keywords: ['halusinasi', 'mendengar bisikan', 'melihat bayangan', 'gangguan persepsi', 'distorsi sensori', 'berbicara sendiri'],
+      summary: 'Perubahan persepsi terhadap stimulus baik internal maupun eksternal yang disertai dengan respons yang berkurang, berlebihan, atau terdistorsi.',
+      etiologies: [
+        'Gangguan penglihatan, pendengaran, atau proses pikir',
+        'Ketidakseimbangan biokimiawi / stres berat'
+      ],
+      defaultSlkiCode: 'L.09083',
+      defaultSikiCode: 'I.09288'
+    },
+    {
+      id: 'D.0086',
+      code: 'D.0086',
+      name: 'Harga Diri Rendah Kronis',
+      urgency: 67,
+      keywords: ['harga diri rendah kronis', 'merasa tidak berguna lama', 'merasa gagal terus', 'menarik diri lama', 'mengkritik diri terus'],
+      summary: 'Evaluasi atau perasaan negatif terhadap diri sendiri atau kemampuan klien yang berlangsung lama dan terus-menerus.',
+      etiologies: [
+        'Kegagalan berulang / riwayat penolakan atau trauma psikososial',
+        'Penyakit kronis atau perubahan peran jangka panjang'
+      ],
+      defaultSlkiCode: 'L.09069',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0087',
+      code: 'D.0087',
+      name: 'Harga Diri Rendah Situasional',
+      urgency: 66,
+      keywords: ['harga diri rendah situasional', 'merasa tidak mampu saat sakit', 'malu akibat kondisi saat ini', 'minder mendadak'],
+      summary: 'Evaluasi atau perasaan negatif terhadap diri sendiri atau kemampuan klien sebagai respons terhadap situasi saat ini.',
+      etiologies: [
+        'Perubahan peran / penurunan fungsi tubuh mendadak',
+        'Kegagalan atau ketidakmampuan menghadapi situasi tertentu'
+      ],
+      defaultSlkiCode: 'L.09069',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0088',
+      code: 'D.0088',
+      name: 'Keputusasaan',
+      urgency: 79,
+      keywords: ['putus asa', 'tidak ada harapan', 'pasrah menyerah', 'masa depan suram', 'tidak melihat jalan keluar'],
+      summary: 'Kondisi subjektif individu yang memandang tidak ada alternatif pemecahan masalah yang tersedia.',
+      etiologies: [
+        'Stres jangka panjang / penyakit terminal atau kronis',
+        'Kehilangan kepercayaan terhadap nilai atau dukungan sosial'
+      ],
+      defaultSlkiCode: 'L.09076',
+      defaultSikiCode: 'I.09274'
+    },
+    {
+      id: 'D.0092',
+      code: 'D.0092',
+      name: 'Ketidakberdayaan',
+      urgency: 74,
+      keywords: ['tidak berdaya', 'tidak punya kendali', 'bergantung penuh', 'frustrasi karena tidak bisa mengontrol keadaan'],
+      summary: 'Persepsi bahwa tindakan seseorang tidak akan memengaruhi hasil secara signifikan; persepsi kurang kontrol atas situasi saat ini atau yang akan datang.',
+      etiologies: [
+        'Program perawatan atau regimen pengobatan yang kompleks',
+        'Lingkungan perawatan yang kurang memberi ruang kontrol pada pasien'
+      ],
+      defaultSlkiCode: 'L.09071',
+      defaultSikiCode: 'I.09307'
+    },
+    {
+      id: 'D.0096',
+      code: 'D.0096',
+      name: 'Koping Tidak Efektif',
+      urgency: 73,
+      keywords: ['koping tidak efektif', 'tidak mampu mengatasi masalah', 'stres berlebihan', 'sulit mengambil keputusan', 'perilaku destruktif'],
+      summary: 'Ketidakmampuan menilai dan menanggapi stresor dengan/atau kemampuan menggunakan sumber-sumber yang diperlukan untuk mengatasi masalah adaptif.',
+      etiologies: [
+        'Perubahan ritme kehidupan / krisis situasional atau maturasi',
+        'Kurang dukungan sosial atau ketidakpercayaan terhadap kemampuan koping'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09326'
+    },
+    {
+      id: 'D.0099',
+      code: 'D.0099',
+      name: 'Perilaku Kesehatan Cenderung Berisiko',
+      urgency: 69,
+      keywords: ['merokok', 'alkohol', 'tidak mau periksa', 'pola hidup tidak sehat', 'mengabaikan anjuran kesehatan', 'perilaku berisiko'],
+      summary: 'Hambatan kemampuan dalam mengubah gaya hidup/perilaku untuk memperbaiki status kesehatan.',
+      etiologies: [
+        'Kurang dukungan sosial / sikap negatif terhadap layanan kesehatan',
+        'Stresor atau kurang pemahaman risiko jangka panjang'
+      ],
+      defaultSlkiCode: 'L.12107',
+      defaultSikiCode: 'I.12464'
+    },
+    {
+      id: 'D.0114',
+      code: 'D.0114',
+      name: 'Ketidakpatuhan',
+      urgency: 75,
+      keywords: ['tidak patuh minum obat', 'putus obat', 'tidak mengikuti diet', 'melanggar anjuran terapi', 'ketidakpatuhan'],
+      summary: 'Perilaku individu dan/atau pemberi asuhan tidak mengikuti rencana perawatan atau pengobatan yang telah disepakati dengan tenaga kesehatan.',
+      etiologies: [
+        'Program terapi kompleks atau biaya/akses pengobatan',
+        'Efek samping obat atau kurang motivasi/pemahaman'
+      ],
+      defaultSlkiCode: 'L.12110',
+      defaultSikiCode: 'I.12478'
+    },
+    {
+      id: 'D.0115',
+      code: 'D.0115',
+      name: 'Manajemen Kesehatan Tidak Efektif',
+      urgency: 72,
+      keywords: ['manajemen kesehatan tidak efektif', 'gagal mengelola penyakit', 'gejala penyakit memburuk', 'tidak mampu mengatur perawatan'],
+      summary: 'Pola pengaturan dan pengintegrasian penanganan masalah kesehatan ke dalam kehidupan sehari-hari tidak memuaskan untuk mencapai status kesehatan yang diharapkan.',
+      etiologies: [
+        'Kompleksitas sistem pelayanan kesehatan / regimen terapi',
+        'Kurang dukungan keluarga atau konflik pengambilan keputusan'
+      ],
+      defaultSlkiCode: 'L.12104',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0117',
+      code: 'D.0117',
+      name: 'Pemeliharaan Kesehatan Tidak Efektif',
+      urgency: 70,
+      keywords: ['pemeliharaan kesehatan tidak efektif', 'tidak mampu memelihara kesehatan', 'lingkungan tidak sehat', 'tidak memanfaatkan fasilitas kesehatan'],
+      summary: 'Ketidakmampuan mengidentifikasi, mengelola, dan/atau menemukan bantuan untuk mempertahankan kesehatan.',
+      etiologies: [
+        'Ketidakcukupan sumber daya (finansial, fasilitas, dukungan)',
+        'Gangguan kognitif atau kurang pengetahuan dasar kesehatan'
+      ],
+      defaultSlkiCode: 'L.12106',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0119',
+      code: 'D.0119',
+      name: 'Gangguan Komunikasi Verbal',
+      urgency: 74,
+      keywords: ['sulit bicara', 'afasia', 'disartria', 'bicara pelo', 'tidak mampu berbicara', 'gangguan komunikasi verbal'],
+      summary: 'Penurunan, perlambatan, atau ketiadaan kemampuan untuk menerima, memproses, mengirim, dan/atau menggunakan sistem simbol.',
+      etiologies: [
+        'Gangguan neuromuskular / gangguan sistem saraf pusat (mis. stroke)',
+        'Gangguan pendengaran / hambatan fisik (mis. selang endotrakeal, trakeostomi)'
+      ],
+      defaultSlkiCode: 'L.13118',
+      defaultSikiCode: 'I.13492'
+    },
+    {
+      id: 'D.0121',
+      code: 'D.0121',
+      name: 'Isolasi Sosial',
+      urgency: 68,
+      keywords: ['isolasi sosial', 'menyendiri', 'menghindari orang lain', 'tidak mau berinteraksi', 'merasa sendiri', 'afek datar'],
+      summary: 'Ketidakmampuan untuk membina hubungan yang erat, hangat, terbuka, dan independen dengan orang lain.',
+      etiologies: [
+        'Keterlambatan perkembangan atau perubahan penampilan fisik',
+        'Ketidakadekuatan sumber daya personal / stresor psikososial'
+      ],
+      defaultSlkiCode: 'L.13116',
+      defaultSikiCode: 'I.13498'
+    },
+    {
+      id: 'D.0136',
+      code: 'D.0136',
+      name: 'Risiko Cedera',
+      urgency: 82,
+      keywords: ['risiko cedera', 'bahaya lingkungan', 'lantai licin', 'penurunan kesadaran', 'kejang', 'gangguan penglihatan', 'risiko cedera'],
+      summary: 'Berisiko mengalami bahaya atau kerusakan fisik yang menyebabkan seseorang tidak lagi sepenuhnya sehat atau dalam kondisi baik.',
+      etiologies: [
+        'Paparan bahaya lingkungan (mis. lantai licin, benda tajam, suhu ekstrem)',
+        'Gangguan sensori/motorik, kejang, atau hipoksia jaringan'
+      ],
+      defaultSlkiCode: 'L.14136',
+      defaultSikiCode: 'I.14537'
+    },
+    {
+      id: 'D.0149',
+      code: 'D.0149',
+      name: 'Termoregulasi Tidak Efektif',
+      urgency: 85,
+      keywords: ['termoregulasi tidak efektif', 'suhu naik turun', 'fluktuasi suhu', 'bayi baru lahir suhu', 'suhu tidak stabil'],
+      summary: 'Fluktuasi suhu antara hipotermia dan hipertermia.',
+      etiologies: [
+        'Stimulasi pusat termoregulasi hipotalamus',
+        'Fluktuasi suhu lingkungan atau imaturitas regulasi suhu (mis. neonatus)'
+      ],
+      defaultSlkiCode: 'L.14134',
+      defaultSikiCode: 'I.14578'
+    }
+  ],
+
+  slkiOutcomes: [
+    {
+      code: 'L.03018',
+      title: 'Berat Badan',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Berat badan & indeks massa tubuh (IMT)', target: 4 },
+        { label: 'Tebal lipatan kulit & asupan nutrisi sesuai target', target: 4 }
+      ]
+    },
+    {
+      code: 'L.06050',
+      title: 'Memori',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kemampuan mengingat informasi baru & lama', target: 5 },
+        { label: 'Kemampuan melakukan tugas/perilaku yang dipelajari', target: 5 }
+      ]
+    },
+    {
+      code: 'L.06053',
+      title: 'Perfusi Perifer & Neurovaskuler',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Sensasi ekstremitas & pergerakan jari/tungkai', target: 5 },
+        { label: 'Pengisian kapiler, warna kulit & nyeri ekstremitas', target: 5 }
+      ]
+    },
+    {
+      code: 'L.07061',
+      title: 'Status Kenyamanan Pasca Partum',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Nyeri/ketidaknyamanan perineum & kontraksi uterus', target: 5 },
+        { label: 'Kenyamanan menyusui & istirahat ibu', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09094',
+      title: 'Tingkat Berduka',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Penerimaan terhadap kehilangan & harapan masa depan', target: 4 },
+        { label: 'Pola tidur & fungsi sosial', target: 4 }
+      ]
+    },
+    {
+      code: 'L.09067',
+      title: 'Citra Tubuh',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Verbalisasi perasaan puas terhadap bagian/fungsi tubuh', target: 5 },
+        { label: 'Perilaku menyembunyikan/menghindari bagian tubuh', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09070',
+      title: 'Identitas Diri',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Pernyataan kejelasan peran & identitas diri', target: 5 },
+        { label: 'Konsistensi perilaku sesuai nilai diri', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09083',
+      title: 'Persepsi Sensori',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Verbalisasi distorsi sensori / halusinasi', target: 5 },
+        { label: 'Respons perilaku terhadap stimulus lingkungan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09069',
+      title: 'Harga Diri',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Penilaian diri positif & penerimaan kemampuan diri', target: 5 },
+        { label: 'Kontak mata & postur tubuh terbuka', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09076',
+      title: 'Harapan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Keterlibatan dalam perawatan & perencanaan tujuan', target: 5 },
+        { label: 'Optimisme dan inisiatif aktivitas', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09071',
+      title: 'Keberdayaan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Pernyataan mampu mengontrol situasi/perawatan', target: 5 },
+        { label: 'Partisipasi aktif dalam keputusan perawatan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09086',
+      title: 'Status Koping',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Kemampuan memenuhi peran & perilaku koping adaptif', target: 5 },
+        { label: 'Verbalisasi kemampuan mengatasi masalah', target: 5 }
+      ]
+    },
+    {
+      code: 'L.12107',
+      title: 'Perilaku Kesehatan',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Penerimaan perubahan status
+CLINICAL_KNOWLEDGE.diagnoses.push(...EXTRA_CLINICAL_BATCH_25.diagnoses);
+CLINICAL_KNOWLEDGE.slkiOutcomes.push(...EXTRA_CLINICAL_BATCH_25.slkiOutcomes);
+CLINICAL_KNOWLEDGE.sikiInterventions.push(...EXTRA_CLINICAL_BATCH_25.sikiInterventions);
+          const EXTRA_CLINICAL_BATCH_3 = {
+  diagnoses: [
+    {
+      id: 'D.0018',
+      code: 'D.0018',
+      name: 'Berat Badan Lebih',
+      urgency: 60,
+      keywords: ['berat badan lebih', 'overweight', 'imt lebih dari 25', 'imt > 25', 'kelebihan berat badan', 'kurang aktivitas'],
+      summary: 'Akumulasi lemak berlebih atau abnormal yang tidak sesuai dengan usia dan jenis kelamin, dengan indeks massa tubuh (IMT) lebih dari 25 kg/m2 pada dewasa.',
+      etiologies: [
+        'Kurang aktivitas fisik harian',
+        'Kelebihan konsumsi energi / porsi makan besar',
+        'Gangguan tidur atau faktor genetik/lingkungan'
+      ],
+      defaultSlkiCode: 'L.03018',
+      defaultSikiCode: 'I.12395'
+    },
+    {
+      id: 'D.0030',
+      code: 'D.0030',
+      name: 'Obesitas',
+      urgency: 64,
+      keywords: ['obesitas', 'imt lebih dari 30', 'imt > 30', 'obesitas sentral', 'lingkar perut berlebih', 'sesak saat berbaring'],
+      summary: 'Akumulasi lemak berlebih atau abnormal yang tidak sesuai dengan usia dan jenis kelamin, serta memenuhi kriteria obesitas (IMT lebih dari 30 kg/m2 pada dewasa).',
+      etiologies: [
+        'Rata-rata aktivitas fisik harian kurang dari yang dianjurkan',
+        'Konsumsi kalori berlebih / pola makan tinggi gula dan lemak',
+        'Faktor psikologis atau metabolik'
+      ],
+      defaultSlkiCode: 'L.03018',
+      defaultSikiCode: 'I.12395'
+    },
+    {
+      id: 'D.0032',
+      code: 'D.0032',
+      name: 'Risiko Defisit Nutrisi',
+      urgency: 74,
+      keywords: ['risiko defisit nutrisi', 'nafsu makan berkurang', 'mual berlanjut', 'gangguan menelan ringan', 'kebutuhan metabolik meningkat', 'asupan kurang'],
+      summary: 'Berisiko mengalami asupan nutrisi tidak cukup untuk memenuhi kebutuhan metabolisme.',
+      etiologies: [
+        'Ketidakmampuan menelan atau mencerna makanan',
+        'Peningkatan kebutuhan metabolisme (mis. infeksi, luka luas, hipertiroid)',
+        'Faktor ekonomi atau psikologis'
+      ],
+      defaultSlkiCode: 'L.03030',
+      defaultSikiCode: 'I.03119'
+    },
+    {
+      id: 'D.0034',
+      code: 'D.0034',
+      name: 'Risiko Hipovolemia',
+      urgency: 82,
+      keywords: ['risiko hipovolemia', 'kehilangan cairan potensial', 'muntah', 'diare', 'asupan cairan kurang', 'demam tinggi', 'luka bakar'],
+      summary: 'Berisiko mengalami penurunan volume cairan intravaskular, interstisial, dan/atau intraselular.',
+      etiologies: [
+        'Kekurangan intake cairan',
+        'Kehilangan cairan abnormal (mis. muntah, diare, evaporasi berlebih)',
+        'Perubahan permeabilitas kapiler'
+      ],
+      defaultSlkiCode: 'L.03028',
+      defaultSikiCode: 'I.03116'
+    },
+    {
+      id: 'D.0036',
+      code: 'D.0036',
+      name: 'Risiko Ketidakseimbangan Cairan',
+      urgency: 80,
+      keywords: ['risiko ketidakseimbangan cairan', 'asites', 'edema', 'luka bakar', 'trauma', 'gangguan ginjal', 'cairan tidak seimbang'],
+      summary: 'Berisiko mengalami penurunan, peningkatan, atau percepatan perpindahan cairan dari intravaskular, interstisial, atau intraselular.',
+      etiologies: [
+        'Penyakit ginjal dan kelenjar',
+        'Trauma / pembedahan / luka bakar',
+        'Asites / obstruksi usus'
+      ],
+      defaultSlkiCode: 'L.03020',
+      defaultSikiCode: 'I.03120'
+    },
+    {
+      id: 'D.0041',
+      code: 'D.0041',
+      name: 'Inkontinensia Fekal',
+      urgency: 75,
+      keywords: ['inkontinensia fekal', 'bab tidak terkontrol', 'feses keluar sendiri', 'tidak mampu menahan bab', 'kelemahan sfingter ani'],
+      summary: 'Perubahan kebiasaan defekasi normal yang ditandai dengan pengeluaran feses yang tidak disadari.',
+      etiologies: [
+        'Kerusakan saraf motorik bawah atau sfingter rektum',
+        'Diare kronis / impaksi feses',
+        'Penurunan kesadaran atau gangguan kognitif'
+      ],
+      defaultSlkiCode: 'L.04033',
+      defaultSikiCode: 'I.04149'
+    },
+    {
+      id: 'D.0058',
+      code: 'D.0058',
+      name: 'Kesiapan Peningkatan Tidur',
+      urgency: 55,
+      keywords: ['kesiapan peningkatan tidur', 'ingin memperbaiki tidur', 'ingin tidur lebih nyenyak', 'pola tidur ingin ditingkatkan'],
+      summary: 'Pola pengaturan tidur yang mendukung pemulihan namun dapat ditingkatkan.',
+      etiologies: [
+        'Keinginan meningkatkan kualitas dan durasi istirahat/tidur',
+        'Penyesuaian gaya hidup sehat'
+      ],
+      defaultSlkiCode: 'L.05045',
+      defaultSikiCode: 'I.05174'
+    },
+    {
+      id: 'D.0128',
+      code: 'D.0128',
+      name: 'Risiko Intoleransi Aktivitas',
+      urgency: 70,
+      keywords: ['risiko intoleransi aktivitas', 'riwayat jantung', 'riwayat paru', 'tirah baring', 'kondisi fisik lemah', 'perlu aktivitas bertahap'],
+      summary: 'Berisiko mengalami ketidakcukupan energi untuk melakukan aktivitas sehari-hari.',
+      etiologies: [
+        'Riwayat intoleransi aktivitas sebelumnya',
+        'Adanya masalah sirkulasi atau pernapasan',
+        'Kurang terlatih melakukan aktivitas fisik'
+      ],
+      defaultSlkiCode: 'L.05047',
+      defaultSikiCode: 'I.05178'
+    },
+    {
+      id: 'D.0062',
+      code: 'D.0062',
+      name: 'Gangguan Memori',
+      urgency: 68,
+      keywords: ['lupa', 'gangguan memori', 'sulit mengingat', 'mudah lupa kejadian baru', 'pikun', 'gangguan kognitif'],
+      summary: 'Ketidakmampuan mengingat beberapa informasi atau perilaku.',
+      etiologies: [
+        'Gangguan neurologis (mis. cedera kepala, stroke, demensia)',
+        'Hipoksia / gangguan sirkulasi serebral',
+        'Efek samping obat atau distorsi lingkungan'
+      ],
+      defaultSlkiCode: 'L.06050',
+      defaultSikiCode: 'I.06188'
+    },
+    {
+      id: 'D.0066',
+      code: 'D.0066',
+      name: 'Penurunan Kapasitas Adaptif Intrakranial',
+      urgency: 95,
+      keywords: ['tik', 'tekanan intrakranial', 'cedera kepala berat', 'gcs menurun', 'pupil anisokor', 'papiledema', 'hipertensi bradikardia'],
+      summary: 'Gangguan mekanisme dinamika intrakranial dalam melakukan kompensasi terhadap stimulus yang dapat menurunkan kapasitas intrakranial.',
+      etiologies: [
+        'Lesi menempati ruang (mis. perdarahan intrakranial, tumor, abses)',
+        'Edema serebral / obstruksi aliran cairan serebrospinal'
+      ],
+      defaultSlkiCode: 'L.06049',
+      defaultSikiCode: 'I.06194'
+    },
+    {
+      id: 'D.0072',
+      code: 'D.0072',
+      name: 'Risiko Disfungsi Neurovaskuler Perifer',
+      urgency: 84,
+      keywords: ['fraktur', 'gips', 'traksi', 'pembengkakan ekstremitas', 'mati rasa', 'kesemutan tungkai', 'neurovaskuler'],
+      summary: 'Berisiko mengalami gangguan sirkulasi, sensasi, dan mobilitas pada ekstremitas.',
+      etiologies: [
+        'Penurunan aliran darah / penekanan mekanis (mis. gips, balutan ketat, fraktur)',
+        'Trauma atau pembedahan ortopedi'
+      ],
+      defaultSlkiCode: 'L.06053',
+      defaultSikiCode: 'I.06195'
+    },
+    {
+      id: 'D.0075',
+      code: 'D.0075',
+      name: 'Ketidaknyamanan Pasca Partum',
+      urgency: 73,
+      keywords: ['pasca melahirkan', 'nifas', 'nyeri perineum', 'kontraksi uterus', 'payudara bengkak', 'ketidaknyamanan pasca partum'],
+      summary: 'Perasaan tidak nyaman yang berhubungan dengan kondisi setelah melahirkan.',
+      etiologies: [
+        'Trauma perineum selama persalinan dan kelahiran',
+        'Involusi uterus / pembengkakan payudara',
+        'Hemoroidektomi atau jahitan episiotomi'
+      ],
+      defaultSlkiCode: 'L.07061',
+      defaultSikiCode: 'I.07216'
+    },
+    {
+      id: 'D.0079',
+      code: 'D.0079',
+      name: 'Nyeri Melahirkan',
+      urgency: 82,
+      keywords: ['kontraksi persalinan', 'nyeri melahirkan', 'his', 'pembukaan serviks', 'persalinan', 'nyeri panggul melahirkan'],
+      summary: 'Pengalaman sensorik dan emosional yang bervariasi dari menyenangkan sampai tidak menyenangkan yang berhubungan dengan persalinan dan kelahiran.',
+      etiologies: [
+        'Dilatasi serviks dan penurunan bagian terendah janin',
+        'Kontraksi uterus selama kala I–III persalinan'
+      ],
+      defaultSlkiCode: 'L.08066',
+      defaultSikiCode: 'I.08234'
+    },
+    {
+      id: 'D.0081',
+      code: 'D.0081',
+      name: 'Berduka',
+      urgency: 71,
+      keywords: ['berduka', 'kehilangan', 'meninggal', 'sedih mendalam', 'menangis terus', 'merasa hampa', 'duka cita'],
+      summary: 'Respons psikologis yang ditunjukkan oleh individu akibat kehilangan (orang, objek, fungsi, status, atau hubungan yang bermakna).',
+      etiologies: [
+        'Kematian keluarga atau orang terdekat',
+        'Kehilangan fungsi tubuh, pekerjaan, atau status sosial'
+      ],
+      defaultSlkiCode: 'L.09094',
+      defaultSikiCode: 'I.09323'
+    },
+    {
+      id: 'D.0083',
+      code: 'D.0083',
+      name: 'Gangguan Citra Tubuh',
+      urgency: 68,
+      keywords: ['citra tubuh', 'malu dengan bentuk tubuh', 'tidak menerima perubahan tubuh', 'stoma', 'amputasi', 'bekas luka besar'],
+      summary: 'Perubahan persepsi tentang penampilan, struktur, dan fungsi fisik individu.',
+      etiologies: [
+        'Perubahan struktur/bentuk tubuh (mis. amputasi, luka bakar, mastektomi, stoma)',
+        'Perubahan fungsi tubuh akibat penyakit atau terapi'
+      ],
+      defaultSlkiCode: 'L.09067',
+      defaultSikiCode: 'I.09305'
+    },
+    {
+      id: 'D.0084',
+      code: 'D.0084',
+      name: 'Gangguan Identitas Diri',
+      urgency: 65,
+      keywords: ['gangguan identitas diri', 'bingung peran diri', 'tidak jelas siapa dirinya', 'perubahan identitas'],
+      summary: 'Ketidakmampuan mempertahankan persepsi yang utuh dan berkesinambungan tentang identitas diri.',
+      etiologies: [
+        'Transisi perkembangan atau krisis identitas',
+        'Perubahan peran sosial / penyakit kronis'
+      ],
+      defaultSlkiCode: 'L.09070',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0085',
+      code: 'D.0085',
+      name: 'Gangguan Persepsi Sensori',
+      urgency: 83,
+      keywords: ['halusinasi', 'mendengar bisikan', 'melihat bayangan', 'gangguan persepsi', 'distorsi sensori', 'berbicara sendiri'],
+      summary: 'Perubahan persepsi terhadap stimulus baik internal maupun eksternal yang disertai dengan respons yang berkurang, berlebihan, atau terdistorsi.',
+      etiologies: [
+        'Gangguan penglihatan, pendengaran, atau proses pikir',
+        'Ketidakseimbangan biokimiawi / stres berat'
+      ],
+      defaultSlkiCode: 'L.09083',
+      defaultSikiCode: 'I.09288'
+    },
+    {
+      id: 'D.0086',
+      code: 'D.0086',
+      name: 'Harga Diri Rendah Kronis',
+      urgency: 67,
+      keywords: ['harga diri rendah kronis', 'merasa tidak berguna lama', 'merasa gagal terus', 'menarik diri lama', 'mengkritik diri terus'],
+      summary: 'Evaluasi atau perasaan negatif terhadap diri sendiri atau kemampuan klien yang berlangsung lama dan terus-menerus.',
+      etiologies: [
+        'Kegagalan berulang / riwayat penolakan atau trauma psikososial',
+        'Penyakit kronis atau perubahan peran jangka panjang'
+      ],
+      defaultSlkiCode: 'L.09069',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0087',
+      code: 'D.0087',
+      name: 'Harga Diri Rendah Situasional',
+      urgency: 66,
+      keywords: ['harga diri rendah situasional', 'merasa tidak mampu saat sakit', 'malu akibat kondisi saat ini', 'minder mendadak'],
+      summary: 'Evaluasi atau perasaan negatif terhadap diri sendiri atau kemampuan klien sebagai respons terhadap situasi saat ini.',
+      etiologies: [
+        'Perubahan peran / penurunan fungsi tubuh mendadak',
+        'Kegagalan atau ketidakmampuan menghadapi situasi tertentu'
+      ],
+      defaultSlkiCode: 'L.09069',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0088',
+      code: 'D.0088',
+      name: 'Keputusasaan',
+      urgency: 79,
+      keywords: ['putus asa', 'tidak ada harapan', 'pasrah menyerah', 'masa depan suram', 'tidak melihat jalan keluar'],
+      summary: 'Kondisi subjektif individu yang memandang tidak ada alternatif pemecahan masalah yang tersedia.',
+      etiologies: [
+        'Stres jangka panjang / penyakit terminal atau kronis',
+        'Kehilangan kepercayaan terhadap nilai atau dukungan sosial'
+      ],
+      defaultSlkiCode: 'L.09076',
+      defaultSikiCode: 'I.09274'
+    },
+    {
+      id: 'D.0092',
+      code: 'D.0092',
+      name: 'Ketidakberdayaan',
+      urgency: 74,
+      keywords: ['tidak berdaya', 'tidak punya kendali', 'bergantung penuh', 'frustrasi karena tidak bisa mengontrol keadaan'],
+      summary: 'Persepsi bahwa tindakan seseorang tidak akan memengaruhi hasil secara signifikan; persepsi kurang kontrol atas situasi saat ini atau yang akan datang.',
+      etiologies: [
+        'Program perawatan atau regimen pengobatan yang kompleks',
+        'Lingkungan perawatan yang kurang memberi ruang kontrol pada pasien'
+      ],
+      defaultSlkiCode: 'L.09071',
+      defaultSikiCode: 'I.09307'
+    },
+    {
+      id: 'D.0096',
+      code: 'D.0096',
+      name: 'Koping Tidak Efektif',
+      urgency: 73,
+      keywords: ['koping tidak efektif', 'tidak mampu mengatasi masalah', 'stres berlebihan', 'sulit mengambil keputusan', 'perilaku destruktif'],
+      summary: 'Ketidakmampuan menilai dan menanggapi stresor dengan/atau kemampuan menggunakan sumber-sumber yang diperlukan untuk mengatasi masalah adaptif.',
+      etiologies: [
+        'Perubahan ritme kehidupan / krisis situasional atau maturasi',
+        'Kurang dukungan sosial atau ketidakpercayaan terhadap kemampuan koping'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09326'
+    },
+    {
+      id: 'D.0099',
+      code: 'D.0099',
+      name: 'Perilaku Kesehatan Cenderung Berisiko',
+      urgency: 69,
+      keywords: ['merokok', 'alkohol', 'tidak mau periksa', 'pola hidup tidak sehat', 'mengabaikan anjuran kesehatan', 'perilaku berisiko'],
+      summary: 'Hambatan kemampuan dalam mengubah gaya hidup/perilaku untuk memperbaiki status kesehatan.',
+      etiologies: [
+        'Kurang dukungan sosial / sikap negatif terhadap layanan kesehatan',
+        'Stresor atau kurang pemahaman risiko jangka panjang'
+      ],
+      defaultSlkiCode: 'L.12107',
+      defaultSikiCode: 'I.12464'
+    },
+    {
+      id: 'D.0114',
+      code: 'D.0114',
+      name: 'Ketidakpatuhan',
+      urgency: 75,
+      keywords: ['tidak patuh minum obat', 'putus obat', 'tidak mengikuti diet', 'melanggar anjuran terapi', 'ketidakpatuhan'],
+      summary: 'Perilaku individu dan/atau pemberi asuhan tidak mengikuti rencana perawatan atau pengobatan yang telah disepakati dengan tenaga kesehatan.',
+      etiologies: [
+        'Program terapi kompleks atau biaya/akses pengobatan',
+        'Efek samping obat atau kurang motivasi/pemahaman'
+      ],
+      defaultSlkiCode: 'L.12110',
+      defaultSikiCode: 'I.12478'
+    },
+    {
+      id: 'D.0115',
+      code: 'D.0115',
+      name: 'Manajemen Kesehatan Tidak Efektif',
+      urgency: 72,
+      keywords: ['manajemen kesehatan tidak efektif', 'gagal mengelola penyakit', 'gejala penyakit memburuk', 'tidak mampu mengatur perawatan'],
+      summary: 'Pola pengaturan dan pengintegrasian penanganan masalah kesehatan ke dalam kehidupan sehari-hari tidak memuaskan untuk mencapai status kesehatan yang diharapkan.',
+      etiologies: [
+        'Kompleksitas sistem pelayanan kesehatan / regimen terapi',
+        'Kurang dukungan keluarga atau konflik pengambilan keputusan'
+      ],
+      defaultSlkiCode: 'L.12104',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0117',
+      code: 'D.0117',
+      name: 'Pemeliharaan Kesehatan Tidak Efektif',
+      urgency: 70,
+      keywords: ['pemeliharaan kesehatan tidak efektif', 'tidak mampu memelihara kesehatan', 'lingkungan tidak sehat', 'tidak memanfaatkan fasilitas kesehatan'],
+      summary: 'Ketidakmampuan mengidentifikasi, mengelola, dan/atau menemukan bantuan untuk mempertahankan kesehatan.',
+      etiologies: [
+        'Ketidakcukupan sumber daya (finansial, fasilitas, dukungan)',
+        'Gangguan kognitif atau kurang pengetahuan dasar kesehatan'
+      ],
+      defaultSlkiCode: 'L.12106',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0119',
+      code: 'D.0119',
+      name: 'Gangguan Komunikasi Verbal',
+      urgency: 74,
+      keywords: ['sulit bicara', 'afasia', 'disartria', 'bicara pelo', 'tidak mampu berbicara', 'gangguan komunikasi verbal'],
+      summary: 'Penurunan, perlambatan, atau ketiadaan kemampuan untuk menerima, memproses, mengirim, dan/atau menggunakan sistem simbol.',
+      etiologies: [
+        'Gangguan neuromuskular / gangguan sistem saraf pusat (mis. stroke)',
+        'Gangguan pendengaran / hambatan fisik (mis. selang endotrakeal, trakeostomi)'
+      ],
+      defaultSlkiCode: 'L.13118',
+      defaultSikiCode: 'I.13492'
+    },
+    {
+      id: 'D.0121',
+      code: 'D.0121',
+      name: 'Isolasi Sosial',
+      urgency: 68,
+      keywords: ['isolasi sosial', 'menyendiri', 'menghindari orang lain', 'tidak mau berinteraksi', 'merasa sendiri', 'afek datar'],
+      summary: 'Ketidakmampuan untuk membina hubungan yang erat, hangat, terbuka, dan independen dengan orang lain.',
+      etiologies: [
+        'Keterlambatan perkembangan atau perubahan penampilan fisik',
+        'Ketidakadekuatan sumber daya personal / stresor psikososial'
+      ],
+      defaultSlkiCode: 'L.13116',
+      defaultSikiCode: 'I.13498'
+    },
+    {
+      id: 'D.0136',
+      code: 'D.0136',
+      name: 'Risiko Cedera',
+      urgency: 82,
+      keywords: ['risiko cedera', 'bahaya lingkungan', 'lantai licin', 'penurunan kesadaran', 'kejang', 'gangguan penglihatan', 'risiko cedera'],
+      summary: 'Berisiko mengalami bahaya atau kerusakan fisik yang menyebabkan seseorang tidak lagi sepenuhnya sehat atau dalam kondisi baik.',
+      etiologies: [
+        'Paparan bahaya lingkungan (mis. lantai licin, benda tajam, suhu ekstrem)',
+        'Gangguan sensori/motorik, kejang, atau hipoksia jaringan'
+      ],
+      defaultSlkiCode: 'L.14136',
+      defaultSikiCode: 'I.14537'
+    },
+    {
+      id: 'D.0149',
+      code: 'D.0149',
+      name: 'Termoregulasi Tidak Efektif',
+      urgency: 85,
+      keywords: ['termoregulasi tidak efektif', 'suhu naik turun', 'fluktuasi suhu', 'bayi baru lahir suhu', 'suhu tidak stabil'],
+      summary: 'Fluktuasi suhu antara hipotermia dan hipertermia.',
+      etiologies: [
+        'Stimulasi pusat termoregulasi hipotalamus',
+        'Fluktuasi suhu lingkungan atau imaturitas regulasi suhu (mis. neonatus)'
+      ],
+      defaultSlkiCode: 'L.14134',
+      defaultSikiCode: 'I.14578'
+    }
+  ],
+  slkiOutcomes: [
+    {
+      code: 'L.03018',
+      title: 'Berat Badan',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Berat badan & indeks massa tubuh (IMT)', target: 4 },
+        { label: 'Tebal lipatan kulit & asupan nutrisi sesuai target', target: 4 }
+      ]
+    },
+    {
+      code: 'L.06050',
+      title: 'Memori',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kemampuan mengingat informasi baru & lama', target: 5 },
+        { label: 'Kemampuan melakukan tugas/perilaku yang dipelajari', target: 5 }
+      ]
+    },
+    {
+      code: 'L.06053',
+      title: 'Perfusi Perifer & Neurovaskuler',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Sensasi ekstremitas & pergerakan jari/tungkai', target: 5 },
+        { label: 'Pengisian kapiler, warna kulit & nyeri ekstremitas', target: 5 }
+      ]
+    },
+    {
+      code: 'L.07061',
+      title: 'Status Kenyamanan Pasca Partum',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Nyeri/ketidaknyamanan perineum & kontraksi uterus', target: 5 },
+        { label: 'Kenyamanan menyusui & istirahat ibu', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09094',
+      title: 'Tingkat Berduka',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Penerimaan terhadap kehilangan & harapan masa depan', target: 4 },
+        { label: 'Pola tidur & fungsi sosial', target: 4 }
+      ]
+    },
+    {
+      code: 'L.09067',
+      title: 'Citra Tubuh',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Verbalisasi perasaan puas terhadap bagian/fungsi tubuh', target: 5 },
+        { label: 'Perilaku menyembunyikan/menghindari bagian tubuh', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09070',
+      title: 'Identitas Diri',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Pernyataan kejelasan peran & identitas diri', target: 5 },
+        { label: 'Konsistensi perilaku sesuai nilai diri', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09083',
+      title: 'Persepsi Sensori',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Verbalisasi distorsi sensori / halusinasi', target: 5 },
+        { label: 'Respons perilaku terhadap stimulus lingkungan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09069',
+      title: 'Harga Diri',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Penilaian diri positif & penerimaan kemampuan diri', target: 5 },
+        { label: 'Kontak mata & postur tubuh terbuka', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09076',
+      title: 'Harapan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Keterlibatan dalam perawatan & perencanaan tujuan', target: 5 },
+        { label: 'Optimisme dan inisiatif aktivitas', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09071',
+      title: 'Keberdayaan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Pernyataan mampu mengontrol situasi/perawatan', target: 5 },
+        { label: 'Partisipasi aktif dalam keputusan perawatan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09086',
+      title: 'Status Koping',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Kemampuan memenuhi peran & perilaku koping adaptif', target: 5 },
+        { label: 'Verbalisasi kemampuan mengatasi masalah', target: 5 }
+      ]
+    },
+    {
+      code: 'L.12107',
+      title: 'Perilaku Kesehatan',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Penerimaan perubahan status kesehatan & upaya pencegahan risiko', target: 5 },
+        { label: 'Pencapaian pengendalian faktor risiko', target: 5 }
+      ]
+    },
+    {
+      code: 'L.12110',
+      title: 'Tingkat Kepatuhan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kepatuhan menjalankan anjuran terapi/obat/diet', target: 5 },
+        { label: 'Kemampuan mengikuti jadwal kontrol/perawatan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.12104',
+      title: 'Manajemen Kesehatan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Menerapkan program perawatan & memantau gejala penyakit', target: 5 },
+        { label: 'Aktivitas sehari-hari efektif mendukung pemulihan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.12106',
+      title: 'Pemeliharaan Kesehatan',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Menunjukkan perilaku adaptif & pemanfaatan layanan kesehatan', target: 5 },
+        { label: 'Lingkungan rumah/sekitar aman mendukung kesehatan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.13118',
+      title: 'Komunikasi Verbal',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Kemampuan berbicara / mengekspresikan pesan', target: 5 },
+        { label: 'Pemahaman komunikasi & kontak mata', target: 5 }
+      ]
+    },
+    {
+      code: 'L.13116',
+      title: 'Keterlibatan Sosial',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Minat berinteraksi & berperilaku sesuai dengan orang lain', target: 5 },
+        { label: 'Partisipasi dalam aktivitas sosial/keluarga', target: 5 }
+      ]
+    },
+    {
+      code: 'L.14136',
+      title: 'Tingkat Cedera',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Kejadian cedera fisik / jatuh / trauma', target: 5 },
+        { label: 'Gangguan mobilitas & toleransi aktivitas aman', target: 5 }
+      ]
+    }
+  ],
+  sikiInterventions: [
+    {
+      code: 'I.12395',
+      title: 'Edukasi Berat Badan Efektif',
+      observasi: [
+        'Identifikasi kesiapan dan kemampuan menerima informasi terkait pengaturan berat badan',
+        'Monitor berat badan, IMT, dan kebiasaan makan/aktivitas harian'
+      ],
+      terapeutik: [
+        'Sediakan materi edukasi pengaturan porsi makan dan aktivitas fisik bertahap',
+        'Fasilitasi penetapan target penurunan/pengelolaan berat badan yang realistis'
+      ],
+      edukasi: [
+        'Anjurkan pembatasan kalori berlebih, gula tambahan, dan makanan ultra-proses secara bertahap',
+        'Anjurkan aktivitas fisik teratur (mis. jalan cepat 30 menit/hari) sesuai kondisi medis'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan ahli gizi atau dokter terkait rencana diet dan evaluasi medis'
+      ]
+    },
+    {
+      code: 'I.03120',
+      title: 'Pemantauan Cairan',
+      observasi: [
+        'Monitor frekuensi dan kekuatan nadi, tekanan darah, dan frekuensi napas',
+        'Monitor asupan dan haluaran cairan, turgor kulit, edema, serta hasil laboratorium terkait'
+      ],
+      terapeutik: [
+        'Atur interval pemantauan cairan sesuai kondisi klinis pasien',
+        'Dokumentasikan hasil pemantauan secara akurat dan laporkan perubahan bermakna'
+      ],
+      edukasi: [
+        'Jelaskan tujuan dan prosedur pemantauan cairan kepada pasien dan keluarga',
+        'Informasikan hasil pemantauan sesuai kebutuhan perawatan'
+      ],
+      kolaborasi: [
+        'Kolaborasi penyesuaian terapi cairan / elektrolit sesuai indikasi medis'
+      ]
+    },
+    {
+      code: 'I.04149',
+      title: 'Latihan Eliminasi Fekal',
+      observasi: [
+        'Identifikasi kebiasaan defekasi dan faktor penyebab inkontinensia fekal',
+        'Monitor kondisi kulit perianal dan konsistensi feses'
+      ],
+      terapeutik: [
+        'Jadwalkan waktu buang air besar secara rutin (mis. setelah makan)',
+        'Bersihkan dan keringkan area perianal dengan lembut setelah defekasi untuk mencegah iritasi'
+      ],
+      edukasi: [
+        'Ajarkan latihan otot dasar panggul dan pengaturan asupan serat/cairan sesuai toleransi',
+        'Jelaskan cara menjaga kebersihan kulit sekitar anus kepada pasien/keluarga'
+      ],
+      kolaborasi: [
+        'Kolaborasi terapi farmakologis atau evaluasi lanjutan bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.06188',
+      title: 'Latihan Memori',
+      observasi: [
+        'Identifikasi masalah memori yang dialami (jangka pendek/panjang)',
+        'Monitor perilaku dan respons pasien selama latihan mengingat'
+      ],
+      terapeutik: [
+        'Gunakan teknik pengulangan, catatan/kalender/pengingat visual, dan lingkungan terstruktur',
+        'Mulai latihan dari informasi sederhana dan familiar sebelum beralih ke informasi baru'
+      ],
+      edukasi: [
+        'Anjurkan keluarga membuat rutinitas harian yang konsisten dan memberi petunjuk lembut tanpa menyalahkan'
+      ],
+      kolaborasi: [
+        'Kolaborasi evaluasi neurologis atau terapi okupasi sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.06195',
+      title: 'Pemantauan Neurovaskuler',
+      observasi: [
+        'Monitor warna, suhu, pengisian kapiler, nadi perifer, sensasi, dan pergerakan ekstremitas (5P)',
+        'Monitor tanda peningkatan tekanan kompartemen (nyeri hebat yang tidak sebanding, parestesia, bengkak)'
+      ],
+      terapeutik: [
+        'Hindari penekanan atau balutan/gips terlalu ketat dan posisikan ekstremitas sesuai anjuran medis',
+        'Dokumentasikan hasil pemeriksaan neurovaskuler secara berkala'
+      ],
+      edukasi: [
+        'Ajarkan pasien/keluarga melaporkan segera nyeri hebat, kesemutan, baal, atau jari pucat/dingin'
+      ],
+      kolaborasi: [
+        'Kolaborasi tindakan ortopedi atau evaluasi medis segera jika ditemukan tanda gangguan neurovaskuler'
+      ]
+    },
+    {
+      code: 'I.07216',
+      title: 'Manajemen Nyeri / Kenyamanan Pasca Partum',
+      observasi: [
+        'Identifikasi karakteristik nyeri/ketidaknyamanan (perineum, kontraksi uterus, payudara)',
+        'Monitor tanda vital, lokia, dan kondisi luka perineum/jahitan'
+      ],
+      terapeutik: [
+        'Berikan posisi nyaman, kompres hangat/dingin sesuai indikasi, dan perawatan perineum bersih-kering',
+        'Fasilitasi teknik relaksasi dan dukungan menyusui yang nyaman'
+      ],
+      edukasi: [
+        'Ajarkan perawatan perineum, mobilisasi bertahap, dan teknik relaksasi'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian analgesik atau perawatan lanjutan sesuai program medis'
+      ]
+    },
+    {
+      code: 'I.08234',
+      title: 'Manajemen Persalinan / Nyeri Melahirkan',
+      observasi: [
+        'Monitor kontraksi uterus, denyut jantung janin, kemajuan persalinan, dan respons nyeri ibu',
+        'Monitor tanda vital dan status hidrasi ibu selama persalinan'
+      ],
+      terapeutik: [
+        'Berikan posisi nyaman, dukungan emosional, kompres hangat/dingin, dan pijatan punggung saat kontraksi',
+        'Jaga privasi dan lingkungan persalinan yang tenang'
+      ],
+      edukasi: [
+        'Ajarkan teknik pernapasan dan relaksasi di sela serta saat kontraksi'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemantauan medis obstetri dan tindakan persalinan sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.09323',
+      title: 'Dukungan Proses Berduka',
+      observasi: [
+        'Identifikasi tahap proses berduka dan reaksi emosional pasien/keluarga',
+        'Monitor pola tidur, nafsu makan, dan dukungan sosial yang tersedia'
+      ],
+      terapeutik: [
+        'Dengarkan ekspresi perasaan kehilangan dengan empati tanpa menghakimi',
+        'Fasilitasi kehadiran keluarga atau orang terdekat yang bermakna'
+      ],
+      edukasi: [
+        'Jelaskan bahwa respons emosional saat berduka wajar terjadi dan dorong perawatan diri dasar'
+      ],
+      kolaborasi: [
+        'Kolaborasi konseling psikologis atau layanan rohani/sosial bila dibutuhkan'
+      ]
+    },
+    {
+      code: 'I.09305',
+      title: 'Promosi Citra Tubuh',
+      observasi: [
+        'Identifikasi harapan citra tubuh berdasarkan tahap perkembangan dan kondisi klinis',
+        'Monitor apakah pasien dapat melihat/menerima perubahan bagian tubuh'
+      ],
+      terapeutik: [
+        'Diskusikan perubahan tubuh dan dampaknya secara terbuka dan suportif',
+        'Fasilitasi kontak sosial dan fokus pada kekuatan/kemampuan yang masih dimiliki'
+      ],
+      edukasi: [
+        'Anjurkan mengungkapkan perasaan dan libatkan keluarga dalam dukungan emosional'
+      ],
+      kolaborasi: [
+        'Kolaborasi konseling psikologis atau kelompok pendukung bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.09308',
+      title: 'Promosi Harga Diri',
+      observasi: [
+        'Identifikasi budaya, agama, ras, jenis kelamin, dan usia terhadap harga diri',
+        'Monitor verbalisasi yang merendahkan diri sendiri'
+      ],
+      terapeutik: [
+        'Beri pujian/penguatan positif atas pencapaian atau upaya kecil yang dilakukan pasien',
+        'Fasilitasi lingkungan dan aktivitas yang meningkatkan rasa percaya diri'
+      ],
+      edukasi: [
+        'Jelaskan kepada keluarga pentingnya dukungan dan penghargaan terhadap pasien'
+      ],
+      kolaborasi: [
+        'Kolaborasi layanan konseling atau psikologis jika diperlukan'
+      ]
+    },
+    {
+      code: 'I.09288',
+      title: 'Manajemen Halusinasi',
+      observasi: [
+        'Monitor perilaku yang mengindikasikan halusinasi (isi, frekuensi, waktu, situasi pemicu)',
+        'Monitor keamanan pasien dan lingkungan sekitar'
+      ],
+      terapeutik: [
+        'Pertahankan lingkungan yang aman, tenang, dan tidak memicu agitasi',
+        'Bantu pasien mengenali realitas secara lembut tanpa berdebat atau mengejek pengalaman halusinasi'
+      ],
+      edukasi: [
+        'Ajarkan cara mengalihkan perhatian / kontak realitas saat halusinasi muncul'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian farmakoterapi psikotropika sesuai program medis'
+      ]
+    },
+    {
+      code: 'I.09274',
+      title: 'Dukungan Harapan',
+      observasi: [
+        'Identifikasi harapan pasien dan keluarga dalam situasi penyakit/perawatan',
+        'Monitor tingkat kecemasan atau keputusasaan'
+      ],
+      terapeutik: [
+        'Bantu pasien menetapkan tujuan jangka pendek yang realistis dan terukur',
+        'Libatkan keluarga dalam memberi semangat dan dukungan berkelanjutan'
+      ],
+      edukasi: [
+        'Diskusikan perkembangan positif maupun rencana perawatan secara jujur dan suportif'
+      ],
+      kolaborasi: [
+        'Kolaborasi dukungan psikososial atau konseling bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.09307',
+      title: 'Fasilitasi Pengambilan Keputusan / Kontrol Diri',
+      observasi: [
+        'Identifikasi persepsi pasien tentang kendali atas kondisi dan rencana perawatan',
+        'Monitor tingkat stres terkait keterbatasan fisik/perawatan'
+      ],
+      terapeutik: [
+        'Beri pilihan yang aman dan jelas (mis. jadwal mandi, posisi, urutan aktivitas) agar pasien merasa memiliki kendali',
+        'Dukung partisipasi pasien dalam diskusi rencana perawatan'
+      ],
+      edukasi: [
+        'Jelaskan opsi perawatan serta dampak masing-masing pilihan secara bahasa sederhana'
+      ],
+      kolaborasi: [
+        'Kolaborasi tim multidisiplin untuk menyelaraskan rencana perawatan'
+      ]
+    },
+    {
+      code: 'I.09326',
+      title: 'Dukungan Koping',
+      observasi: [
+        'Identifikasi kemampuan dan strategi koping yang biasa digunakan pasien',
+        'Monitor respons emosional dan kemampuan menyelesaikan masalah'
+      ],
+      terapeutik: [
+        'Fasilitasi mengungkapkan perasaan dan identifikasi sumber dukungan positif',
+        'Dampingi pasien mengevaluasi pilihan tindakan yang konstruktif'
+      ],
+      edukasi: [
+        'Anjurkan teknik relaksasi dan pemecahan masalah bertahap saat menghadapi stresor'
+      ],
+      kolaborasi: [
+        'Kolaborasi layanan konseling atau dukungan keluarga bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.12464',
+      title: 'Promosi Perilaku Upaya Kesehatan',
+      observasi: [
+        'Identifikasi perilaku kesehatan yang ingin diperbaiki dan hambatan perubahannya',
+        'Monitor motivasi dan komitmen perubahan gaya hidup'
+      ],
+      terapeutik: [
+        'Susun rencana perubahan perilaku kecil dan realistis bersama pasien',
+        'Berikan umpan balik positif atas setiap kemajuan perilaku sehat'
+      ],
+      edukasi: [
+        'Jelaskan manfaat jangka pendek dan panjang dari perubahan perilaku kesehatan'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan tenaga kesehatan terkait sesuai kebutuhan program kesehatan'
+      ]
+    },
+    {
+      code: 'I.12478',
+      title: 'Dukungan Kepatuhan Program Pengobatan',
+      observasi: [
+        'Identifikasi tingkat kepatuhan dan hambatan (lupa, efek samping, biaya, pemahaman)',
+        'Monitor respons terapi dan pemahaman jadwal obat/perawatan'
+      ],
+      terapeutik: [
+        'Buat jadwal minum obat/perawatan yang sederhana dan mudah diingat bersama pasien/keluarga',
+        'Libatkan keluarga sebagai pengawas minum obat / pendukung kepatuhan'
+      ],
+      edukasi: [
+        'Jelaskan tujuan terapi, aturan pakai obat, dan risiko jika terapi dihentikan tanpa arahan medis'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan dokter/apoteker jika ada efek samping atau penyesuaian jadwal terapi'
+      ]
+    },
+    {
+      code: 'I.13492',
+      title: 'Promosi Komunikasi: Defisit Bicara',
+      observasi: [
+        'Monitor kecepatan, tekanan, kuantitas, volume, dan kejelasan bicara',
+        'Identifikasi perilaku emosional dan fisik akibat kesulitan berkomunikasi'
+      ],
+      terapeutik: [
+        'Gunakan metode komunikasi alternatif (papan tulis, gambar, isyarat, pertanyaan ya/tidak) bila perlu',
+        'Beri waktu cukup bagi pasien untuk merespons tanpa memotong pembicaraan'
+      ],
+      edukasi: [
+        'Ajarkan keluarga berbicara pelan, jelas, berhadapan muka, dan mengurangi kebisingan latar'
+      ],
+      kolaborasi: [
+        'Kolaborasi terapi wicara atau evaluasi neurologis sesuai indikasi'
+      ]
+    },
+    {
+      code: 'I.13498',
+      title: 'Promosi Sosialisasi',
+      observasi: [
+        'Identifikasi hambatan dalam mengikuti aktivitas sosial dan interaksi',
+        'Monitor minat dan respons pasien saat berinteraksi'
+      ],
+      terapeutik: [
+        'Motivasi peningkatan keterlibatan dalam hubungan yang bermakna dan aman secara bertahap',
+        'Fasilitasi interaksi kelompok kecil atau aktivitas bersama keluarga'
+      ],
+      edukasi: [
+        'Anjurkan berbagi perasaan dan pengalaman secara bertahap dengan orang yang dipercaya'
+      ],
+      kolaborasi: [
+        'Kolaborasi dukungan psikososial atau keluarga bila diperlukan'
+      ]
+    },
+    {
+      code: 'I.14537',
+      title: 'Manajemen Keselamatan Lingkungan',
+      observasi: [
+        'Identifikasi kebutuhan keselamatan berdasarkan tingkat fungsi fisik, kognitif, dan riwayat',
+        'Monitor perubahan status keselamatan lingkungan ruang rawat/rumah'
+      ],
+      terapeutik: [
+        'Singkirkan bahaya lingkungan (lantai licin, kabel/alat berserakan, pencahayaan kurang)',
+        'Modifikasi lingkungan sesuai kebutuhan agar aman dan mudah diakses'
+      ],
+      edukasi: [
+        'Ajarkan pasien dan keluarga cara menjaga keamanan lingkungan sehari-hari'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan pihak terkait untuk perbaikan fasilitas keselamatan lingkungan'
+      ]
+    },
+    {
+      code: 'I.14578',
+      title: 'Regulasi Temperatur',
+      observasi: [
+        'Monitor suhu tubuh bayi/pasien secara berkala (minimal tiap 2–4 jam atau sesuai kondisi)',
+        'Monitor warna kulit, suhu kulit, dan tanda hipertermia maupun hipotermia'
+      ],
+      terapeutik: [
+        'Sesuaikan suhu lingkungan / inkubator / pakaian / selimut agar suhu tubuh tetap dalam rentang normal',
+        'Cegah kehilangan panas akibat konduksi, konveksi, radiasi, atau evaporasi'
+      ],
+      edukasi: [
+        'Ajarkan keluarga cara memantau suhu tubuh dan menjaga kehangatan/kesejukan yang tepat'
+      ],
+      kolaborasi: [
+        'Kolaborasi evaluasi medis bila suhu tubuh terus berfluktuasi di luar batas normal'
+      ]
+    }
+  ]
+};
+
+CLINICAL_KNOWLEDGE.diagnoses.push(...EXTRA_CLINICAL_BATCH_3.diagnoses);
+CLINICAL_KNOWLEDGE.slkiOutcomes.push(...EXTRA_CLINICAL_BATCH_3.slkiOutcomes);
+CLINICAL_KNOWLEDGE.sikiInterventions.push(...EXTRA_CLINICAL_BATCH_3.sikiInterventions);
+
+const EXTRA_CLINICAL_BATCH_4 = {
+  diagnoses: [
+    {
+      id: 'D.0007',
+      code: 'D.0007',
+      name: 'Gangguan Sirkulasi Spontan',
+      urgency: 99,
+      keywords: ['henti jantung', 'nadi tidak teraba', 'tidak sadar', 'henti napas', 'resusitasi', 'rjp', 'gangguan sirkulasi spontan'],
+      summary: 'Ketidakmampuan untuk mempertahankan sirkulasi yang adekuat untuk menunjang kehidupan.',
+      etiologies: [
+        'Kegagalan metabolik / gangguan elektrolit berat',
+        'Kegagalan jantung atau paru / trauma berat'
+      ],
+      defaultSlkiCode: 'L.02010',
+      defaultSikiCode: 'I.02038'
+    },
+    {
+      id: 'D.0013',
+      code: 'D.0013',
+      name: 'Risiko Gangguan Sirkulasi Spontan',
+      urgency: 96,
+      keywords: ['risiko gangguan sirkulasi spontan', 'aritmia berat', 'syok', 'hipoksemia berat', 'penurunan kesadaran cepat', 'bradikardia berat'],
+      summary: 'Berisiko mengalami ketidakmampuan untuk mempertahankan sirkulasi yang adekuat untuk menunjang kehidupan.',
+      etiologies: [
+        'Penurunan fungsi ventrikel / gangguan irama jantung',
+        'Hipoksia berat / asidosis / ketidakseimbangan elektrolit'
+      ],
+      defaultSlkiCode: 'L.02010',
+      defaultSikiCode: 'I.02040'
+    },
+    {
+      id: 'D.0014',
+      code: 'D.0014',
+      name: 'Risiko Perfusi Gastrointestinal Tidak Efektif',
+      urgency: 82,
+      keywords: ['risiko perfusi gastrointestinal', 'nyeri abdomen', 'mual muntah', 'perdarahan saluran cerna', 'bising usus menurun', 'iskemia usus'],
+      summary: 'Berisiko mengalami penurunan sirkulasi darah gastrointestinal.',
+      etiologies: [
+        'Perdarahan gastrointestinal akut / syok / hipotensi',
+        'Aterosklerosis atau gangguan vaskular mesenterika'
+      ],
+      defaultSlkiCode: 'L.02012',
+      defaultSikiCode: 'I.02079'
+    },
+    {
+      id: 'D.0015',
+      code: 'D.0015',
+      name: 'Risiko Perfusi Perifer Tidak Efektif',
+      urgency: 81,
+      keywords: ['risiko perfusi perifer', 'diabetes melitus', 'hipertensi', 'perokok', 'sirkulasi perifer berisiko', 'pembuluh darah perifer'],
+      summary: 'Berisiko mengalami penurunan sirkulasi darah pada level kapiler yang dapat mengganggu metabolisme tubuh.',
+      etiologies: [
+        'Kurang terpapar informasi tentang faktor pemberat (mis. merokok, gaya hidup monoton)',
+        'Hipertensi / hiperglikemia / hiperlipidemia'
+      ],
+      defaultSlkiCode: 'L.02011',
+      defaultSikiCode: 'I.02079'
+    },
+    {
+      id: 'D.0021',
+      code: 'D.0021',
+      name: 'Disfungsi Motilitas Gastrointestinal',
+      urgency: 75,
+      keywords: ['bising usus hiperaktif', 'bising usus hipoaktif', 'tidak ada bising usus', 'residu lambung', 'kembung', 'flatus berkurang', 'muntah'],
+      summary: 'Peningkatan, penurunan, tidak efektifnya atau kurangnya aktivitas peristaltik dalam sistem gastrointestinal.',
+      etiologies: [
+        'Pembedahan abdomen / imobilitas / efek obat',
+        'Intoleransi makanan / infeksi saluran cerna'
+      ],
+      defaultSlkiCode: 'L.03023',
+      defaultSikiCode: 'I.03101'
+    },
+    {
+      id: 'D.0024',
+      code: 'D.0024',
+      name: 'Ikterik Neonatus',
+      urgency: 84,
+      keywords: ['ikterik neonatus', 'kulit kuning bayi', 'sklera kuning bayi', 'bilirubin meningkat', 'neonatus kuning', 'fototerapi'],
+      summary: 'Kulit dan membran mukosa neonatus menguning yang terjadi setelah 24 jam kelahiran akibat bilirubin tidak terkonjugasi masuk ke dalam sirkulasi.',
+      etiologies: [
+        'Penurunan berat badan neonatus / pola makan tidak adekuat',
+        'Keterlambatan pengeluaran feses / mekonium',
+        'Usia kurang dari 7 hari atau prematuritas'
+      ],
+      defaultSlkiCode: 'L.14127',
+      defaultSikiCode: 'I.03091'
+    },
+    {
+      id: 'D.0025',
+      code: 'D.0025',
+      name: 'Kesiapan Peningkatan Keseimbangan Cairan',
+      urgency: 54,
+      keywords: ['kesiapan peningkatan keseimbangan cairan', 'ingin menjaga keseimbangan cairan', 'hidrasi optimal'],
+      summary: 'Pola keseimbangan volume cairan dan komposisi kimia tubuh yang cukup untuk memenuhi kebutuhan metabolisme dan dapat ditingkatkan.',
+      etiologies: [
+        'Keinginan meningkatkan status hidrasi dan keseimbangan cairan',
+        'Pemahaman baik tentang kebutuhan cairan harian'
+      ],
+      defaultSlkiCode: 'L.03020',
+      defaultSikiCode: 'I.03120'
+    },
+    {
+      id: 'D.0026',
+      code: 'D.0026',
+      name: 'Kesiapan Peningkatan Nutrisi',
+      urgency: 56,
+      keywords: ['kesiapan peningkatan nutrisi', 'ingin memperbaiki pola makan', 'gizi seimbang', 'meningkatkan asupan nutrisi'],
+      summary: 'Pola asupan nutrisi yang cukup untuk memenuhi kebutuhan metabolisme dan dapat ditingkatkan.',
+      etiologies: [
+        'Keinginan memperbaiki kualitas asupan nutrisi harian',
+        'Pengetahuan cukup tentang makanan bergizi'
+      ],
+      defaultSlkiCode: 'L.03030',
+      defaultSikiCode: 'I.03119'
+    },
+    {
+      id: 'D.0028',
+      code: 'D.0028',
+      name: 'Menyusui Efektif',
+      urgency: 62,
+      keywords: ['menyusui efektif', 'bayi menyusu kuat', 'payudara kosong setelah menyusu', 'perlekatan baik', 'asi keluar lancar'],
+      summary: 'Ibu dan bayi memiliki kemampuan untuk menyusui secara efektif.',
+      etiologies: [
+        'Kesiapan dan kemampuan ibu serta bayi selama proses menyusui',
+        'Dukungan keluarga dan lingkungan yang kondusif'
+      ],
+      defaultSlkiCode: 'L.03029',
+      defaultSikiCode: 'I.03135'
+    },
+    {
+      id: 'D.0029',
+      code: 'D.0029',
+      name: 'Menyusui Tidak Efektif',
+      urgency: 74,
+      keywords: ['menyusui tidak efektif', 'asi tidak keluar', 'bayi rewel saat menyusu', 'puting lecet', 'bayi tidak melekat', 'payudara bengkak'],
+      summary: 'Kondisi di mana ibu dan bayi mengalami ketidakpuasan atau kesukaran pada proses menyusui.',
+      etiologies: [
+        'Ketidakadekuatan suplai ASI atau hambatan pada neonatus (mis. bibir sumbing, prematuritas)',
+        'Anomali payudara ibu / kurang pengetahuan atau dukungan keluarga'
+      ],
+      defaultSlkiCode: 'L.03029',
+      defaultSikiCode: 'I.03135'
+    },
+    {
+      id: 'D.0031',
+      code: 'D.0031',
+      name: 'Risiko Berat Badan Lebih',
+      urgency: 58,
+      keywords: ['risiko berat badan lebih', 'cenderung gemuk', 'porsi makan berlebih', 'kurang gerak', 'riwayat keluarga obesitas'],
+      summary: 'Berisiko mengalami akumulasi lemak berlebih atau abnormal yang tidak sesuai dengan usia dan jenis kelamin.',
+      etiologies: [
+        'Kelebihan konsumsi energi / kurang aktivitas fisik',
+        'Kelebihan berat badan saat masa kanak-kanak atau perubahan hormonal'
+      ],
+      defaultSlkiCode: 'L.03018',
+      defaultSikiCode: 'I.12395'
+    },
+    {
+      id: 'D.0033',
+      code: 'D.0033',
+      name: 'Risiko Disfungsi Motilitas Gastrointestinal',
+      urgency: 72,
+      keywords: ['risiko disfungsi motilitas gastrointestinal', 'pasca operasi perut', 'imobilitas', 'obat opioid', 'gangguan peristaltik berisiko'],
+      summary: 'Berisiko mengalami peningkatan, penurunan, tidak efektifnya atau kurangnya aktivitas peristaltik dalam sistem gastrointestinal.',
+      etiologies: [
+        'Pembedahan / imobilitas / perubahan pola makan',
+        'Efek samping obat atau ketidakseimbangan elektrolit'
+      ],
+      defaultSlkiCode: 'L.03023',
+      defaultSikiCode: 'I.03101'
+    },
+    {
+      id: 'D.0035',
+      code: 'D.0035',
+      name: 'Risiko Ikterik Neonatus',
+      urgency: 78,
+      keywords: ['risiko ikterik neonatus', 'bayi kuning berisiko', 'neonatus prematur', 'menyusu kurang', 'bilirubin berisiko'],
+      summary: 'Berisiko mengalami kulit dan membran mukosa neonatus menguning yang terjadi setelah 24 jam kelahiran akibat bilirubin tidak terkonjugasi.',
+      etiologies: [
+        'Pola makan tidak ditetapkan dengan baik / kesulitan transisi ke kehidupan ekstra uterin',
+        'Usia kurang dari 7 hari atau penurunan berat badan neonatus'
+      ],
+      defaultSlkiCode: 'L.14127',
+      defaultSikiCode: 'I.03091'
+    },
+    {
+      id: 'D.0038',
+      code: 'D.0038',
+      name: 'Risiko Ketidakstabilan Kadar Glukosa Darah',
+      urgency: 82,
+      keywords: ['risiko gula darah', 'risiko hipoglikemia', 'risiko hiperglikemia', 'diabetes', 'puasa', 'perubahan dosis insulin'],
+      summary: 'Berisiko mengalami variasi kadar glukosa darah dari rentang normal.',
+      etiologies: [
+        'Kurang terpapar informasi tentang manajemen diabetes',
+        'Perubahan asupan makanan, tingkat aktivitas fisik, atau stres/penyakit'
+      ],
+      defaultSlkiCode: 'L.03022',
+      defaultSikiCode: 'I.03115'
+    },
+    {
+      id: 'D.0042',
+      code: 'D.0042',
+      name: 'Inkontinensia Urin Berlanjut',
+      urgency: 72,
+      keywords: ['inkontinensia urin berlanjut', 'urin keluar terus menerus', 'tidak sadar kencing', 'trauma medula spinalis'],
+      summary: 'Pengeluaran urin secara terus-menerus dan tidak terduga.',
+      etiologies: [
+        'Kerusakan saraf di atas pusat miksi / trauma atau pembedahan pelviks',
+        'Disfungsi neurologis atau sfingter'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0043',
+      code: 'D.0043',
+      name: 'Inkontinensia Urin Berlebih',
+      urgency: 74,
+      keywords: ['inkontinensia urin berlebih', 'urin menetes penuh', 'kandung kemih tidak kosong', 'prostat membesar', 'overflow'],
+      summary: 'Pengeluaran urin secara involunter ketika volume urin melebihi kapasitas kandung kemih.',
+      etiologies: [
+        'Obstruksi saluran kemih (mis. pembesaran prostat, striktur)',
+        'Kelemahan detrusor / neuropati'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04165'
+    },
+    {
+      id: 'D.0044',
+      code: 'D.0044',
+      name: 'Inkontinensia Urin Fungsional',
+      urgency: 65,
+      keywords: ['inkontinensia urin fungsional', 'sulit ke toilet', 'hambatan mobilitas ke kamar mandi', 'mengompol karena sulit berjalan'],
+      summary: 'Pengeluaran urin secara tidak disadari karena kesulitan dan ketidakmampuan menjangkau toilet pada waktu yang tepat.',
+      etiologies: [
+        'Gangguan kognitif atau penurunan mobilitas fisik',
+        'Hambatan lingkungan menuju toilet'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0045',
+      code: 'D.0045',
+      name: 'Inkontinensia Urin Refleks',
+      urgency: 71,
+      keywords: ['inkontinensia urin refleks', 'keluar urin tanpa sensasi', 'cedera spinal', 'pengosongan kandung kemih refleks'],
+      summary: 'Pengeluaran urin yang tidak dirasakan terjadi pada interval yang dapat diperkirakan saat volume kandung kemih mencapai jumlah tertentu.',
+      etiologies: [
+        'Kerusakan traktus neurologis di atas pusat miksi (mis. cedera medula spinalis)',
+        'Gangguan penghantaran impuls refleks berkemih'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0046',
+      code: 'D.0046',
+      name: 'Inkontinensia Urin Stres',
+      urgency: 66,
+      keywords: ['inkontinensia urin stres', 'urin keluar saat batuk', 'urin keluar saat bersin', 'keluar urin saat tertawa atau mengejan'],
+      summary: 'Pengeluaran urin tiba-tiba saat terjadi peningkatan tekanan intraabdomen (mis. batuk, bersin, tertawa, mengangkat beban).',
+      etiologies: [
+        'Kelemahan otot dasar panggul',
+        'Riwayat persalinan pervaginam atau pembedahan panggul'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0047',
+      code: 'D.0047',
+      name: 'Inkontinensia Urin Urgensi',
+      urgency: 69,
+      keywords: ['inkontinensia urin urgensi', 'dorongan berkemih mendadak', 'tidak sempat ke toilet', 'kebocoran urin mendadak'],
+      summary: 'Pengeluaran urin tidak disadari segera setelah timbul keinginan kuat untuk berkemih.',
+      etiologies: [
+        'Hiperaktivitas detrusor / infeksi saluran kemih',
+        'Konsumsi kafein/alkohol berlebih atau penurunan kapasitas kandung kemih'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0048',
+      code: 'D.0048',
+      name: 'Kesiapan Peningkatan Eliminasi Urin',
+      urgency: 53,
+      keywords: ['kesiapan peningkatan eliminasi urin', 'ingin memperbaiki pola berkemih', 'eliminasi urin baik'],
+      summary: 'Pola fungsi perkemihan yang cukup untuk memenuhi kebutuhan eliminasi urin dan dapat ditingkatkan.',
+      etiologies: [
+        'Keinginan meningkatkan kenyamanan dan kebiasaan berkemih sehat'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0071',
+      code: 'D.0071',
+      name: 'Disfungsi Seksual',
+      urgency: 62,
+      keywords: ['disfungsi seksual', 'gangguan fungsi seksual', 'penurunan hasrat seksual', 'nyeri saat berhubungan seksual'],
+      summary: 'Perubahan fungsi seksual yang dipandang sebagai tidak memuaskan, tidak bermakna, atau tidak adekuat.',
+      etiologies: [
+        'Perubahan struktur atau fungsi tubuh akibat penyakit/terapi',
+        'Stresor psikososial / konflik peran atau hubungan'
+      ],
+      defaultSlkiCode: 'L.07058',
+      defaultSikiCode: 'I.07211'
+    },
+    {
+      id: 'D.0073',
+      code: 'D.0073',
+      name: 'Kesiapan Persalinan',
+      urgency: 64,
+      keywords: ['kesiapan persalinan', 'menjelang persalinan', 'hamil aterm', 'siap melahirkan', 'persiapan melahirkan'],
+      summary: 'Pola kehamilan, persalinan, dan penyiapan kelahiran yang cukup untuk menunjang proses persalinan dan kelahiran.',
+      etiologies: [
+        'Kesiapan fisik dan psikologis ibu menjelang persalinan',
+        'Dukungan keluarga dan edukasi persalinan yang memadai'
+      ],
+      defaultSlkiCode: 'L.07060',
+      defaultSikiCode: 'I.07226'
+    },
+    {
+      id: 'D.0106',
+      code: 'D.0106',
+      name: 'Gangguan Tumbuh Kembang',
+      urgency: 73,
+      keywords: ['gangguan tumbuh kembang', 'terlambat bicara', 'terlambat berjalan', 'berat badan tidak naik anak', 'perkembangan terlambat'],
+      summary: 'Kondisi selama masa pertumbuhan dan perkembangan individu tidak sesuai dengan kelompok usia.',
+      etiologies: [
+        'Kekurangan nutrisi atau stimulasi lingkungan yang tidak adekuat',
+        'Penyakit kronis atau kelainan kongenital/genetik'
+      ],
+      defaultSlkiCode: 'L.10103',
+      defaultSikiCode: 'I.10339'
+    },
+    {
+      id: 'D.0134',
+      code: 'D.0134',
+      name: 'Risiko Alergi',
+      urgency: 80,
+      keywords: ['risiko alergi', 'riwayat alergi obat', 'riwayat alergi makanan', 'urtikaria', 'gatal alergi', 'anafilaksis berisiko'],
+      summary: 'Berisiko mengalami stimulasi atau reaksi sistem imun yang berlebihan terhadap zat/alergen tertentu.',
+      etiologies: [
+        'Riwayat reaksi alergi terhadap obat, makanan, lateks, atau zat tertentu',
+        'Paparan alergen berulang'
+      ],
+      defaultSlkiCode: 'L.14123',
+      defaultSikiCode: 'I.14536'
+    }
+  ],
+  slkiOutcomes: [
+    {
+      code: 'L.02010',
+      title: 'Status Sirkulasi',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Tekanan darah, nadi & frekuensi napas', target: 5 },
+        { label: 'Tingkat kesadaran & akral', target: 5 }
+      ]
+    },
+    {
+      code: 'L.02012',
+      title: 'Perfusi Gastrointestinal',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Bising usus & nyeri abdomen', target: 5 },
+        { label: 'Mual/muntah & toleransi makan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.03023',
+      title: 'Motilitas Gastrointestinal',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Suara peristaltik / bising usus & flatus', target: 5 },
+        { label: 'Distensi abdomen, mual & muntah', target: 5 }
+      ]
+    },
+    {
+      code: 'L.14127',
+      title: 'Integritas Kulit & Adaptasi Neonatus',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Warna kulit kuning / ikterik menurun', target: 5 },
+        { label: 'Kadar bilirubin & asupan minum neonatus', target: 4 }
+      ]
+    },
+    {
+      code: 'L.03029',
+      title: 'Status Menyusui',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Perlekatan bayi & isapan efektif', target: 5 },
+        { label: 'Tetesan/aliran ASI & kenyamanan ibu', target: 5 }
+      ]
+    },
+    {
+      code: 'L.07058',
+      title: 'Fungsi Seksual',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Kepuasan hubungan seksual & kenyamanan', target: 4 },
+        { label: 'Komunikasi pasangan terkait kebutuhan seksual', target: 4 }
+      ]
+    },
+    {
+      code: 'L.07060',
+      title: 'Status Intrapartum / Kesiapan Persalinan',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Pemahaman proses persalinan & koping ibu', target: 5 },
+        { label: 'Kesiapan dukungan keluarga & perlengkapan persalinan', target: 5 }
+      ]
+    },
+    {
+      code: 'L.10103',
+      title: 'Status Pertumbuhan dan Perkembangan',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Kenaikan berat badan/tinggi sesuai grafik usia', target: 5 },
+        { label: 'Pencapaian keterampilan motorik/bahasa/sosial sesuai usia', target: 4 }
+      ]
+    },
+    {
+      code: 'L.14123',
+      title: 'Respon Alergi Sistemik',
+      defaultExpectation: 'Menurun',
+      criteria: [
+        { label: 'Gatal, ruam/urtikaria & bengkak', target: 5 },
+        { label: 'Sesak napas & stabilitas tanda vital', target: 5 }
+      ]
+    }
+  ],
+  sikiInterventions: [
+    {
+      code: 'I.02038',
+      title: 'Resusitasi Jantung Paru (RJP)',
+      observasi: [
+        'Periksa respons, napas, dan nadi karotis secara cepat sesuai standar bantuan hidup dasar/lanjut',
+        'Monitor irama jantung, saturasi oksigen, dan respons terhadap tindakan resusitasi'
+      ],
+      terapeutik: [
+        'Aktifkan sistem tanggap darurat / kode emergensi dan siapkan AED/defibrillator',
+        'Lakukan kompresi dada berkualitas dan bantuan napas/oksigenasi sesuai protokol klinis'
+      ],
+      edukasi: [
+        'Berikan informasi singkat, jelas, dan empatik kepada keluarga mengenai situasi dan tindakan yang dilakukan'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan tim medis darurat untuk farmakoterapi, defibrilasi, dan perawatan pasca-resusitasi'
+      ]
+    },
+    {
+      code: 'I.02040',
+      title: 'Pemantauan Tanda Vital & Sirkulasi',
+      observasi: [
+        'Monitor tekanan darah, nadi, frekuensi napas, suhu, dan saturasi oksigen secara berkala',
+        'Identifikasi perubahan mendadak pada irama nadi, perfusi perifer, atau tingkat kesadaran'
+      ],
+      terapeutik: [
+        'Atur interval pemantauan sesuai ketidakstabilan kondisi pasien',
+        'Dokumentasikan hasil pemantauan dan laporkan perubahan kritis segera'
+      ],
+      edukasi: [
+        'Jelaskan tujuan pemantauan dan anjurkan pasien/keluarga melapor jika ada keluhan pusing, berdebar, atau sesak'
+      ],
+      kolaborasi: [
+        'Kolaborasi evaluasi medis dan persiapan tindakan intervensi bila kondisi memburuk'
+      ]
+    },
+    {
+      code: 'I.03091',
+      title: 'Fototerapi Neonatus',
+      observasi: [
+        'Monitor suhu tubuh neonatus, hidrasi, berat badan harian, dan status kulit',
+        'Monitor tanda dehidrasi, letargi, atau iritabilitas selama fototerapi'
+      ],
+      terapeutik: [
+        'Pasang pelindung mata yang sesuai dan lepaskan pakaian neonatus kecuali popok minimal',
+        'Ubah posisi neonatus secara berkala agar seluruh permukaan tubuh terpapar cahaya merata'
+      ],
+      edukasi: [
+        'Jelaskan tujuan, prosedur, dan keamanan fototerapi kepada orang tua',
+        'Anjurkan pemberian ASI/nutrisi adekuat dan kontak emosional saat jeda fototerapi'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemantauan kadar bilirubin serum dan penyesuaian durasi fototerapi sesuai indikasi medis'
+      ]
+    },
+    {
+      code: 'I.03135',
+      title: 'Konseling Laktasi',
+      observasi: [
+        'Identifikasi permasalahan ibu dan bayi selama proses menyusui (perlekatan, posisi, suplai ASI, nyeri)',
+        'Observasi proses menyusui langsung bila memungkinkan'
+      ],
+      terapeutik: [
+        'Fasilitasi posisi menyusui yang nyaman dan perlekatan mulut bayi yang tepat pada areola',
+        'Berikan dukungan emosional serta bantu mengatasi bendungan ASI atau lecet puting'
+      ],
+      edukasi: [
+        'Ajarkan tanda bayi menyusu efektif, frekuensi menyusui sesuai permintaan bayi (on demand), dan penyimpanan ASI yang aman'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan tenaga kesehatan/konselor laktasi atau dokter jika ditemukan hambatan medis'
+      ]
+    },
+    {
+      code: 'I.07211',
+      title: 'Konseling Seksualitas',
+      observasi: [
+        'Identifikasi tingkat pengetahuan, kekhawatiran, dan dampak kondisi kesehatan terhadap fungsi seksual',
+        'Monitor respons emosional pasien dan pasangan saat berdiskusi'
+      ],
+      terapeutik: [
+        'Ciptakan suasana yang privat, aman, dan tidak menghakimi',
+        'Fasilitasi komunikasi terbuka antara pasien dan pasangan mengenai kebutuhan serta batasan fisik'
+      ],
+      edukasi: [
+        'Berikan informasi yang akurat sesuai kondisi medis dan pilihan penyesuaian yang aman'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan dokter atau konselor profesional bila diperlukan penanganan lanjutan'
+      ]
+    },
+    {
+      code: 'I.07226',
+      title: 'Edukasi Persalinan',
+      observasi: [
+        'Identifikasi tingkat pengetahuan dan kesiapan fisik/psikologis ibu dan keluarga menghadapi persalinan',
+        'Monitor tanda vital dan kesejahteraan janin sesuai usia kehamilan'
+      ],
+      terapeutik: [
+        'Sediakan materi edukasi tahap persalinan, manajemen nyeri persalinan, dan persiapan perlengkapan',
+        'Libatkan pasangan/keluarga dalam sesi edukasi dan latihan'
+      ],
+      edukasi: [
+        'Jelaskan tanda-tanda persalinan, kapan harus ke fasilitas kesehatan, teknik pernapasan/relaksasi, dan proses pasca-melahirkan'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan tim kebidanan/medis untuk pemantauan antenatal dan rencana persalinan'
+      ]
+    },
+    {
+      code: 'I.10339',
+      title: 'Promosi Perkembangan Anak',
+      observasi: [
+        'Identifikasi kebutuhan stimulasi sesuai tahap usia dan perkembangan anak',
+        'Monitor pertumbuhan fisik dan pencapaian tonggak perkembangan anak'
+      ],
+      terapeutik: [
+        'Sediakan aktivitas bermain/stimulasi yang aman dan sesuai usia anak',
+        'Dorong interaksi hangat dan responsif antara orang tua dan anak'
+      ],
+      edukasi: [
+        'Ajarkan orang tua cara memberikan stimulasi motorik, bahasa, dan sosial di rumah serta pemenuhan gizi seimbang'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan dokter anak, ahli gizi, atau tenaga tumbuh kembang jika ada keterlambatan'
+      ]
+    },
+    {
+      code: 'I.14536',
+      title: 'Pencegahan Alergi',
+      observasi: [
+        'Identifikasi riwayat alergi obat, makanan, lateks, atau lingkungan serta tingkat keparahannya',
+        'Monitor tanda awal reaksi alergi (gatal, ruam, bengkak, sesak, perubahan tekanan darah)'
+      ],
+      terapeutik: [
+        'Pasang penanda/label alergi yang jelas pada status/gelang pasien sesuai prosedur fasilitas',
+        'Hindari paparan zat alergen yang teridentifikasi dan siapkan perlengkapan emergensi bila berisiko tinggi'
+      ],
+      edukasi: [
+        'Ajarkan pasien/keluarga mengenali alergen pemicu dan gejala awal reaksi alergi yang harus segera dilaporkan'
+      ],
+      kolaborasi: [
+        'Kolaborasi pemberian antihistamin, kortikosteroid, atau epinefrin sesuai protokol medis bila terjadi reaksi alergi'
+      ]
+    }
+  ]
+};
+
+CLINICAL_KNOWLEDGE.diagnoses.push(...EXTRA_CLINICAL_BATCH_4.diagnoses);
+CLINICAL_KNOWLEDGE.slkiOutcomes.push(...EXTRA_CLINICAL_BATCH_4.slkiOutcomes);
+CLINICAL_KNOWLEDGE.sikiInterventions.push(...EXTRA_CLINICAL_BATCH_4.sikiInterventions);
+          const EXTRA_CLINICAL_BATCH_5 = {
+  diagnoses: [
+    {
+      id: 'D.0002',
+      code: 'D.0002',
+      name: 'Gangguan Penyapihan Ventilator',
+      urgency: 95,
+      keywords: ['penyapihan ventilator', 'weaning ventilator', 'gagal sapih', 'ventilator', 'et tube', 'intubasi'],
+      summary: 'Ketidakmampuan beradaptasi dengan penurunan bantuan ventilator mekanik yang dapat menghambat dan memperlama proses penyapihan.',
+      etiologies: [
+        'Hambatan upaya napas / kelelahan otot pernapasan',
+        'Ketidakseimbangan antara suplai dan kebutuhan oksigen atau kecemasan/nyeri'
+      ],
+      defaultSlkiCode: 'L.01002',
+      defaultSikiCode: 'I.01006'
+    },
+    {
+      id: 'D.0010',
+      code: 'D.0010',
+      name: 'Risiko Gangguan Sirkulasi Spontan',
+      urgency: 94,
+      keywords: ['risiko sirkulasi', 'hipovolemia berat', 'sepsis', 'gangguan elektrolit', 'hemodinamik tidak stabil'],
+      summary: 'Berisiko mengalami ketidakmampuan untuk mempertahankan sirkulasi yang adekuat untuk menunjang kehidupan.',
+      etiologies: [
+        'Hipovolemia / hipoksia / asidosis',
+        'Gangguan irama atau kontraktilitas jantung'
+      ],
+      defaultSlkiCode: 'L.02010',
+      defaultSikiCode: 'I.02040'
+    },
+    {
+      id: 'D.0011',
+      code: 'D.0011',
+      name: 'Risiko Penurunan Curah Jantung',
+      urgency: 89,
+      keywords: ['risiko penurunan curah jantung', 'hipertensi kronis', 'penyakit jantung koroner', 'aritmia', 'kardiomiopati'],
+      summary: 'Berisiko mengalami ketidakadekuatan jantung memompa darah untuk memenuhi kebutuhan metabolisme tubuh.',
+      etiologies: [
+        'Perubahan afterload, preload, kontraktilitas, irama, atau frekuensi jantung'
+      ],
+      defaultSlkiCode: 'L.02008',
+      defaultSikiCode: 'I.02075'
+    },
+    {
+      id: 'D.0051',
+      code: 'D.0051',
+      name: 'Risiko Inkontinensia Urin Urgensi',
+      urgency: 66,
+      keywords: ['risiko inkontinensia urin urgensi', 'infeksi saluran kemih', 'isk', 'sering berkemih', 'kandung kemih teriritasi'],
+      summary: 'Berisiko mengalami pengeluaran urin tidak disadari segera setelah timbul keinginan kuat untuk berkemih.',
+      etiologies: [
+        'Infeksi saluran kemih / pembesaran prostat / gangguan neurologis',
+        'Konsumsi kafein/alkohol atau konstipasi'
+      ],
+      defaultSlkiCode: 'L.04034',
+      defaultSikiCode: 'I.04152'
+    },
+    {
+      id: 'D.0052',
+      code: 'D.0052',
+      name: 'Risiko Konstipasi',
+      urgency: 64,
+      keywords: ['risiko konstipasi', 'kurang serat', 'kurang minum', 'tirah baring', 'obat opioid', 'sulit bab berisiko'],
+      summary: 'Berisiko mengalami penurunan defekasi normal yang disertai pengeluaran feses sulit dan tidak tuntas.',
+      etiologies: [
+        'Penurunan motilitas gastrointestinal / imobilitas',
+        'Asupan serat dan cairan tidak adekuat atau efek samping obat'
+      ],
+      defaultSlkiCode: 'L.04033',
+      defaultSikiCode: 'I.04155'
+    },
+    {
+      id: 'D.0053',
+      code: 'D.0053',
+      name: 'Disorganisasi Perilaku Bayi',
+      urgency: 79,
+      keywords: ['disorganisasi perilaku bayi', 'bayi rewel terus', 'sulit ditenangkan', 'bayi prematur', 'tremor bayi', 'respons stimulus buruk'],
+      summary: 'Disfungsi integrasi fisiologis dan neurobehavioral bayi terhadap lingkungan.',
+      etiologies: [
+        'Prematuritas / lingkungan perawatan yang terlalu bising atau terang',
+        'Nyeri atau ketidaknyamanan prosedur medis pada bayi'
+      ],
+      defaultSlkiCode: 'L.10103',
+      defaultSikiCode: 'I.10339'
+    },
+    {
+      id: 'D.0059',
+      code: 'D.0059',
+      name: 'Risiko Disorganisasi Perilaku Bayi',
+      urgency: 75,
+      keywords: ['risiko disorganisasi perilaku bayi', 'neonatus risiko', 'bayi prematur risiko', 'stimulasi berlebih bayi'],
+      summary: 'Berisiko mengalami disfungsi integrasi fisiologis dan neurobehavioral bayi terhadap lingkungan.',
+      etiologies: [
+        'Prematuritas / prosedur invasif atau paparan cahaya/suara berlebih'
+      ],
+      defaultSlkiCode: 'L.10103',
+      defaultSikiCode: 'I.10339'
+    },
+    {
+      id: 'D.0065',
+      code: 'D.0065',
+      name: 'Konfusi Kronis',
+      urgency: 72,
+      keywords: ['konfusi kronis', 'demensia', 'pikun progresif', 'disorientasi kronis', 'gangguan kognitif jangka panjang'],
+      summary: 'Gangguan kesadaran, perhatian, kognitif, dan persepsi yang irreversible dan terjadi dalam periode yang lama.',
+      etiologies: [
+        'Demensia / penyakit Alzheimer / gangguan serebrovaskular kronis'
+      ],
+      defaultSlkiCode: 'L.06049',
+      defaultSikiCode: 'I.06188'
+    },
+    {
+      id: 'D.0082',
+      code: 'D.0082',
+      name: 'Distres Spiritual',
+      urgency: 70,
+      keywords: ['distres spiritual', 'pertanyakan makna hidup', 'marah pada tuhan', 'putus asa spiritual', 'konflik nilai spiritual'],
+      summary: 'Gangguan pada kepercayaan atau sistem nilai yang memberi kekuatan dan komitmen bagi kehidupan.',
+      etiologies: [
+        'Penyakit kronis atau kondisi terminal / perubahan hidup berat',
+        'Keterasingan dari praktik keagamaan atau komunitas spiritual'
+      ],
+      defaultSlkiCode: 'L.09085',
+      defaultSikiCode: 'I.09276'
+    },
+    {
+      id: 'D.0089',
+      code: 'D.0089',
+      name: 'Kesiapan Peningkatan Konsep Diri',
+      urgency: 55,
+      keywords: ['kesiapan peningkatan konsep diri', 'ingin memperbaiki konsep diri', 'penerimaan diri positif'],
+      summary: 'Pola persepsi atau ide tentang diri sendiri yang cukup untuk menunjang kesejahteraan dan dapat ditingkatkan.',
+      etiologies: [
+        'Keinginan meningkatkan penerimaan diri dan keseimbangan peran'
+      ],
+      defaultSlkiCode: 'L.09069',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0090',
+      code: 'D.0090',
+      name: 'Kesiapan Peningkatan Koping Keluarga',
+      urgency: 56,
+      keywords: ['kesiapan peningkatan koping keluarga', 'keluarga saling mendukung', 'ingin memperkuat koping keluarga'],
+      summary: 'Pola pengelolaan perilaku adaptif anggota keluarga dalam mengatasi masalah kesehatan klien yang dapat ditingkatkan.',
+      etiologies: [
+        'Keinginan keluarga meningkatkan dukungan dan adaptasi menghadapi perawatan'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09312'
+    },
+    {
+      id: 'D.0091',
+      code: 'D.0091',
+      name: 'Kesiapan Peningkatan Koping Komunitas',
+      urgency: 54,
+      keywords: ['kesiapan peningkatan koping komunitas', 'komunitas gotong royong', 'kesiapsiagaan komunitas'],
+      summary: 'Pola manajemen masalah komunitas yang adaptif dalam menyelesaikan masalah dan dapat ditingkatkan.',
+      etiologies: [
+        'Kesiapan sumber daya dan partisipasi aktif masyarakat'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09326'
+    },
+    {
+      id: 'D.0093',
+      code: 'D.0093',
+      name: 'Ketidakmampuan Koping Keluarga',
+      urgency: 76,
+      keywords: ['ketidakmampuan koping keluarga', 'keluarga kewalahan', 'keluarga mengabaikan pasien', 'konflik keluarga saat sakit'],
+      summary: 'Perilaku orang terdekat (anggota keluarga/orang berarti) yang membatasi kemampuan dirinya dan klien untuk beradaptasi dengan masalah kesehatan yang dihadapi klien.',
+      etiologies: [
+        'Kelelahan emosional atau fisik keluarga / informasi kurang jelas',
+        'Konflik hubungan keluarga atau krisis situasional berat'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09312'
+    },
+    {
+      id: 'D.0094',
+      code: 'D.0094',
+      name: 'Koping Defensif',
+      urgency: 71,
+      keywords: ['koping defensif', 'menyalahkan orang lain', 'defensif', 'menolak kritik', 'rasionalisasi berlebihan'],
+      summary: 'Pertahanan psikologis berulang dari penilaian positif diri sendiri dalam menghadapi ancaman terhadap diri.',
+      etiologies: [
+        'Konflik antara persepsi diri dan sistem nilai / kurang kepercayaan diri'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09326'
+    },
+    {
+      id: 'D.0095',
+      code: 'D.0095',
+      name: 'Koping Komunitas Tidak Efektif',
+      urgency: 70,
+      keywords: ['koping komunitas tidak efektif', 'masalah kesehatan komunitas berulang', 'kurang partisipasi warga', 'ketidakmampuan komunitas'],
+      summary: 'Pola aktivitas komunitas untuk beradaptasi dan menyelesaikan masalah yang tidak memuaskan dalam memenuhi kebutuhan kesehatan masyarakat.',
+      etiologies: [
+        'Paparan bencana/wabah atau keterbatasan sumber daya/dukungan komunitas'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09326'
+    },
+    {
+      id: 'D.0097',
+      code: 'D.0097',
+      name: 'Penurunan Koping Keluarga',
+      urgency: 73,
+      keywords: ['penurunan koping keluarga', 'keluarga kurang mendukung sementara', 'keluarga cemas merawat'],
+      summary: 'Ketidakadekuatan atau ketidakefektifan dukungan orang terdekat (anggota keluarga/orang berarti) yang dibutuhkan klien untuk mengelola atau mengatasi masalah kesehatan.',
+      etiologies: [
+        'Informasi tidak cukup atau kesalahpahaman keluarga',
+        'Kelelahan sementara keluarga merawat pasien'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09312'
+    },
+    {
+      id: 'D.0098',
+      code: 'D.0098',
+      name: 'Penyangkalan Tidak Efektif',
+      urgency: 74,
+      keywords: ['penyangkalan', 'menolak diagnosis', 'tidak mau mengakui sakit', 'mengabaikan gejala serius'],
+      summary: 'Upaya sadar atau tidak sadar untuk mengingkari pengetahuan atau makna terhadap suatu kejadian untuk mengurangi kecemasan/ketakutan yang menyebabkan kerusakan kesehatan.',
+      etiologies: [
+        'Ketakutan terhadap dampak penyakit / kehilangan peran atau kematian',
+        'Kurangnya dukungan emosional atau mekanisme koping belum matang'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09326'
+    },
+    {
+      id: 'D.0100',
+      code: 'D.0100',
+      name: 'Risiko Distres Spiritual',
+      urgency: 66,
+      keywords: ['risiko distres spiritual', 'penyakit berat', 'perubahan nilai hidup', 'hospitalisasi panjang'],
+      summary: 'Berisiko mengalami gangguan pada kepercayaan atau sistem nilai yang memberi kekuatan dan komitmen bagi kehidupan.',
+      etiologies: [
+        'Penyakit kronis/terminal, perubahan gaya hidup, atau keterasingan sosial'
+      ],
+      defaultSlkiCode: 'L.09085',
+      defaultSikiCode: 'I.09276'
+    },
+    {
+      id: 'D.0101',
+      code: 'D.0101',
+      name: 'Risiko Harga Diri Rendah Kronis',
+      urgency: 63,
+      keywords: ['risiko harga diri rendah kronis', 'stigma penyakit', 'perubahan peran jangka panjang'],
+      summary: 'Berisiko mengalami evaluasi atau perasaan negatif terhadap diri sendiri atau kemampuan klien yang berlangsung lama dan terus-menerus.',
+      etiologies: [
+        'Kondisi kronis, stigma sosial, atau riwayat krisis psikososial'
+      ],
+      defaultSlkiCode: 'L.09069',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0102',
+      code: 'D.0102',
+      name: 'Risiko Harga Diri Rendah Situasional',
+      urgency: 62,
+      keywords: ['risiko harga diri rendah situasional', 'perubahan citra tubuh baru', 'kehilangan fungsi sementara'],
+      summary: 'Berisiko mengalami evaluasi atau perasaan negatif terhadap diri sendiri atau kemampuan klien sebagai respons terhadap situasi saat ini.',
+      etiologies: [
+        'Perubahan peran, penyakit akut, atau prosedur medis yang mengubah penampilan/fungsi'
+      ],
+      defaultSlkiCode: 'L.09069',
+      defaultSikiCode: 'I.09308'
+    },
+    {
+      id: 'D.0103',
+      code: 'D.0103',
+      name: 'Risiko Ketidakberdayaan',
+      urgency: 68,
+      keywords: ['risiko ketidakberdayaan', 'kurang informasi perawatan', 'penyakit progresif'],
+      summary: 'Berisiko mengalami persepsi bahwa tindakan seseorang tidak akan memengaruhi hasil secara signifikan.',
+      etiologies: [
+        'Kurangnya pengetahuan tentang penyakit/perawatan atau kondisi kronis progresif'
+      ],
+      defaultSlkiCode: 'L.09071',
+      defaultSikiCode: 'I.09307'
+    },
+    {
+      id: 'D.0104',
+      code: 'D.0104',
+      name: 'Sindrom Pasca Trauma',
+      urgency: 80,
+      keywords: ['trauma psikologis', 'kilas balik trauma', 'mimpi buruk trauma', 'kewaspadaan berlebih', 'sindrom pasca trauma'],
+      summary: 'Respons maladaptif yang menetap dari suatu kejadian traumatik, berat, atau mengancam jiwa.',
+      etiologies: [
+        'Paparan bencana, kekerasan, kecelakaan berat, atau pengalaman mengancam jiwa'
+      ],
+      defaultSlkiCode: 'L.09086',
+      defaultSikiCode: 'I.09326'
+    },
+    {
+      id: 'D.0105',
+      code: 'D.0105',
+      name: 'Waham',
+      urgency: 82,
+      keywords: ['waham', 'keyakinan tidak sesuai realitas', 'merasa dikejar', 'merasa memiliki kekuatan khusus', 'curiga berlebihan'],
+      summary: 'Keyakinan keliru yang tidak sesuai dengan realitas yang dipertahankan dan tidak dapat diubah secara logis oleh orang lain.',
+      etiologies: [
+        'Gangguan proses pikir / ketidakseimbangan neurokimiawi atau stres berat'
+      ],
+      defaultSlkiCode: 'L.09083',
+      defaultSikiCode: 'I.09288'
+    },
+    {
+      id: 'D.0107',
+      code: 'D.0107',
+      name: 'Risiko Gangguan Perkembangan',
+      urgency: 70,
+      keywords: ['risiko gangguan perkembangan', 'bayi prematur perkembangan', 'kurang stimulasi anak', 'risiko keterlambatan'],
+      summary: 'Berisiko mengalami hambatan dalam mencapai keterampilan atau tonggak perkembangan sesuai kelompok usia.',
+      etiologies: [
+        'Prematuritas, kekurangan nutrisi, atau stimulasi lingkungan kurang optimal'
+      ],
+      defaultSlkiCode: 'L.10103',
+      defaultSikiCode: 'I.10339'
+    },
+    {
+      id: 'D.0108',
+      code: 'D.0108',
+      name: 'Risiko Gangguan Pertumbuhan',
+      urgency: 71,
+      keywords: ['risiko gangguan pertumbuhan', 'berat badan kurang anak', 'tinggi badan kurang anak', 'asupan gizi kurang anak'],
+      summary: 'Berisiko mengalami hambatan dalam mencapai pertumbuhan fisik di atas persentil ke-90 atau di bawah persentil ke-5.',
+      etiologies: [
+        'Ketidakadekuatan asupan nutrisi / infeksi berulang / kondisi kronis'
+      ],
+      defaultSlkiCode: 'L.10103',
+      defaultSikiCode: 'I.10339'
+    },
+    {
+      id: 'D.0110',
+      code: 'D.0110',
+      name: 'Defisit Kesehatan Komunitas',
+      urgency: 72,
+      keywords: ['defisit kesehatan komunitas', 'angka kesakitan wilayah', 'sanitasi buruk', 'cakupan imunisasi rendah', 'masalah kesehatan warga'],
+      summary: 'Terdapat masalah kesehatan atau faktor risiko kesehatan yang dialami oleh populasi atau kelompok masyarakat tertentu.',
+      etiologies: [
+        'Kurangnya akses layanan kesehatan, sanitasi/lingkungan kurang sehat, atau kurang edukasi masyarakat'
+      ],
+      defaultSlkiCode: 'L.12106',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0112',
+      code: 'D.0112',
+      name: 'Kesiapan Peningkatan Manajemen Kesehatan',
+      urgency: 56,
+      keywords: ['kesiapan peningkatan manajemen kesehatan', 'ingin mengelola penyakit lebih baik', 'patuh kontrol dan minum obat'],
+      summary: 'Pola pengaturan dan pengintegrasian penanganan masalah kesehatan ke dalam kehidupan sehari-hari yang cukup untuk mencapai status kesehatan dan dapat ditingkatkan.',
+      etiologies: [
+        'Motivasi dan kesiapan pasien/keluarga mengoptimalkan pengelolaan kondisi kesehatan'
+      ],
+      defaultSlkiCode: 'L.12104',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0113',
+      code: 'D.0113',
+      name: 'Kesiapan Peningkatan Pengetahuan',
+      urgency: 55,
+      keywords: ['kesiapan peningkatan pengetahuan', 'ingin tahu lebih banyak tentang penyakit', 'aktif bertanya informasi kesehatan'],
+      summary: 'Perkembangan informasi kognitif yang berhubungan dengan topik spesifik yang cukup untuk memenuhi tujuan kesehatan dan dapat ditingkatkan.',
+      etiologies: [
+        'Minat dan kesiapan belajar pasien/keluarga mengenai kondisi kesehatan'
+      ],
+      defaultSlkiCode: 'L.12111',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0116',
+      code: 'D.0116',
+      name: 'Manajemen Kesehatan Keluarga Tidak Efektif',
+      urgency: 73,
+      keywords: ['manajemen kesehatan keluarga tidak efektif', 'keluarga gagal mengatur perawatan', 'keluarga kurang paham merawat pasien'],
+      summary: 'Pola penanganan masalah kesehatan dalam keluarga tidak memuaskan untuk memulihkan kondisi kesehatan anggota keluarga.',
+      etiologies: [
+        'Kompleksitas perawatan di rumah / kurang dukungan atau pengetahuan keluarga'
+      ],
+      defaultSlkiCode: 'L.12104',
+      defaultSikiCode: 'I.12383'
+    },
+    {
+      id: 'D.0140',
+      code: 'D.0140',
+      name: 'Risiko Gangguan Integritas Kulit/Jaringan',
+      urgency: 77,
+      keywords: ['risiko gangguan integritas kulit', 'kulit lembab', 'imobilisasi', 'status nutrisi kurang', 'risiko luka kulit'],
+      summary: 'Berisiko mengalami kerusakan kulit (dermis dan/atau epidermis) atau jaringan (membran mukosa, kornea, fasia, otot, tendon, tulang).',
+      etiologies: [
+        'Perubahan sirkulasi / perubahan status cairan atau nutrisi',
+        'Penurunan mobilitas / kelembaban atau suhu lingkungan ekstrem'
+      ],
+      defaultSlkiCode: 'L.14125',
+      defaultSikiCode: 'I.11353'
+    }
+  ],
+
+  slkiOutcomes: [
+    {
+      code: 'L.01002',
+      title: 'Penyapihan Ventilator',
+      defaultExpectation: 'Meningkat',
+      criteria: [
+        { label: 'Frekuensi napas & upaya napas spontan', target: 5 },
+        { label: 'Nilai AGD / saturasi oksigen & kenyamanan pasien', target: 5 }
+      ]
+    },
+    {
+      code: 'L.09085',
+      title: 'Status Spiritual',
+      defaultExpectation: 'Membaik',
+      criteria: [
+        { label: 'Makna dan tujuan hidup & ketenangan batin', target: 4 },
+        { label: 'Pelaksanaan ibadah/praktik spiritual sesuai kemampuan', target: 4 }
+      ]
+    }
+  ],
+
+  sikiInterventions: [
+    {
+      code: 'I.01006',
+      title: 'Penyapihan Ventilasi Mekanik',
+      observasi: [
+        'Periksa kesiapan penyapihan (kemampuan bernapas spontan, hemodinamik stabil, status asam-basa, tingkat kesadaran)',
+        'Monitor tanda kelelahan otot napas, RR, SpO2, dan perubahan irama jantung selama proses penyapihan'
+      ],
+      terapeutik: [
+        'Posisikan semi-Fowler / duduk tegak sesuai toleransi dan lakukan penghisapan jalan napas bila diperlukan',
+        'Kurangi dukungan ventilator secara bertahap sesuai protokol dan pertahankan lingkungan tenang'
+      ],
+      edukasi: [
+        'Jelaskan tujuan dan langkah penyapihan ventilator kepada pasien dan keluarga untuk mengurangi kecemasan'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan tim medis/respirasi untuk penyesuaian parameter ventilator dan evaluasi AGD'
+      ]
+    },
+    {
+      code: 'I.09276',
+      title: 'Dukungan Spiritual',
+      observasi: [
+        'Identifikasi perasaan khawatir, ketidakberdayaan, atau kebutuhan spiritual pasien/keluarga',
+        'Identifikasi sumber kekuatan, keyakinan, dan praktik spiritual yang bermakna bagi pasien'
+      ],
+      terapeutik: [
+        'Berikan kesempatan mengekspresikan perasaan dan keyakinan dengan sikap terbuka dan menghormati',
+        'Fasilitasi lingkungan tenang dan dukungan praktik spiritual/ibadah sesuai kemampuan dan keyakinan pasien'
+      ],
+      edukasi: [
+        'Anjurkan penggunaan sumber dukungan spiritual dan keluarga dalam menghadapi proses perawatan'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan pemuka agama atau layanan konseling spiritual jika diinginkan pasien/keluarga'
+      ]
+    },
+    {
+      code: 'I.09312',
+      title: 'Dukungan Keluarga',
+      observasi: [
+        'Identifikasi kebutuhan, pemahaman, dan beban emosional/fisik keluarga dalam mendampingi pasien',
+        'Monitor dinamika komunikasi dan dukungan antaranggota keluarga'
+      ],
+      terapeutik: [
+        'Dengarkan kekhawatiran keluarga secara empatik dan libatkan keluarga dalam rencana perawatan yang sesuai',
+        'Fasilitasi akses informasi yang jelas dan konsisten mengenai kondisi pasien'
+      ],
+      edukasi: [
+        'Ajarkan keluarga cara merawat pasien secara aman di rumah dan mengenali tanda bahaya yang perlu dilaporkan'
+      ],
+      kolaborasi: [
+        'Kolaborasi dengan tim multidisiplin atau layanan sosial/konseling bila keluarga mengalami beban berat'
+      ]
+    }
+  ]
+};
+
+CLINICAL_KNOWLEDGE.diagnoses.push(...EXTRA_CLINICAL_BATCH_5.diagnoses);
+CLINICAL_KNOWLEDGE.slkiOutcomes.push(...EXTRA_CLINICAL_BATCH_5.slkiOutcomes);
+CLINICAL_KNOWLEDGE.sikiInterventions.push(...EXTRA_CLINICAL_BATCH_5.sikiInterventions);
       dsTags: [
         'Sesak napas',
         'Batuk berdahak sulit keluar',
